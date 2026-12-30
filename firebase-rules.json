@@ -4,18 +4,68 @@
     ".write": false,
     "rooms": {
       "$room": {
-        ".read": "$room.length >= 12",
         "m": {
+          ".read": "$room.length >= 12",
           "$id": {
-            ".write": "$room.length >= 12 && !data.exists() && newData.exists()",
-            ".validate": "newData.hasChildren(['x', 's'])",
-            "x": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 100" },
-            "n": { ".validate": "newData.isString() && newData.val().length <= 30" },
-            "a": { ".validate": "newData.isNumber()" },
-            "c": { ".validate": "newData.isNumber()" },
-            "s": { ".validate": "newData.val() === now" },
-            "$other": { ".validate": false }
+            ".write": "$room.length >= 12 && ((!data.exists() && newData.exists()) || (data.exists() && !newData.exists() && newData.parent().parent().child('k').exists() && newData.parent().parent().child('p/t').val() === now && newData.parent().parent().child('p/k').val() === newData.parent().parent().child('k').val()))",
+            ".validate": "newData.hasChildren(['x', 's']) && (newData.child('x').val().length > 0 || newData.child('i').exists())",
+            "x": {
+              ".validate": "newData.isString() && newData.val().length >= 0 && newData.val().length <= 100"
+            },
+            "n": {
+              ".validate": "newData.isString() && newData.val().length >= 0 && newData.val().length <= 30"
+            },
+            "a": {
+              ".validate": "newData.isNumber()"
+            },
+            "c": {
+              ".validate": "newData.isNumber()"
+            },
+            "s": {
+              ".validate": "newData.val() === now"
+            },
+            "i": {
+              ".validate": "newData.isString() && newData.val().length <= 150000 && newData.val().beginsWith('data:image/jpeg;base64,')"
+            },
+            "$other": {
+              ".validate": false
+            }
           }
+        },
+        "c": {
+          ".read": "$room.length >= 12",
+          ".write": "$room.length >= 12 && newData.parent().child('k').exists() && newData.parent().child('p/t').val() === now && newData.parent().child('p/k').val() === newData.parent().child('k').val()",
+          "$f": {
+            ".validate": "newData.isNumber() || (newData.isString() && newData.val().length <= 90000)"
+          }
+        },
+        "g": {
+          ".read": "$room.length >= 12",
+          ".write": "$room.length >= 12 && newData.parent().child('k').exists() && newData.parent().child('p/t').val() === now && newData.parent().child('p/k').val() === newData.parent().child('k').val()",
+          "b": {
+            ".validate": "newData.isString() && newData.val().length >= 0 && newData.val().length <= 1200000"
+          },
+          "p": {
+            "$i": {
+              "i": {
+                ".validate": "newData.isString() && newData.val().length >= 20 && newData.val().length <= 700000"
+              },
+              "$o": {
+                ".validate": "newData.isNumber()"
+              }
+            }
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
+        "k": {
+          ".write": "$room.length >= 12 && !data.exists()",
+          ".validate": "newData.isString() && newData.val().length >= 20 && newData.val().length <= 64"
+        },
+        "p": {
+          ".write": "$room.length >= 12",
+          ".validate": "newData.child('t').val() === now && newData.child('k').isString() && newData.child('k').val() === newData.parent().child('k').val()"
         }
       }
     }
