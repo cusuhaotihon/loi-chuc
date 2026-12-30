@@ -788,7 +788,9 @@ input[type=color] {
 }
 .pb {
   flex: 1;
-  overflow: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: thin;
   padding: 18px 20px 28px;
   overscroll-behavior: contain;
 }
@@ -889,10 +891,10 @@ input[type=color] {
 }
 .chips {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
-  overflow-x: auto;
-  margin: 12px -20px 4px;
-  padding: 3px 20px;
+  margin: 12px 0 4px;
+  padding: 3px 0;
   scrollbar-width: none;
 }
 .chips::-webkit-scrollbar {
