@@ -2,6 +2,8 @@
 <html lang="vi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Màn hình lời chúc</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="icon" href="icon-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#ec3a6b">
+<meta property="og:title" content="Màn hình lời chúc"><meta property="og:description" content="Quét mã, gửi lời chúc, lời chúc bay ngang màn hình."><meta property="og:image" content="https://cusuhaotihon.github.io/loi-chuc/icon-512.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Unbounded:wght@800&family=Phudu:wght@900&family=Dela+Gothic+One&family=Montserrat+Alternates:wght@800&family=Shantell+Sans:wght@800&family=Playpen+Sans:wght@800&family=Sedgwick+Ave+Display&family=Tilt+Warp&family=Fraunces:ital,wght@1,900&family=Space+Grotesk:wght@700&family=Lexend+Giga:wght@800&family=Charm:wght@700&display=swap" rel="stylesheet">
 <style>
@@ -2291,6 +2293,14 @@ body.pnl #disc {
 body.mus #stat {
   bottom: calc(3vh + 66px);
 }
+.lg1 {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.lg1 img {
+  flex: none;
+}
 .still * {
   animation: none !important;
 }
@@ -2305,7 +2315,7 @@ body.mus #stat {
   <button class="main" id="go2">Mở màn hình chiếu</button>
   <p id="smsg2" role="status"></p><p id="drag" hidden>Chạm vào ảnh rồi kéo để đổi vị trí.</p></div>
  <div class="sheet">
-  <h1>Màn hình lời chúc</h1>
+  <h1 class="lg1"><img src="icon.svg" alt="" width="52" height="52">Màn hình lời chúc</h1>
   <div class="lab">Hôm nay mừng dịp gì?</div><div class="picks" id="picks"></div>
   <button type="button" id="catx" hidden style="margin-top:8px">Bỏ mục riêng này</button>
   <div class="lab">Chọn theme</div><div class="tiles" id="tiles"></div>
@@ -2360,7 +2370,7 @@ body.mus #stat {
     <p class="hint" id="mhint"></p>
     <div class="row" id="ytbox" style="flex-wrap:nowrap"><input class="field" id="ytv" placeholder="Dán link YouTube" autocomplete="off" aria-label="Link YouTube"><button id="ytw" style="flex:none">Phát</button></div>
     <label class="big" id="mybox"><input type="file" id="mus" multiple accept="audio/*"><span>Chọn nhạc từ máy</span><small>Chọn được nhiều bài một lúc</small></label>
-    <div class="chips" id="moc"></div><ul class="songs" id="songs"></ul>
+    <div class="chips" id="moc"></div><div class="seg" id="mlg"><button data-v="vi">Nhạc Việt</button><button data-v="en">Quốc tế</button></div><ul class="songs" id="songs"></ul><button id="mclr" class="wide">Xoá danh sách nhạc</button>
     <details class="cred"><summary>Nguồn nhạc và giấy phép</summary>Nhạc không hiện cửa sổ: <a href="https://incompetech.com" target="_blank" rel="noopener">Kevin MacLeod (incompetech.com)</a>, giấy phép <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>; Auld Lang Syne do ban nhạc Không quân và Thuỷ quân lục chiến Hoa Kỳ biểu diễn. Bài YouTube phải hiện khung video khi phát, trang để ở cỡ nhỏ nhất được phép.</details>
    </section>
    <section data-p="wi" hidden>
@@ -5847,16 +5857,55 @@ const DB = "https://loi-chuc-ha-default-rtdb.asia-southeast1.firebasedatabase.ap
     $("mus").onchange = (x) => {
       const f = [...x.target.files];
       if (f.length) {
-        fl = f;
-        fi = 0;
+        fi = fl.length;
+        fl = fl.concat(f);
+        x.target.value = "";
         fgo();
         file = true;
+        store.set("my:" + e.r, 1);
         mplay();
         setTimeout(mi, 300);
         songs();
+        MyDB.add(f).then(() => say("Đã nhớ " + f.length + " bài trên máy này")).catch(() => say("Phát được, nhưng máy này không cho lưu lại"));
       }
     };
-    let src = "fr", oc = "", seen = "";
+    MyDB.all().then((l) => {
+      if (fl.length || !l || !l.length) return;
+      fl = l.map((o) => new File([o.b], o.n, { type: o.b.type }));
+      if (store.get("my:" + e.r, 0) && !mon()) {
+        fi = 0;
+        fgo();
+        file = true;
+      }
+      songs();
+    }).catch(() => {
+    });
+    $("mclr").onclick = () => {
+      const b = $("mclr");
+      if (b.textContent != "Bấm lần nữa để xoá") {
+        b.textContent = "Bấm lần nữa để xoá";
+        setTimeout(() => {
+          b.textContent = "Xoá danh sách nhạc";
+        }, 4e3);
+        return;
+      }
+      if (file) {
+        mstop();
+        file = false;
+        aud.removeAttribute("src");
+      }
+      fl = [];
+      fi = 0;
+      store.set("my:" + e.r, 0);
+      MyDB.clear().catch(() => {
+      });
+      b.textContent = "Xoá danh sách nhạc";
+      mi();
+      songs();
+      say("Đã xoá khỏi máy này");
+    };
+    const src0 = () => boss(S) || S.mu && !/^yt:/.test(S.mu) ? "fr" : "yt";
+    let src = src0(), oc = "", srcT = 0, lg = "vi", seen = "";
     const nm = (t) => {
       const m = t.match(/^(.*?) \((.*)\)$/);
       return m ? [m[1], m[2]] : t.includes(", ") ? [t.slice(0, t.indexOf(", ")), t.slice(t.indexOf(", ") + 2)] : [t, ""];
@@ -5875,8 +5924,10 @@ const DB = "https://loi-chuc-ha-default-rtdb.asia-southeast1.firebasedatabase.ap
         fi = +id.slice(3);
         fgo();
         file = true;
+        store.set("my:" + e.r, 1);
       } else {
         file = false;
+        store.set("my:" + e.r, 0);
         songId = id == "auto" ? "auto:" + S.k : id;
       }
       mplay();
@@ -5889,10 +5940,14 @@ const DB = "https://loi-chuc-ha-default-rtdb.asia-southeast1.firebasedatabase.ap
       seg("msrc", src);
       $("ytbox").hidden = src != "yt";
       $("mybox").hidden = src != "my";
+      $("mclr").hidden = src != "my" || !fl.length;
       $("moc").hidden = src == "my";
-      $("mhint").textContent = { fr: "Góc màn hình chỉ có đĩa xoay nhỏ.", yt: "YouTube bắt buộc hiện khung video nhỏ ở góc khi phát.", my: "Phát từ máy này, chỉ hiện đĩa xoay. Nhạc không tải lên mạng." }[src];
+      $("mhint").textContent = { fr: "Góc màn hình chỉ có đĩa xoay nhỏ.", yt: "YouTube bắt buộc hiện khung video nhỏ ở góc khi phát.", my: "Phát từ máy này, chỉ hiện đĩa xoay. Trang nhớ sẵn cho lần sau, không tải lên mạng." }[src];
       $("moc").innerHTML = Object.keys(TH).sort((a, b2) => (b2 == S.k) - (a == S.k)).map((k) => `<button data-k="${k}" aria-pressed="${k == (oc || S.k)}">${TH[k].n}</button>`).join("");
-      const l = rows(), au = src == "fr" && (oc || S.k) == S.k ? [["auto", "Tự động theo dịp", "Tự chuyển bài, hợp với " + TH[S.k].n.toLowerCase()]] : [];
+      const yk = YL[oc || S.k], two = src == "yt" && yk.some((x) => VNS.has(x[0])) && yk.some((x) => !VNS.has(x[0]));
+      $("mlg").hidden = !two;
+      seg("mlg", lg);
+      const l = two ? rows().filter((x) => VNS.has(x[0].slice(3)) == (lg == "vi")) : rows(), au = src == "fr" && (oc || S.k) == S.k ? [["auto", "Tự động theo dịp", "Tự chuyển bài, hợp với " + TH[S.k].n.toLowerCase()]] : [];
       $("songs").innerHTML = (l[0] && l[0][0] == "fr:truong" ? [l[0], ...au, ...l.slice(1)] : au.concat(l)).map(([i, n, a]) => {
         const on = i == "auto" ? au1 : i == c;
         return `<li><button data-i="${esc(i)}" class="${on ? "on" : ""}"><i><svg viewBox="0 0 24 24" aria-hidden="true">${on ? '<path d="M4 10h4v10H4zM10 4h4v16h-4zM16 13h4v7h-4z"/>' : '<path d="M7 4l13 8-13 8z"/>'}</svg></i><span><b>${esc(n)}</b>${a ? `<small>${esc(a)}</small>` : ""}</span></button></li>`;
@@ -5904,7 +5959,12 @@ const DB = "https://loi-chuc-ha-default-rtdb.asia-southeast1.firebasedatabase.ap
       ic("pPlay", b ? "stop" : "play");
       $("pPlay").setAttribute("aria-label", b ? "Dừng nhạc" : "Phát nhạc");
     };
+    segOn("mlg", (b) => {
+      lg = b.dataset.v;
+      songs();
+    });
     segOn("msrc", (b) => {
+      srcT = 1;
       src = b.dataset.s;
       songs();
     });
@@ -5995,6 +6055,7 @@ const DB = "https://loi-chuc-ha-default-rtdb.asia-southeast1.firebasedatabase.ap
     ic("pNext", "next");
     $("pFull").onclick = () => $("bFull").click();
     ready = () => {
+      if (!srcT) src = src0();
       if (!$("panel").hidden) songs();
     };
     songs();
@@ -6930,19 +6991,21 @@ vec2 q=gl_FragCoord.xy/R;c*=1.-.35*pow(length(q-.5)*1.2,2.);gl_FragColor=vec4(c,
   })();
   const YL = {
     birthday: [["Wu8NeFXaoOc", "Khúc Hát Mừng Sinh Nhật (Phan Đinh Tùng)"], ["RcVZfJO01NI", "Happy Birthday (Stevie Wonder)"], ["2-V3-WM-T-Y", "Đây Là Bài Hát Sinh Nhật (Bùi Công Nam)"], ["jqYxyd1iSNk", "Birthday (Katy Perry)"], ["h53q6iIORhw", "Happy Birthday to You (AMEE, Obito, Hoàng Dũng, Hứa Kim Tuyền)"], ["AgFeZr5ptV8", "22 (Taylor Swift)"], ["S7KA4tQ483o", "Sinh Nhật (HIEUTHUHAI)"], ["egVAW6l_QU8", "Birthday (Anne-Marie)"], ["sv71xn_1oRk", "Sinh Nhật Của Xinh Nhất (24K.Right, HIEUTHUHAI, HIPZ)"], ["Ts-kp8qjo1w", "Birthday (Selena Gomez)"], ["gcxR9ejZpUI", "Happy Birthday bản jazz nhẹ (60 phút)"]],
-    newyear: [["hjYOanJelUs", "Vạn Sự Như Ý (Trúc Nhân)"], ["Thf6-faRGI4", "Một Năm Mới Bình An (Sơn Tùng M-TP)"], ["kDmOOj5Y0DI", "Chuyện Cũ Bỏ Qua (Bích Phương)"], ["YtH1P4X-8_o", "Tết Nhớ Tới Già (Trúc Nhân, HIEUTHUHAI, Bùi Công Nam)"], ["Hzbr4jMxvBk", "Bao Giờ Lấy Chồng? (Bích Phương)"], ["0fBAmn6REhM", "Thấy Tết Lớn, Mừng Tết Lớn (Trúc Nhân)"], ["zesT0HyoIW4", "Em Chào Tết (Bích Phương)"], ["F9aLdanAtKM", "Tuổi Gì Mà Chẳng Thích Lì Xì (Bích Phương, Bình Gold)"], ["3Uo0JAUWijM", "Happy New Year (ABBA)"], ["JjcQU-xQmsI", "Ngày Tết Quê Em (Lý Hùng)"], ["kVg9DaltBaw", "Như Hoa Mùa Xuân (Hồ Ngọc Hà, Thuỷ Tiên, Minh Hằng)"], ["sHl2kj9gAJc", "Liên khúc xuân Đinh Mùi 2027 (76 phút)"]],
-    xmas: [["yXQViqx6GMY", "All I Want for Christmas Is You (Mariah Carey)"], ["E8gmARGvPlI", "Last Christmas (Wham!)"], ["ZnDmmiiFSUU", "Jingle Bell Rock (Bobby Helms)"], ["nlR0MkrRklg", "Santa Tell Me (Ariana Grande)"], ["N8NcQzMQN_U", "Feliz Navidad (José Feliciano)"], ["F074LkX6zr4", "Hoà Nhịp Giáng Sinh (MIN)"], ["H1I5sM6fdzA", "Jolly Christmas (Bùi Công Nam)"], ["0hJ-n7Q_7zI", "Jazz Giáng sinh không lời (3 giờ)"]],
-    party: [["KIvToUOc2Tc", "SUPERCAR (Sơn Tùng M-TP)"], ["ekr2nIex040", "APT. (ROSÉ, Bruno Mars)"], ["XQkze4rQMsU", "Sớm Muộn Thì (Anh Trai Say Hi)"], ["yebNIHKAC4A", "Golden (HUNTR/X)"], ["CL13X-8o4h0", "Bắc Bling (Hoà Minzy)"], ["fcnDmrtj6Sk", "Dai Dai (Shakira, Burna Boy)"], ["i0nd3NPJ4MI", "Không Thể Say (HIEUTHUHAI)"], ["tD4HCZe-tew", "Lush Life (Zara Larsson)"], ["TM9SGdrOMsk", "Ngáo Ngơ (HIEUTHUHAI, Atus, Jsol, Erik, Orange)"], ["Jh6Xz1WD3C0", "Hề (Phương Mỹ Chi, Phương Ly, Pháo...)"], ["OZmK0YuSmXU", "Dancing In The Dark (SOOBIN)"], ["OPf0YbXqDm0", "Uptown Funk (Bruno Mars)"], ["3GwjfUFyY6M", "Celebration (Kool & The Gang)"], ["ru0K8uYEZWw", "Can't Stop the Feeling (Justin Timberlake)"], ["xFrGuyw1V8s", "Dancing Queen (ABBA)"], ["ZbZSe6N_BXs", "Happy (Pharrell Williams)"]],
-    win: [["IMWGj1wr8_A", "Đường Đến Ngày Vinh Quang (Bức Tường)"], ["04854XqcfCY", "We Are The Champions (Queen)"], ["9jK-NcRmVcw", "The Final Countdown (Europe)"]],
-    other: [["rtOvBOTyX00", "A Thousand Years (Christina Perri)"], ["lz-fbky6V3s", "Piano thư giãn (43 phút)"], ["VcBFvnwAt-Y", "Jazz piano nhẹ nhàng (10 giờ)"]]
+    newyear: [["QrybRMRWoy4", "Thơm Xinh Bling (Phương Ly, Thanh Thuỷ)"], ["gOtfJ151ue4", "Tết Đong Đầy (KHOA, Kay Trần, Duck V)"], ["vTJdVE_gjI0", "Đi Về Nhà (Đen, JustaTee)"], ["HEblLwDSBSE", "Tết Ta Về (Đông Nhi, Jun Phạm, Bùi Công Nam)"], ["hjYOanJelUs", "Vạn Sự Như Ý (Trúc Nhân)"], ["Thf6-faRGI4", "Một Năm Mới Bình An (Sơn Tùng M-TP)"], ["kDmOOj5Y0DI", "Chuyện Cũ Bỏ Qua (Bích Phương)"], ["YtH1P4X-8_o", "Tết Nhớ Tới Già (Trúc Nhân, HIEUTHUHAI, Bùi Công Nam)"], ["Hzbr4jMxvBk", "Bao Giờ Lấy Chồng? (Bích Phương)"], ["0fBAmn6REhM", "Thấy Tết Lớn, Mừng Tết Lớn (Trúc Nhân)"], ["zesT0HyoIW4", "Em Chào Tết (Bích Phương)"], ["F9aLdanAtKM", "Tuổi Gì Mà Chẳng Thích Lì Xì (Bích Phương, Bình Gold)"], ["3Uo0JAUWijM", "Happy New Year (ABBA)"], ["JjcQU-xQmsI", "Ngày Tết Quê Em (Lý Hùng)"], ["kVg9DaltBaw", "Như Hoa Mùa Xuân (Hồ Ngọc Hà, Thuỷ Tiên, Minh Hằng)"], ["sHl2kj9gAJc", "Liên khúc xuân Đinh Mùi 2027 (76 phút)"]],
+    xmas: [["LUjn3RpkcKY", "Mistletoe (Justin Bieber)"], ["yXQViqx6GMY", "All I Want for Christmas Is You (Mariah Carey)"], ["E8gmARGvPlI", "Last Christmas (Wham!)"], ["ZnDmmiiFSUU", "Jingle Bell Rock (Bobby Helms)"], ["nlR0MkrRklg", "Santa Tell Me (Ariana Grande)"], ["N8NcQzMQN_U", "Feliz Navidad (José Feliciano)"], ["F074LkX6zr4", "Hoà Nhịp Giáng Sinh (MIN)"], ["H1I5sM6fdzA", "Jolly Christmas (Bùi Công Nam)"], ["0hJ-n7Q_7zI", "Jazz Giáng sinh không lời (3 giờ)"]],
+    party: [["nfWlot6h_JM", "Shake It Off (Taylor Swift)"], ["KIvToUOc2Tc", "SUPERCAR (Sơn Tùng M-TP)"], ["ekr2nIex040", "APT. (ROSÉ, Bruno Mars)"], ["XQkze4rQMsU", "Sớm Muộn Thì (Anh Trai Say Hi)"], ["yebNIHKAC4A", "Golden (HUNTR/X)"], ["CL13X-8o4h0", "Bắc Bling (Hoà Minzy)"], ["fcnDmrtj6Sk", "Dai Dai (Shakira, Burna Boy)"], ["i0nd3NPJ4MI", "Không Thể Say (HIEUTHUHAI)"], ["tD4HCZe-tew", "Lush Life (Zara Larsson)"], ["TM9SGdrOMsk", "Ngáo Ngơ (HIEUTHUHAI, Atus, Jsol, Erik, Orange)"], ["Jh6Xz1WD3C0", "Hề (Phương Mỹ Chi, Phương Ly, Pháo...)"], ["OZmK0YuSmXU", "Dancing In The Dark (SOOBIN)"], ["OPf0YbXqDm0", "Uptown Funk (Bruno Mars)"], ["3GwjfUFyY6M", "Celebration (Kool & The Gang)"], ["ru0K8uYEZWw", "Can't Stop the Feeling (Justin Timberlake)"], ["xFrGuyw1V8s", "Dancing Queen (ABBA)"], ["ZbZSe6N_BXs", "Happy (Pharrell Williams)"]],
+    win: [["HX3UcwUYMjM", "Made in Vietnam (DTAP, Trúc Nhân, Phương Mỹ Chi, NSND Thanh Hoa)"], ["S5TtIKDrqAo", "Việt Nam Ơi (Minh Beta)"], ["bWfvam9ybqA", "Niềm Tin Chiến Thắng (Mỹ Tâm)"], ["4cSTibyaG8A", "Viết Tiếp Câu Chuyện Hoà Bình (Tùng Dương, Nguyễn Văn Chung)"], ["mk48xRzuNvA", "Hall of Fame (The Script)"], ["YaEG2aWJnZ8", "Unstoppable (Sia)"], ["w5tWYmIOWGk", "On Top of the World (Imagine Dragons)"], ["VPRjCeoBqrI", "A Sky Full of Stars (Coldplay)"], ["IMWGj1wr8_A", "Đường Đến Ngày Vinh Quang (Bức Tường)"], ["04854XqcfCY", "We Are The Champions (Queen)"], ["9jK-NcRmVcw", "The Final Countdown (Europe)"]],
+    other: [["jPjQJYKhhk4", "Phép Màu (MAYDAYs, Minh Tốc)"], ["FN7ALfpGxiI", "Nơi Này Có Anh (Sơn Tùng M-TP)"], ["qRuSS93OEfw", "Tràn Bộ Nhớ (Dương Domic)"], ["kPa7bsKwL-c", "Die With A Smile (Lady Gaga, Bruno Mars)"], ["lY5V4hSLWY8", "Risk It All (Bruno Mars)"], ["2Vv-BfVoq4g", "Perfect (Ed Sheeran)"], ["PEM0Vs8jf1w", "golden hour (JVKE)"], ["rtOvBOTyX00", "A Thousand Years (Christina Perri)"], ["lz-fbky6V3s", "Piano thư giãn (43 phút)"], ["VcBFvnwAt-Y", "Jazz piano nhẹ nhàng (10 giờ)"]]
   };
+  const VNS = new Set("HX3UcwUYMjM S5TtIKDrqAo bWfvam9ybqA 4cSTibyaG8A jPjQJYKhhk4 FN7ALfpGxiI qRuSS93OEfw vTJdVE_gjI0 gOtfJ151ue4 QrybRMRWoy4 HEblLwDSBSE Wu8NeFXaoOc 2-V3-WM-T-Y h53q6iIORhw S7KA4tQ483o sv71xn_1oRk hjYOanJelUs Thf6-faRGI4 kDmOOj5Y0DI YtH1P4X-8_o Hzbr4jMxvBk 0fBAmn6REhM zesT0HyoIW4 F9aLdanAtKM JjcQU-xQmsI kVg9DaltBaw sHl2kj9gAJc F074LkX6zr4 H1I5sM6fdzA KIvToUOc2Tc XQkze4rQMsU CL13X-8o4h0 i0nd3NPJ4MI TM9SGdrOMsk Jh6Xz1WD3C0 OZmK0YuSmXU IMWGj1wr8_A".split(" "));
+  for (const k in YL) YL[k] = [...YL[k].filter((x) => VNS.has(x[0])), ...YL[k].filter((x) => !VNS.has(x[0]))];
   const ytId = (s) => {
     const m = String(s || "").match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/|\/live\/)([\w-]{11})(?![\w-])/) || String(s || "").trim().match(/^([\w-]{11})$/);
     return m ? m[1] : "";
   };
   const isMu = (v) => own_(SONG, v) || /^fr:/.test(v) && Object.values(FR).some((l) => l.some((x) => "fr:" + x[0] == v)) || /^yt:[\w-]{11}$/.test(v);
   const muHTML = (first, cur) => {
-    const ks = Object.keys(TH).sort((a, b) => (b == first) - (a == first)), yt = (k) => `<optgroup label="YouTube, có hiện video: ${TH[k].n}">${YL[k].map(([i, n]) => `<option value="yt:${i}">${esc(n)}</option>`).join("")}</optgroup>`, fr = (k) => `<optgroup label="Không hiện cửa sổ: ${TH[k].n}">${(k == "birthday" ? [...FR.birthday, FR.truong[0]] : FR[k]).map(([i, n]) => `<option value="fr:${i}">${esc(n)}</option>`).join("")}</optgroup>`;
+    const ks = Object.keys(TH).sort((a, b) => (b == first) - (a == first)), yt = (k) => `<optgroup label="YouTube, có hiện video: ${TH[k].n}">${YL[k].map(([i, n]) => `<option value="yt:${i}">${esc(n)}</option>`).join("")}</optgroup>`, fr = (k) => `<optgroup label="Không hiện cửa sổ: ${TH[k].n}">${(k == "birthday" && cur == "fr:truong" ? [...FR.birthday, FR.truong[0]] : FR[k]).map(([i, n]) => `<option value="fr:${i}">${esc(n)}</option>`).join("")}</optgroup>`;
     return `<option value="">Theo chủ đề (không hiện cửa sổ)</option>` + fr(ks[0]) + `<optgroup label="Hoà âm có sẵn, không cần mạng">${Object.entries(SONG).map(([k, v]) => `<option value="${k}">${v.n}</option>`).join("")}</optgroup>` + (/^yt:/.test(cur) && !Object.values(YL).some((l) => l.some((x) => "yt:" + x[0] == cur)) ? `<option value="${esc(cur)}">Link YouTube của cậu</option>` : "") + yt(ks[0]) + ks.slice(1).map((k) => fr(k) + yt(k)).join("");
   };
   const Yt = /* @__PURE__ */ (() => {
@@ -7042,6 +7105,39 @@ vec2 q=gl_FragCoord.xy/R;c*=1.-.35*pow(length(q-.5)*1.2,2.);gl_FragColor=vec4(c,
     };
   })();
   let muT;
+  const MyDB = {
+    o() {
+      return new Promise((ok, no) => {
+        const q2 = indexedDB.open("loi-chuc", 1);
+        q2.onupgradeneeded = () => q2.result.createObjectStore("nhac", { autoIncrement: true });
+        q2.onsuccess = () => ok(q2.result);
+        q2.onerror = () => no(q2.error);
+      });
+    },
+    async run(m, f) {
+      const d = await this.o();
+      try {
+        return await new Promise((ok, no) => {
+          const t = d.transaction("nhac", m), r = f(t.objectStore("nhac"));
+          t.oncomplete = () => ok(r && r.result);
+          t.onerror = t.onabort = () => no(t.error);
+        });
+      } finally {
+        d.close();
+      }
+    },
+    all() {
+      return this.run("readonly", (s) => s.getAll());
+    },
+    add(l) {
+      return this.run("readwrite", (s) => {
+        l.forEach((f) => s.add({ n: f.name, b: f }));
+      });
+    },
+    clear() {
+      return this.run("readwrite", (s) => s.clear());
+    }
+  };
   const Mu = { get on() {
     return Music.on || Yt.on || Fr.on;
   }, stop() {
