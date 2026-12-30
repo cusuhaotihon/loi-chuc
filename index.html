@@ -594,7 +594,7 @@ input[type=color] {
   display: flex;
   align-items: center;
   gap: .55em;
-  font-size: clamp(15px, 1.48vw, 44px);
+  font-size: calc(clamp(15px, 1.48vw, 44px)*var(--ms,1));
   color: #221a1c;
   width: max-content;
 }
@@ -700,25 +700,436 @@ input[type=color] {
   top: 0;
   right: 0;
   bottom: 0;
-  width: min(400px, 100vw);
+  width: min(430px, 100vw);
   z-index: 6;
-  border-radius: 0;
-  overflow: auto;
-  padding: 20px;
+  border-radius: 22px 0 0 22px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: -12px 0 40px rgba(0, 0, 0, .35);
+}
+#panel[hidden],
+#panel [hidden] {
+  display: none !important;
 }
 #panel header {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  padding: 18px 20px 10px;
+}
+#panel h2 {
+  font-size: 22px;
+  margin: 0;
+}
+#panel h3 {
+  font: 700 16px/1.3 "Be Vietnam Pro", sans-serif;
+  margin: 22px 0 10px;
+}
+#panel section > h3:first-child {
+  margin-top: 4px;
 }
 #panel button {
-  background: #f1e9ea;
+  background: #f3ecee;
+  color: #2a1f22;
+  font-weight: 600;
+}
+#panel button:active {
+  transform: scale(.98);
+}
+.ib {
+  width: 46px;
+  height: 46px;
+  min-height: 46px;
+  padding: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.ib svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.tabs {
+  display: flex;
+  gap: 4px;
+  padding: 0 20px;
+  border-bottom: 1px solid #ece2e4;
+}
+#panel .tabs button {
+  flex: 1;
+  background: none;
+  border-radius: 0;
+  padding: 12px 2px;
+  color: #75666a;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -1px;
+  white-space: nowrap;
+}
+#panel .tabs [aria-selected=true] {
+  color: var(--deep);
+  border-color: var(--deep);
+}
+#num {
+  font-style: normal;
+  font-size: 13px;
+  background: #ece2e4;
+  color: #2a1f22;
+  border-radius: 10px;
+  padding: 1px 8px;
+  margin-left: 3px;
+}
+.pb {
+  flex: 1;
+  overflow: auto;
+  padding: 18px 20px 28px;
+  overscroll-behavior: contain;
+}
+.pl {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  background: #211a26;
+  color: #fff;
+  border-radius: 18px;
+  padding: 14px;
+}
+.pl .pi {
+  flex: 1;
+  min-width: 0;
+}
+.pl b,
+.pl small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pl small {
+  opacity: .75;
+  font-size: 13px;
+}
+#panel .pl button {
+  background: rgba(255, 255, 255, .16);
+  color: #fff;
+}
+#panel #pPlay {
+  background: var(--pop);
+  color: #2a1a00;
+}
+.pl .vn.vn {
+  width: 52px;
+  height: 52px;
+  animation-play-state: paused;
+}
+.pl.on .vn.vn {
+  animation-play-state: running;
+}
+.vl {
+  flex: 1 0 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  margin: 0;
+  font-weight: 500;
+}
+.vl input {
+  flex: 1;
+}
+.vl output {
+  width: 3ch;
+  text-align: right;
 }
 #panel input[type=range] {
   width: 100%;
-  height: 44px;
+  height: 36px;
   accent-color: var(--deep);
   margin: 0;
+}
+#panel .vl input {
+  accent-color: var(--pop);
+  height: 28px;
+}
+.seg {
+  display: flex;
+  background: #f3ecee;
+  border-radius: 14px;
+  padding: 4px;
+  margin: 14px 0 0;
+}
+#panel h3 + .seg {
+  margin-top: 0;
+}
+#panel .seg button {
+  flex: 1;
+  background: none;
+  padding: 8px 4px;
+  min-height: 42px;
+  border-radius: 11px;
+  font-size: 15px;
+  white-space: nowrap;
+}
+#panel .seg [aria-pressed=true] {
+  background: #fff;
+  color: var(--deep);
+  box-shadow: 0 1px 5px rgba(40, 10, 20, .2);
+}
+#panel .hint {
+  margin: 10px 0;
+  font-size: 14px;
+}
+.chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  margin: 12px -20px 4px;
+  padding: 3px 20px;
+  scrollbar-width: none;
+}
+.chips::-webkit-scrollbar {
+  display: none;
+}
+#panel .chips button {
+  flex: none;
+  border-radius: 20px;
+  padding: 6px 14px;
+  min-height: 38px;
+  font-size: 14px;
+}
+#panel .chips [aria-pressed=true] {
+  background: var(--deep);
+  color: #fff;
+}
+.songs {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+}
+#panel .songs button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  background: none;
+  border-radius: 12px;
+  padding: 8px 10px;
+  min-height: 54px;
+}
+#panel .songs button:hover {
+  background: #f8f2f4;
+}
+#panel .songs .on {
+  background: #f3ecee;
+}
+.songs span {
+  flex: 1;
+  min-width: 0;
+}
+.songs b,
+.songs small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: 15px;
+}
+.songs small {
+  font-weight: 400;
+  font-size: 13px;
+  color: #75666a;
+}
+.songs .on b {
+  color: var(--deep);
+}
+.songs i {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #efe6e9;
+  display: grid;
+  place-items: center;
+}
+.songs i svg {
+  width: 14px;
+  height: 14px;
+  fill: #5b4a50;
+}
+.songs .on i {
+  background: var(--deep);
+}
+.songs .on i svg {
+  fill: #fff;
+}
+.big {
+  display: block;
+  text-align: center;
+  border: 2px dashed #cbb9be;
+  border-radius: 16px;
+  padding: 20px 12px;
+  margin: 12px 0 0;
+  cursor: pointer;
+}
+.big span {
+  display: block;
+  font-weight: 700;
+  color: var(--deep);
+}
+.big small {
+  color: #75666a;
+  font-weight: 400;
+}
+.big input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.big:focus-within {
+  outline: 3px solid var(--deep);
+  outline-offset: 2px;
+}
+.sw {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 0;
+  margin: 0;
+  border-top: 1px solid #f0e7e9;
+  cursor: pointer;
+}
+.seg + .sw,
+.qt + .sw {
+  margin-top: 18px;
+}
+.sw span {
+  flex: 1;
+}
+.sw b,
+.sw small {
+  display: block;
+  font-weight: 600;
+}
+.sw small {
+  font-weight: 400;
+  font-size: 14px;
+  color: #75666a;
+}
+.sw input {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 52px;
+  height: 30px;
+  border-radius: 15px;
+  background: #cdbfc3;
+  position: relative;
+  transition: background .2s;
+  margin: 0;
+  flex: none;
+  cursor: pointer;
+}
+.sw input::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform .2s;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .3);
+}
+.sw input:checked {
+  background: var(--deep);
+}
+.sw input:checked::before {
+  transform: translateX(22px);
+}
+#panel .wide {
+  width: 100%;
+  margin-top: 12px;
+}
+.lh {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+}
+#panel .lh h3 {
+  margin: 0;
+}
+.acts {
+  display: grid;
+  gap: 8px;
+  margin-top: 14px;
+}
+#panel .acts button {
+  text-align: left;
+  padding: 12px 16px;
+}
+.qt {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+#panel .qt button {
+  padding: 4px;
+  border: 3px solid transparent;
+  border-radius: 14px;
+  font-size: 13px;
+  line-height: 1.3;
+  background: #f8f2f4;
+  display: block;
+}
+#panel .qt [aria-pressed=true] {
+  border-color: var(--deep);
+}
+.qt span {
+  display: block;
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  padding-top: 56.25%;
+  margin-bottom: 5px;
+  background-size: cover;
+  background-position: center;
+}
+.qt svg,
+.qt img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+#pmsg {
+  margin: 0;
+  padding: 0 20px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--deep);
+}
+#pmsg:not(:empty) {
+  padding: 10px 20px 14px;
+  border-top: 1px solid #ece2e4;
+}
+body.pnl #yt,
+body.pnl #disc {
+  right: auto;
+  left: 2.4vw;
 }
 #list {
   list-style: none;
@@ -827,7 +1238,7 @@ input[type=color] {
   margin: 18px 0;
   overflow: hidden;
 }
-.view .msg {
+.view .msg.msg {
   font-size: 15px;
   width: auto;
 }
@@ -1812,7 +2223,7 @@ input[type=color] {
 [data-q="1"] ~ #disc {
   bottom: 12vh;
 }
-#disc .vn {
+.vn {
   flex: none;
   width: 44px;
   height: 44px;
@@ -1936,22 +2347,37 @@ body.mus #stat {
   <button id="bFull" aria-label="Toàn màn hình"></button>
   <button id="bSet" aria-label="Cài đặt"></button>
  </div>
- <aside id="panel" class="sheet" hidden>
-  <header><h2 style="font-size:24px">Cài đặt</h2><button id="bClose">Đóng</button></header>
-  <label for="spd">Tốc độ chạy: <span id="spdv"></span></label>
-  <input type="range" id="spd" min="10" max="60" step="1">
-  <p class="hint" style="margin-top:0">Kéo sang phải để chạy chậm hơn.</p>
-  <label class="chk"><input type="checkbox" id="loop"> Chạy lại lời chúc cũ khi chưa có lời mới</label>
-  <label class="chk"><input type="checkbox" id="mot"> Hiệu ứng chuyển động (tắt nếu máy chạy giật)</label>
-  <label for="song">Nhạc nền</label><select class="field" id="song"></select><p class="cred">Nhạc không hiện cửa sổ: <a href="https://incompetech.com" target="_blank" rel="noopener">Kevin MacLeod (incompetech.com)</a>, giấy phép <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>; Auld Lang Syne do ban nhạc Không quân và Thuỷ quân lục chiến Hoa Kỳ biểu diễn. Bài YouTube phải hiện khung video khi phát, trang để ở cỡ nhỏ nhất được phép.</p>
-  <div class="row" style="flex-wrap:nowrap;margin-top:8px"><input class="field" id="ytv" placeholder="Hoặc dán link YouTube" autocomplete="off" aria-label="Link YouTube"><button id="ytw" style="flex:none">Phát</button></div>
-  <label for="vol">Âm lượng</label><input type="range" id="vol" min="0" max="100">
-  <label for="mus">Hoặc dùng nhạc trên máy (chọn được nhiều bài)</label><input type="file" id="mus" multiple accept="audio/*" style="max-width:100%">
-  <label class="chk"><input type="checkbox" id="appr"> Duyệt trước: lời chúc mới chờ cậu bấm Hiện</label>
-  <div class="row" style="margin-top:18px"><button id="bEdit" hidden>Sửa theme và ảnh</button><button id="bTest">Chạy thử lời chúc mẫu</button><button id="bCat" hidden>Chép link mục riêng</button><button id="bLink">Chép link gửi lời chúc</button><button id="bHome">Về trang tạo sự kiện</button></div>
-  <h2 style="font-size:20px;margin-top:26px">Đã nhận <span id="num">0</span> lời chúc</h2>
-  <div class="row" style="margin-top:8px"><button id="bCopy">Chép tất cả</button></div>
-  <p class="hint" id="pmsg" role="status"></p><ul id="list"></ul>
+ <aside id="panel" class="sheet" aria-label="Cài đặt" hidden>
+  <header><h2>Cài đặt</h2><button id="bClose" class="ib" aria-label="Đóng cài đặt"></button></header>
+  <div class="tabs" role="tablist"><button role="tab" data-t="mu" aria-selected="true">Nhạc</button><button role="tab" data-t="wi" aria-selected="false">Lời chúc <i id="num">0</i></button><button role="tab" data-t="sc" aria-selected="false">Màn hình</button></div>
+  <div class="pb">
+   <section data-p="mu">
+    <div class="pl"><i class="vn" aria-hidden="true"></i><div class="pi"><b id="pn"></b><small id="ps2"></small></div><button id="pPlay" class="ib"></button><button id="pNext" class="ib" aria-label="Bài tiếp theo"></button>
+     <label class="vl"><span>Âm lượng</span><input type="range" id="vol" min="0" max="100"><output id="volv"></output></label></div>
+    <div class="seg" id="msrc"><button data-s="fr">Có sẵn</button><button data-s="yt">YouTube</button><button data-s="my">Nhạc của cậu</button></div>
+    <p class="hint" id="mhint"></p>
+    <div class="row" id="ytbox" style="flex-wrap:nowrap"><input class="field" id="ytv" placeholder="Dán link YouTube" autocomplete="off" aria-label="Link YouTube"><button id="ytw" style="flex:none">Phát</button></div>
+    <label class="big" id="mybox"><input type="file" id="mus" multiple accept="audio/*"><span>Chọn nhạc từ máy</span><small>Chọn được nhiều bài một lúc</small></label>
+    <div class="chips" id="moc"></div><ul class="songs" id="songs"></ul>
+    <details class="cred"><summary>Nguồn nhạc và giấy phép</summary>Nhạc không hiện cửa sổ: <a href="https://incompetech.com" target="_blank" rel="noopener">Kevin MacLeod (incompetech.com)</a>, giấy phép <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>; Auld Lang Syne do ban nhạc Không quân và Thuỷ quân lục chiến Hoa Kỳ biểu diễn. Bài YouTube phải hiện khung video khi phát, trang để ở cỡ nhỏ nhất được phép.</details>
+   </section>
+   <section data-p="wi" hidden>
+    <h3>Tốc độ bay</h3><div class="seg" id="sspd"><button data-v="12">Nhanh</button><button data-v="20">Vừa</button><button data-v="30">Chậm</button><button data-v="45">Rất chậm</button></div>
+    <input type="range" id="spd" min="10" max="60" step="1" aria-label="Tốc độ bay"><p class="hint" style="margin-top:0">Mất <span id="spdv"></span> để đi hết màn hình</p>
+    <h3>Cỡ khung lời chúc</h3><div class="seg" id="ssz"><button data-v="0.8">Nhỏ</button><button data-v="1">Vừa</button><button data-v="1.3">To</button><button data-v="1.65">Rất to</button></div>
+    <label class="sw"><span><b>Chạy lại lời chúc cũ</b><small>Khi chưa có lời mới</small></span><input type="checkbox" id="loop"></label>
+    <label class="sw"><span><b>Duyệt trước khi hiện</b><small>Lời mới chờ cậu bấm Hiện</small></span><input type="checkbox" id="appr"></label>
+    <button id="bTest" class="wide">Chạy thử lời chúc mẫu</button>
+    <div class="lh"><h3>Đã nhận</h3><button id="bCopy">Chép tất cả</button></div>
+    <p class="hint" id="none">Chưa có lời chúc nào. Mọi người quét mã QR là gửi được.</p><ul id="list"></ul>
+   </section>
+   <section data-p="sc" hidden>
+    <h3>Đổi theme nhanh</h3><div class="qt" id="qt"></div>
+    <label class="sw"><span><b>Hiệu ứng chuyển động</b><small>Tắt nếu máy chạy giật</small></span><input type="checkbox" id="mot"></label>
+    <div class="acts"><button id="pFull">Toàn màn hình</button><button id="bEdit" hidden>Sửa chữ, ảnh và theme</button><button id="bLink">Chép link gửi lời chúc</button><button id="bCat" hidden>Chép link mục riêng</button><button id="bHome">Về trang tạo sự kiện</button></div>
+   </section>
+  </div>
+  <p id="pmsg" role="status"></p>
  </aside>
  <audio id="aud"></audio>
 </main>
@@ -4286,7 +4712,7 @@ const DB = "https://loi-chuc-ha-default-rtdb.asia-southeast1.firebasedatabase.ap
     const put = (o) => {
       if (ps.length < (v.real ? 1100 : 520)) ps.push({ a: 0, r: R(0, 6.3), vr: R(-2, 2), vx: 0, vy: 0, g: 0, dr: 0, l: 99, w: R(0, 6.3), ...o });
     };
-    const conf = (X, Y, vx, vy, l = 9) => put({ t: "c", x: X, y: Y, vx, vy, g: vy < 0 ? 620 * u : 0, dr: vy < 0 ? 1.1 : 0, s: R(7, 13) * u, c: pick(C), l, mv: R(70, 130) * u, vr: R(-4, 4) });
+    const conf2 = (X, Y, vx, vy, l = 9) => put({ t: "c", x: X, y: Y, vx, vy, g: vy < 0 ? 620 * u : 0, dr: vy < 0 ? 1.1 : 0, s: R(7, 13) * u, c: pick(C), l, mv: R(70, 130) * u, vr: R(-4, 4) });
     const rgb = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16) / 255);
     const boom = (X, Y) => {
       if (v.real) {
@@ -4311,7 +4737,7 @@ const DB = "https://loi-chuc-ha-default-rtdb.asia-southeast1.firebasedatabase.ap
       put({ t: "r", x: X, y: H, vx: R(-20, 20) * u, vy: -Math.sqrt(2 * g * (H - ty)), g, s: 3.5 * u, c: "#ffe7a8", l: 9 });
     };
     const cannon = (n = 26) => [[0, 1], [W, -1]].forEach(([X, f]) => {
-      for (let i = 0; i < n; i++) conf(X, H * 0.96, f * R(160, 820) * u, -R(620, 1250) * u, 8);
+      for (let i = 0; i < n; i++) conf2(X, H * 0.96, f * R(160, 820) * u, -R(620, 1250) * u, 8);
     });
     const heart = (X, Y) => put({ t: "h", x: X, y: Y, vy: -R(70, 150) * u, s: R(12, 26) * u, c: pick(["#ff5f7e", "#fff", "#ffd23f"]), l: R(4, 6), r: R(-0.3, 0.3), vr: 0 });
     const petal = (c) => put({ t: "p", x: R(-0.1, 1) * W, y: -20, vx: R(15, 60) * u, vy: R(45, 95) * u, s: R(8, 14) * u, c, l: 26 });
@@ -4320,7 +4746,7 @@ const DB = "https://loi-chuc-ha-default-rtdb.asia-southeast1.firebasedatabase.ap
     const MK = {
       foil,
       balloon: () => put({ t: "b", x: R(0.03, 0.97) * W, y: H * 1.12, vy: -R(60, 110) * u, s: R(30, 52) * u, c: pick(balloonC), l: 40, r: 0, vr: 0 }),
-      conf: () => conf(R(0, 1) * W, -15, 0, R(70, 140) * u, 20),
+      conf: () => conf2(R(0, 1) * W, -15, 0, R(70, 140) * u, 20),
       fire: () => rocket(),
       petal: () => petal(pick(PP)),
       bubble: () => put({ t: "o", x: R(0, 1) * W, y: H + 15, vy: -R(50, 130) * u, s: R(4, 15) * u, c: pick(C), l: 20 }),
@@ -5039,7 +5465,7 @@ const DB = "https://loi-chuc-ha-default-rtdb.asia-southeast1.firebasedatabase.ap
       var _a;
       const old = evOf(room2), r = room2 || rnd(16), k = (old == null ? void 0 : old.key) || rnd(28);
       S.t = ttl.value.trim().normalize("NFC") || TH[S.k].t;
-      const x = S.h === "x", c = { k: S.k, h: S.h, t: S.t, fx: S.fx, c1: S.c1, c2: S.c2, tc: S.tc, ft: S.ft, tx: S.tx, dk: S.dk, qp: S.qp, ht: S.ht, zn: S.zn, mu: S.mu, bt: x ? S.bt : "" }, g = { b: x ? S.b : "", p: S.p };
+      const x = S.h === "x", c = conf(S), g = { b: x ? S.b : "", p: S.p };
       $("go").disabled = $("go2").disabled = true;
       msg("Đang lưu sự kiện");
       try {
@@ -5084,9 +5510,9 @@ const DB = "https://loi-chuc-ha-default-rtdb.asia-southeast1.firebasedatabase.ap
       ani($("wt"), document.title, S);
       $("wt").hidden = noT(S);
       $("wall").dataset.q = S.qp;
-      if ($("song") && !songId) $("song").value = "";
+      if (ready) ready();
     };
-    let songId = "";
+    let songId = "", ready = null;
     scene();
     if (!cfg && base) Promise.all([get(e.r, "c"), get(e.r, "g")]).then(([c, g]) => {
       if (c) {
@@ -5188,16 +5614,16 @@ const DB = "https://loi-chuc-ha-default-rtdb.asia-southeast1.firebasedatabase.ap
       el.classList.add("big");
       if (big) bigOn = true;
       const w = el.offsetWidth, h = el.offsetHeight, y1 = top + n * lh + Math.max(0, (lh - h) / 2), sc = big ? Math.max(1, Math.min(1.75, W * 0.84 / w, H * 0.6 / h)) : 1, x1 = Math.max(0, W * 0.98 - w), cx = big ? W / 2 : x1 + w / 2, cy = big ? H * 0.56 : Math.min(y1 + h / 2, H - eh * 0.5);
-      const ex = cx - ew / 2, ey = cy - eh / 2, T = (x, y, r = 0, a = 1, b = a) => `translate(${x}px,${y}px) rotate(${r}deg) scale(${a},${b})`, D = big ? 3e3 : 2300, L = [], go = (e2, k, o2) => {
+      const ex = cx - ew / 2, ey = cy - eh / 2, T = (x, y, r = 0, a = 1, b = a) => `translate(${x}px,${y}px) rotate(${r}deg) scale(${a},${b})`, D = big ? 3e3 : 2300, L = [], go2 = (e2, k, o2) => {
         const a = e2.animate(k, { fill: "both", ...o2 });
         L.push(a);
         return a;
       };
       let dead = false, main = null;
-      go(env, [{ transform: T(ex, H + eh * 0.2, -14, 0.9), easing: "cubic-bezier(.2,.8,.35,1)" }, { transform: T(ex, ey - eh * 0.16, 7, 0.98, 1.05), offset: 0.2, easing: "cubic-bezier(.5,0,.8,.5)" }, { transform: T(ex, ey, 0, 1.07, 0.92), offset: 0.29, easing: "ease-out" }, { transform: T(ex, ey - eh * 0.05, -3, 0.98, 1.03), offset: 0.35 }, { transform: T(ex, ey, 3, 1), offset: 0.41 }, { transform: T(ex, ey, -3, 1), offset: 0.46 }, { transform: T(ex, ey, 0, 1), offset: 0.5 }, { transform: T(ex, ey, 0, 1), offset: 0.72, opacity: 1, easing: "ease-in" }, { transform: T(ex, H + eh * 0.3, 12, 0.92), opacity: 0.9 }], { duration: D });
-      go(env.querySelector(".fp"), [{ transform: "rotateX(0deg)" }, { transform: "rotateX(178deg)" }], { duration: D * 0.12, delay: D * 0.5, easing: "ease-in-out" });
-      go(env.querySelector(".gl"), [{ opacity: 0 }, { opacity: 1, offset: 0.35 }, { opacity: 0 }], { duration: D * 0.36, delay: D * 0.52 });
-      const C = (x, y, a) => `translate(${x - w / 2}px,${y - h / 2}px) scale(${a})`, out = go(el, [{ transform: C(cx, ey + eh * 0.12, 0.02), opacity: 0 }, { transform: C(cx, ey + eh * 0.1, 0.2 * sc), opacity: 1, offset: 0.12 }, { transform: C(cx, cy - (big ? eh * 0.14 : 0), 1.1 * sc), offset: 0.7, easing: "ease-in-out" }, { transform: C(cx, cy, sc), opacity: 1 }], { duration: D * 0.3, delay: D * 0.6, easing: "ease-out" });
+      go2(env, [{ transform: T(ex, H + eh * 0.2, -14, 0.9), easing: "cubic-bezier(.2,.8,.35,1)" }, { transform: T(ex, ey - eh * 0.16, 7, 0.98, 1.05), offset: 0.2, easing: "cubic-bezier(.5,0,.8,.5)" }, { transform: T(ex, ey, 0, 1.07, 0.92), offset: 0.29, easing: "ease-out" }, { transform: T(ex, ey - eh * 0.05, -3, 0.98, 1.03), offset: 0.35 }, { transform: T(ex, ey, 3, 1), offset: 0.41 }, { transform: T(ex, ey, -3, 1), offset: 0.46 }, { transform: T(ex, ey, 0, 1), offset: 0.5 }, { transform: T(ex, ey, 0, 1), offset: 0.72, opacity: 1, easing: "ease-in" }, { transform: T(ex, H + eh * 0.3, 12, 0.92), opacity: 0.9 }], { duration: D });
+      go2(env.querySelector(".fp"), [{ transform: "rotateX(0deg)" }, { transform: "rotateX(178deg)" }], { duration: D * 0.12, delay: D * 0.5, easing: "ease-in-out" });
+      go2(env.querySelector(".gl"), [{ opacity: 0 }, { opacity: 1, offset: 0.35 }, { opacity: 0 }], { duration: D * 0.36, delay: D * 0.52 });
+      const C = (x, y, a) => `translate(${x - w / 2}px,${y - h / 2}px) scale(${a})`, out = go2(el, [{ transform: C(cx, ey + eh * 0.12, 0.02), opacity: 0 }, { transform: C(cx, ey + eh * 0.1, 0.2 * sc), opacity: 1, offset: 0.12 }, { transform: C(cx, cy - (big ? eh * 0.14 : 0), 1.1 * sc), offset: 0.7, easing: "ease-in-out" }, { transform: C(cx, cy, sc), opacity: 1 }], { duration: D * 0.3, delay: D * 0.6, easing: "ease-out" });
       const pop = setTimeout(() => {
         if (dead) return;
         fx.pop && fx.pop(cx, ey + eh * 0.1, big ? 70 : 22);
@@ -5225,7 +5651,7 @@ const DB = "https://loi-chuc-ha-default-rtdb.asia-southeast1.firebasedatabase.ap
         if (dead) return;
         o.busy = false;
         el.classList.remove("big");
-        main = go(el, [{ transform: `translate(${x1}px,${y1}px)` }, { transform: `translate(${-w}px,${y1}px)` }], { duration: (x1 + w) / W * 1e3, easing: "linear" });
+        main = go2(el, [{ transform: `translate(${x1}px,${y1}px)` }, { transform: `translate(${-w}px,${y1}px)` }], { duration: (x1 + w) / W * 1e3, easing: "linear" });
         main.playbackRate = 1 / sec;
         if (paused) main.pause();
         main.onfinish = () => {
@@ -5237,7 +5663,7 @@ const DB = "https://loi-chuc-ha-default-rtdb.asia-southeast1.firebasedatabase.ap
       out.onfinish = () => {
         if (dead) return;
         if (!big) return away();
-        const back = go(el, [{ transform: C(cx, cy, sc) }, { transform: C(x1 + w / 2, y1 + h / 2, 1) }], { duration: 900, delay: 2600, easing: "ease-in-out" });
+        const back = go2(el, [{ transform: C(cx, cy, sc) }, { transform: C(x1 + w / 2, y1 + h / 2, 1) }], { duration: 900, delay: 2600, easing: "ease-in-out" });
         back.onfinish = () => {
           bigOn = false;
           away();
@@ -5245,7 +5671,7 @@ const DB = "https://loi-chuc-ha-default-rtdb.asia-southeast1.firebasedatabase.ap
       };
       if (paused) o.an.pause();
     };
-    let tick = 0, hold = null;
+    let tick = 0, hold = null, msz = store.get("msz", 1);
     setInterval(() => {
       if (dirty) {
         dirty = false;
@@ -5254,7 +5680,7 @@ const DB = "https://loi-chuc-ha-default-rtdb.asia-southeast1.firebasedatabase.ap
       $("empty").hidden = !!S.ht || !!live.size || [...all.keys()].some((i) => !hid.has(i));
       if (!$("empty").hidden && !look(S).img) $("empty").style.top = Math.max(innerHeight * 0.18, $("wt").hidden ? 0 : $("wt").getBoundingClientRect().bottom + innerHeight * 0.025) + "px";
       if (paused || document.hidden) return;
-      const f = Math.min(44, Math.max(15, innerWidth * 0.0148)), box = S.zn == 1 ? innerHeight * 0.47 : Math.max(S.qp % 3 == 0 || S.qp == 3 ? $("qr").getBoundingClientRect().bottom : 0, S.ht ? 0 : $("wt").getBoundingClientRect().bottom, innerHeight * 0.03) + 8;
+      const f = Math.min(44, Math.max(15, innerWidth * 0.0148)) * msz, box = S.zn == 1 ? innerHeight * 0.47 : Math.max(S.qp % 3 == 0 || S.qp == 3 ? $("qr").getBoundingClientRect().bottom : 0, S.ht ? 0 : $("wt").getBoundingClientRect().bottom, innerHeight * 0.03) + 8;
       const ph = [...all.values()].some((m2) => m2.i && !hid.has(m2.id)), area = innerHeight * (S.zn == 2 ? 0.55 : look(S).bot || 0.97) - box, n = Math.max(1, Math.floor(area / (f * (ph ? 8.2 : 6.3)))), h = area / n;
       if (tick-- > 0) return;
       const lx = S.k == "newyear" && mo;
@@ -5284,8 +5710,29 @@ const DB = "https://loi-chuc-ha-default-rtdb.asia-southeast1.firebasedatabase.ap
         tick = fresh.length ? 2 : Math.round(sec / 6);
       }
     }, 400);
+    const seg = (id, v) => [...$(id).children].forEach((b) => b.setAttribute("aria-pressed", b.dataset.v == v || b.dataset.s == v)), segOn = (id, f) => $(id).onclick = (x) => {
+      const b = x.target.closest("button");
+      if (b) f(b);
+    };
+    const size = () => {
+      document.documentElement.style.setProperty("--ms", msz);
+      seg("ssz", msz);
+    };
+    size();
+    segOn("ssz", (b) => {
+      msz = +b.dataset.v;
+      store.set("msz", msz);
+      size();
+    });
+    segOn("sspd", (b) => {
+      sec = +b.dataset.v;
+      $("spd").value = sec;
+      store.set("sec", sec);
+      rate();
+    });
     const rate = () => {
-      $("spdv").textContent = sec + " giây để đi hết màn hình";
+      $("spdv").textContent = sec + " giây";
+      seg("sspd", sec);
       live.forEach((o) => o.an.playbackRate = 1 / sec);
     };
     $("spd").value = sec;
@@ -5328,8 +5775,12 @@ const DB = "https://loi-chuc-ha-default-rtdb.asia-southeast1.firebasedatabase.ap
     ic("bMusic", "music");
     ic("bFull", "full");
     ic("bSet", "set");
-    const say = (s) => {
+    const sayT = {}, say = (s) => {
       $("pmsg").textContent = s;
+      clearTimeout(sayT.t);
+      sayT.t = setTimeout(() => {
+        $("pmsg").textContent = "";
+      }, 5e3);
     }, copy = async (s, ok) => {
       try {
         await navigator.clipboard.writeText(s);
@@ -5340,11 +5791,6 @@ const DB = "https://loi-chuc-ha-default-rtdb.asia-southeast1.firebasedatabase.ap
     };
     const aud = $("aud");
     let file = false;
-    const sset = () => {
-      $("song").innerHTML = muHTML(S.k, songId);
-      $("song").value = songId;
-    };
-    sset();
     const mstop = () => {
       aud.pause();
       Mu.stop();
@@ -5363,14 +5809,9 @@ const DB = "https://loi-chuc-ha-default-rtdb.asia-southeast1.firebasedatabase.ap
       $("bMusic").classList.toggle("act", mon());
       $("bMusic").setAttribute("aria-label", mon() ? "Tắt nhạc" : "Bật nhạc");
     };
-    $("song").onchange = (x) => {
-      songId = x.target.value;
-      file = false;
-      mplay();
-      mi();
-    };
     $("vol").value = store.get("vol", 60);
     const vv = () => {
+      $("volv").textContent = $("vol").value;
       Mu.vol(+$("vol").value);
       aud.volume = $("vol").value / 100;
     };
@@ -5410,17 +5851,156 @@ const DB = "https://loi-chuc-ha-default-rtdb.asia-southeast1.firebasedatabase.ap
         file = true;
         mplay();
         setTimeout(mi, 300);
+        songs();
       }
     };
+    let src = "fr", oc = "", seen = "";
+    const nm = (t) => {
+      const m = t.match(/^(.*?) \((.*)\)$/);
+      return m ? [m[1], m[2]] : t.includes(", ") ? [t.slice(0, t.indexOf(", ")), t.slice(t.indexOf(", ") + 2)] : [t, ""];
+    };
+    const cur = () => file ? aud.paused ? "" : "my:" + fi : Fr.on ? Fr.id : Yt.on ? Yt.id : Music.on ? Music.id : "";
+    const rows = (a = src, k = oc || S.k) => a == "my" ? fl.map((f, i) => ["my:" + i, f.name.replace(/\.[^.]+$/, ""), ""]) : a == "yt" ? YL[k].map(([i, n]) => ["yt:" + i, ...nm(n)]) : FR[k].map(([i, n]) => ["fr:" + i, ...nm(n)]).concat(Object.entries(SONG).filter(([i]) => new Set(DEFSONG[k]).has(i)).map(([i, v]) => [i, nm(v.n)[0], "Hoà âm, không cần mạng"]));
+    const find = (c) => {
+      for (const a of ["my", "fr", "yt"]) for (const k of Object.keys(TH)) {
+        const l = rows(a, k), i = l.findIndex((x) => x[0] == c);
+        if (i >= 0) return [l, i];
+      }
+      return [rows(), -1];
+    };
+    const go = (id) => {
+      if (/^my:/.test(id)) {
+        fi = +id.slice(3);
+        fgo();
+        file = true;
+      } else {
+        file = false;
+        songId = id == "auto" ? "auto:" + S.k : id;
+      }
+      mplay();
+      setTimeout(mi, 150);
+      setTimeout(songs, 200);
+    };
+    const songs = () => {
+      const c = cur(), au1 = mon() && !file && /^auto:/.test(songId || song(S));
+      seen = c + mon();
+      seg("msrc", src);
+      $("ytbox").hidden = src != "yt";
+      $("mybox").hidden = src != "my";
+      $("moc").hidden = src == "my";
+      $("mhint").textContent = { fr: "Góc màn hình chỉ có đĩa xoay nhỏ.", yt: "YouTube bắt buộc hiện khung video nhỏ ở góc khi phát.", my: "Phát từ máy này, chỉ hiện đĩa xoay. Nhạc không tải lên mạng." }[src];
+      $("moc").innerHTML = Object.keys(TH).sort((a, b2) => (b2 == S.k) - (a == S.k)).map((k) => `<button data-k="${k}" aria-pressed="${k == (oc || S.k)}">${TH[k].n}</button>`).join("");
+      const l = rows(), au = src == "fr" && (oc || S.k) == S.k ? [["auto", "Tự động theo dịp", "Tự chuyển bài, hợp với " + TH[S.k].n.toLowerCase()]] : [];
+      $("songs").innerHTML = au.concat(l).map(([i, n, a]) => {
+        const on = i == "auto" ? au1 : i == c;
+        return `<li><button data-i="${esc(i)}" class="${on ? "on" : ""}"><i><svg viewBox="0 0 24 24" aria-hidden="true">${on ? '<path d="M4 10h4v10H4zM10 4h4v16h-4zM16 13h4v7h-4z"/>' : '<path d="M7 4l13 8-13 8z"/>'}</svg></i><span><b>${esc(n)}</b>${a ? `<small>${esc(a)}</small>` : ""}</span></button></li>`;
+      }).join("");
+      const f = c ? find(c) : 0, t = f && f[1] >= 0 ? f[0][f[1]] : 0, b = mon();
+      $("pn").textContent = b ? t ? t[1] : c && own_(SONG, c) ? nm(SONG[c].n)[0] : "Link YouTube của cậu" : "Chưa phát nhạc";
+      $("ps2").textContent = b ? t && t[2] || (Yt.on ? "YouTube" : file ? "Nhạc của cậu" : "Nhạc có sẵn") : "Chọn một bài bên dưới";
+      $("pPlay").parentNode.classList.toggle("on", b);
+      ic("pPlay", b ? "stop" : "play");
+      $("pPlay").setAttribute("aria-label", b ? "Dừng nhạc" : "Phát nhạc");
+    };
+    segOn("msrc", (b) => {
+      src = b.dataset.s;
+      songs();
+    });
+    $("moc").onclick = (x) => {
+      const k = x.target.dataset.k;
+      if (k) {
+        oc = k;
+        songs();
+        $("moc").querySelector(`[data-k=${k}]`).focus({ preventScroll: true });
+      }
+    };
+    $("songs").onclick = (x) => {
+      const b = x.target.closest("button");
+      if (!b) return;
+      const i = b.dataset.i;
+      if (i == cur() || i == "auto" && b.className == "on") {
+        mstop();
+        mi();
+        songs();
+      } else go(i);
+    };
+    $("pPlay").onclick = () => {
+      mon() ? mstop() : mplay();
+      setTimeout(() => {
+        mi();
+        songs();
+      }, 150);
+    };
+    $("pNext").onclick = () => {
+      const [l, i] = find(cur());
+      if (l.length) go(l[(i + 1) % l.length][0]);
+    };
+    setInterval(() => {
+      if (!$("panel").hidden && cur() + mon() != seen) {
+        const f = document.activeElement, i = f && f.dataset.i;
+        songs();
+        if (i != null) {
+          const n = [...$("songs").querySelectorAll("button")].find((b) => b.dataset.i == i);
+          n && n.focus({ preventScroll: true });
+        }
+      }
+    }, 700);
+    let own0 = S.h === "x";
+    const quick = () => {
+      own0 = own0 || S.h === "x" || !!S.bt;
+      $("qt").innerHTML = (own0 ? ["x"] : []).concat(ORD(S.k)).map((i) => {
+        const v = i == "x" ? null : V[S.k][i];
+        return `<button data-h="${i}" aria-pressed="${S.h === i}"><span style="background-color:${v ? v.bg : S.c1};${v || !S.bt ? "" : `background-image:url(${S.bt})`}">${!v ? "" : v.img ? `<img src="${v.img}" alt="">` : v.gl ? `<img src="${shot(v.gl)}" alt="">${v.over ? `<svg viewBox="0 0 1600 900" aria-hidden="true">${ART[v.a]()}</svg>` : ""}` : `<svg viewBox="0 0 1600 900" aria-hidden="true">${ART[v.a]()}</svg>`}</span>${v ? v.n : "Theme của cậu"}</button>`;
+      }).join("");
+    };
+    $("qt").onclick = async (x) => {
+      const b = x.target.closest("button");
+      if (!b) return;
+      const h = b.dataset.h == "x" ? "x" : +b.dataset.h;
+      S.h = e.h = h;
+      scene();
+      [...$("qt").children].forEach((c) => c.setAttribute("aria-pressed", c == b));
+      try {
+        history.replaceState(null, "", link("man", e));
+      } catch {
+      }
+      if (kk && base) {
+        const ev2 = store.get("events", []), o = ev2.find((q2) => q2.r == e.r);
+        if (o) {
+          o.h = h;
+          store.set("events", ev2);
+        }
+        try {
+          await own(e.r, kk, { c: conf(S) });
+          say("Đã đổi và lưu theme");
+        } catch {
+          say("Đã đổi trên màn hình này, chưa lưu được");
+        }
+      } else say("Đã đổi trên màn hình này");
+    };
+    const tab = (t) => {
+      document.querySelectorAll("#panel [data-t]").forEach((b) => b.setAttribute("aria-selected", b.dataset.t == t));
+      document.querySelectorAll("#panel [data-p]").forEach((p) => p.hidden = p.dataset.p != t);
+      document.querySelector(".pb").scrollTop = 0;
+      if (t == "sc") quick();
+      if (t == "mu") songs();
+    };
+    document.querySelector("#panel .tabs").onclick = (x) => {
+      const b = x.target.closest("[data-t]");
+      b && tab(b.dataset.t);
+    };
+    ic("bClose", "x");
+    ic("pNext", "next");
+    $("pFull").onclick = () => $("bFull").click();
+    ready = () => {
+      if (!$("panel").hidden) songs();
+    };
+    songs();
     $("ytw").onclick = () => {
       const i = ytId($("ytv").value);
       if (!i) return say("Link YouTube chưa đúng");
       $("ytv").value = "";
-      songId = "yt:" + i;
-      file = false;
-      sset();
-      mplay();
-      mi();
+      go("yt:" + i);
     };
     $("bMusic").onclick = () => {
       mon() ? mstop() : mplay();
@@ -5433,12 +6013,16 @@ const DB = "https://loi-chuc-ha-default-rtdb.asia-southeast1.firebasedatabase.ap
       document.fullscreenElement ? document.exitFullscreen() : (_b2 = (_a2 = document.documentElement).requestFullscreen) == null ? void 0 : _b2.call(_a2).catch(() => {
       });
     };
-    $("bSet").onclick = () => {
-      $("panel").hidden = !$("panel").hidden;
+    const pan = (o) => {
+      $("panel").hidden = !o;
+      document.body.classList.toggle("pnl", o);
+      if (o) {
+        songs();
+        document.querySelector("#panel [aria-selected=true]").focus({ preventScroll: true });
+      } else $("bSet").focus({ preventScroll: true });
     };
-    $("bClose").onclick = () => {
-      $("panel").hidden = true;
-    };
+    $("bSet").onclick = () => pan($("panel").hidden);
+    $("bClose").onclick = () => pan(false);
     $("bTest").onclick = () => {
       TH[S.k].s.forEach((x, i) => fresh.push({ id: "t" + Date.now() + i, x, n: i % 2 ? "Lời chúc mẫu" : "", a: i * 3 % 8, c: i + 1 }));
       say("Đang chạy lời chúc mẫu, không lưu lại");
@@ -5451,6 +6035,8 @@ const DB = "https://loi-chuc-ha-default-rtdb.asia-southeast1.firebasedatabase.ap
     $("bCopy").onclick = () => copy([...all.values()].filter((m) => !hid.has(m.id)).map((m) => (m.n ? m.n + ": " : "") + m.x).join("\n"), "Đã chép tất cả lời chúc");
     function list() {
       $("num").textContent = all.size;
+      $("none").hidden = all.size > 0;
+      $("bCopy").hidden = !all.size;
       $("list").innerHTML = [...all.values()].reverse().map((m) => `<li class="${hid.has(m.id) ? "off" : ""}">${m.i ? `<img src="${m.i}" alt="">` : ""}<span>${m.n ? `<b>${esc(m.n)}:</b> ` : ""}${esc(m.x)}</span><button data-h="${esc(m.id)}">${hid.has(m.id) ? "Hiện" : "Ẩn"}</button>${kk ? `<button data-d="${esc(m.id)}">Xoá</button>` : ""}</li>`).join("");
     }
     $("list").onclick = async (x) => {
@@ -5511,7 +6097,7 @@ const DB = "https://loi-chuc-ha-default-rtdb.asia-southeast1.firebasedatabase.ap
     wake();
     addEventListener("keydown", (x) => {
       if (x.key == "Escape") {
-        if (!$("panel").hidden) $("panel").hidden = true;
+        if (!$("panel").hidden) $("bClose").click();
         else if (!document.fullscreenElement) $("bExit").focus();
       }
       if (x.key == " " && x.target == document.body) {
@@ -6218,6 +6804,9 @@ vec2 q=gl_FragCoord.xy/R;c*=1.-.35*pow(length(q-.5)*1.2,2.);gl_FragColor=vec4(c,
       get on() {
         return on;
       },
+      get id() {
+        return nid;
+      },
       get now() {
         return [SONG[nid].n.split(" (")[0], Math.max(0, cx.currentTime - nt) % nl / nl];
       },
@@ -6303,6 +6892,8 @@ vec2 q=gl_FragCoord.xy/R;c*=1.-.35*pow(length(q-.5)*1.2,2.);gl_FragColor=vec4(c,
     };
     return { get on() {
       return on;
+    }, get id() {
+      return "fr:" + l[i][0];
     }, get now() {
       return [l[i][1].split(",")[0], a.duration ? a.currentTime / a.duration : 0];
     }, vol(v) {
@@ -6395,6 +6986,9 @@ vec2 q=gl_FragCoord.xy/R;c*=1.-.35*pow(length(q-.5)*1.2,2.);gl_FragColor=vec4(c,
     return {
       get on() {
         return !!want;
+      },
+      get id() {
+        return "yt:" + want;
       },
       vol(v) {
         vol = v;
@@ -6558,7 +7152,8 @@ vec2 q=gl_FragCoord.xy/R;c*=1.-.35*pow(length(q-.5)*1.2,2.);gl_FragColor=vec4(c,
   };
   const evOf = (r) => store.get("events", []).find((e) => e.r == r);
   const MUC = [{ r: "mausinhnhatseptruong", t: "Sinh nhật sếp Trưởng", k: "birthday", h: "x", c1: "#1d5fc4", fix: 1 }];
-  const I = { pause: '<path d="M9 5v14M15 5v14"/>', play: '<path d="M8 5l11 7-11 7z"/>', music: '<path d="M9 18V6l10-2v12"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="16.500" cy="16" r="2.500"/>', full: '<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>', set: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>' };
+  const conf = (S) => ({ k: S.k, h: S.h, t: S.t, fx: S.fx, c1: S.c1, c2: S.c2, tc: S.tc, ft: S.ft, tx: S.tx, dk: S.dk, qp: S.qp, ht: S.ht, zn: S.zn, mu: S.mu, bt: S.bt || "" });
+  const I = { x: '<path d="M6 6l12 12M18 6L6 18"/>', next: '<path d="M6 5l9 7-9 7zM18 5v14"/>', stop: '<path d="M7 7h10v10H7z"/>', pause: '<path d="M9 5v14M15 5v14"/>', play: '<path d="M8 5l11 7-11 7z"/>', music: '<path d="M9 18V6l10-2v12"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="16.500" cy="16" r="2.500"/>', full: '<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>', set: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>' };
   const ic = (id, n) => $(id).innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
   addEventListener("keydown", (e) => {
     const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key], a = document.activeElement;
