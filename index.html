@@ -4800,7 +4800,7 @@ const DB = "https://loi-chuc-ha-default-rtdb.asia-southeast1.firebasedatabase.ap
       $("run").append(el, env);
       el.classList.add("big");
       if (big) bigOn = true;
-      const w = el.offsetWidth, h = el.offsetHeight, y1 = top + n * lh + Math.max(0, (lh - h) / 2), sc = big ? Math.max(1, Math.min(1.75, W * 0.84 / w, H * 0.6 / h)) : 1, cx = big ? W / 2 : Math.min(W - w / 2 - W * 0.02, Math.max(w / 2, W * (0.62 + Math.random() * 0.2))), cy = big ? H * 0.56 : Math.min(y1 + h / 2, H - eh * 0.5), x1 = big ? Math.max(0, Math.min(W - w, W * 0.5)) : cx - w / 2;
+      const w = el.offsetWidth, h = el.offsetHeight, y1 = top + n * lh + Math.max(0, (lh - h) / 2), sc = big ? Math.max(1, Math.min(1.75, W * 0.84 / w, H * 0.6 / h)) : 1, x1 = Math.max(0, W * 0.98 - w), cx = big ? W / 2 : x1 + w / 2, cy = big ? H * 0.56 : Math.min(y1 + h / 2, H - eh * 0.5);
       const ex = cx - ew / 2, ey = cy - eh / 2, T = (x, y, r = 0, a = 1, b = a) => `translate(${x}px,${y}px) rotate(${r}deg) scale(${a},${b})`, D = big ? 3e3 : 2300, L = [], go = (e2, k, o2) => {
         const a = e2.animate(k, { fill: "both", ...o2 });
         L.push(a);
@@ -4858,7 +4858,7 @@ const DB = "https://loi-chuc-ha-default-rtdb.asia-southeast1.firebasedatabase.ap
       };
       if (paused) o.an.pause();
     };
-    let tick = 0;
+    let tick = 0, hold = null;
     setInterval(() => {
       if (dirty) {
         dirty = false;
@@ -4868,12 +4868,29 @@ const DB = "https://loi-chuc-ha-default-rtdb.asia-southeast1.firebasedatabase.ap
       if (paused || document.hidden) return;
       const f = Math.min(56, Math.max(16, innerWidth * 0.019)), box = S.zn == 1 ? innerHeight * 0.47 : Math.max(S.qp % 3 == 0 || S.qp == 3 ? $("qr").getBoundingClientRect().bottom : 0, S.ht ? 0 : $("wt").getBoundingClientRect().bottom, innerHeight * 0.03) + 8;
       const ph = [...all.values()].some((m2) => m2.i && !hid.has(m2.id)), area = innerHeight * (S.zn == 2 ? 0.55 : look(S).bot || 0.97) - box, n = Math.max(1, Math.floor(area / (f * (ph ? 8.2 : 6.3)))), h = area / n;
+      if (tick-- > 0) return;
+      const lx = S.k == "newyear" && mo;
+      if (lx) {
+        if (hold && (hid.has(hold.id) || live.has(hold.id) || hold.id[0] != "t" && !all.has(hold.id) || loop && !hold.nw && fresh.length)) hold = null;
+        if (!hold) {
+          hold = next();
+          if (!hold) return;
+          const t = document.createElement("div");
+          t.innerHTML = card(hold);
+          const c = t.firstChild;
+          c.style.visibility = "hidden";
+          $("run").append(c);
+          hold.w = c.offsetWidth;
+          c.remove();
+        }
+      }
       const free = [...Array(n).keys()].filter((i) => {
         const o = lanes[i];
-        return !o || !o.el.isConnected || !o.busy && o.el.getBoundingClientRect().right < innerWidth * (fresh.length ? 0.96 : 0.8);
+        return !o || !o.el.isConnected || !o.busy && o.el.getBoundingClientRect().right < (lx ? innerWidth * 0.96 - hold.w : innerWidth * (fresh.length ? 0.96 : 0.8));
       });
-      if (!free.length || tick-- > 0) return;
-      const m = next();
+      if (!free.length) return;
+      const m = lx ? hold : next();
+      hold = null;
       if (m) {
         fly2(m, free[Math.random() * free.length | 0], box, h);
         tick = fresh.length ? 2 : Math.round(sec / 6);
