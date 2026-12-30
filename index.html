@@ -5862,7 +5862,7 @@ const DB = "https://loi-chuc-ha-default-rtdb.asia-southeast1.firebasedatabase.ap
       return m ? [m[1], m[2]] : t.includes(", ") ? [t.slice(0, t.indexOf(", ")), t.slice(t.indexOf(", ") + 2)] : [t, ""];
     };
     const cur = () => file ? aud.paused ? "" : "my:" + fi : Fr.on ? Fr.id : Yt.on ? Yt.id : Music.on ? Music.id : "";
-    const rows = (a = src, k = oc || S.k) => a == "my" ? fl.map((f, i) => ["my:" + i, f.name.replace(/\.[^.]+$/, ""), ""]) : a == "yt" ? YL[k].map(([i, n]) => ["yt:" + i, ...nm(n)]) : FR[k].map(([i, n]) => ["fr:" + i, ...nm(n)]).concat(Object.entries(SONG).filter(([i]) => new Set(DEFSONG[k]).has(i)).map(([i, v]) => [i, nm(v.n)[0], "Hoà âm, không cần mạng"]));
+    const rows = (a = src, k = oc || S.k) => a == "my" ? fl.map((f, i) => ["my:" + i, f.name.replace(/\.[^.]+$/, ""), ""]) : a == "yt" ? YL[k].map(([i, n]) => ["yt:" + i, ...nm(n)]) : (k == "birthday" && boss(S) ? FR.truong : FR[k]).map(([i, n]) => ["fr:" + i, ...nm(n)]).concat(Object.entries(SONG).filter(([i]) => new Set(DEFSONG[k]).has(i)).map(([i, v]) => [i, nm(v.n)[0], "Hoà âm, không cần mạng"]));
     const find = (c) => {
       for (const a of ["my", "fr", "yt"]) for (const k of Object.keys(TH)) {
         const l = rows(a, k), i = l.findIndex((x) => x[0] == c);
@@ -5893,7 +5893,7 @@ const DB = "https://loi-chuc-ha-default-rtdb.asia-southeast1.firebasedatabase.ap
       $("mhint").textContent = { fr: "Góc màn hình chỉ có đĩa xoay nhỏ.", yt: "YouTube bắt buộc hiện khung video nhỏ ở góc khi phát.", my: "Phát từ máy này, chỉ hiện đĩa xoay. Nhạc không tải lên mạng." }[src];
       $("moc").innerHTML = Object.keys(TH).sort((a, b2) => (b2 == S.k) - (a == S.k)).map((k) => `<button data-k="${k}" aria-pressed="${k == (oc || S.k)}">${TH[k].n}</button>`).join("");
       const l = rows(), au = src == "fr" && (oc || S.k) == S.k ? [["auto", "Tự động theo dịp", "Tự chuyển bài, hợp với " + TH[S.k].n.toLowerCase()]] : [];
-      $("songs").innerHTML = au.concat(l).map(([i, n, a]) => {
+      $("songs").innerHTML = (l[0] && l[0][0] == "fr:truong" ? [l[0], ...au, ...l.slice(1)] : au.concat(l)).map(([i, n, a]) => {
         const on = i == "auto" ? au1 : i == c;
         return `<li><button data-i="${esc(i)}" class="${on ? "on" : ""}"><i><svg viewBox="0 0 24 24" aria-hidden="true">${on ? '<path d="M4 10h4v10H4zM10 4h4v16h-4zM16 13h4v7h-4z"/>' : '<path d="M7 4l13 8-13 8z"/>'}</svg></i><span><b>${esc(n)}</b>${a ? `<small>${esc(a)}</small>` : ""}</span></button></li>`;
       }).join("");
@@ -6864,11 +6864,13 @@ vec2 q=gl_FragCoord.xy/R;c*=1.-.35*pow(length(q-.5)*1.2,2.);gl_FragColor=vec4(c,
     };
   })();
   const FR = { "birthday": [["carefree", "Carefree, ukulele vui nhẹ", "f/f5/Carefree_%28ISRC_USUAN1400037%29.mp3"], ["riley", "Life of Riley, tươi vui", "2/2e/Life_of_Riley_%28ISRC_USUAN1400054%29.mp3"], ["bee", "Happy Bee, rộn ràng", "8/8a/Happy_Bee_%28ISRC_USUAN1300014%29.mp3"], ["alley", "Happy Alley, guitar vui", "9/98/Happy_Alley_%28ISRC_USUAN1100482%29.mp3"]], "newyear": [["auldband", "Auld Lang Syne, dàn kèn", "9/9e/Auld_Lang_Syne_-_Concert_Band_-_United_States_Air_Force_Heritage_of_America_Band.mp3"], ["vivacity", "Vivacity, tươi sáng", "3/39/Vivacity_%28ISRC_USUAN1400052%29.mp3"], ["auldmarine", "Auld Lang Syne, bản hoà tấu", "4/46/%22Auld_Lang_Syne%22_performed_by_the_United_States_Marine_Band.mp3"]], "xmas": [["wewish", "We Wish You a Merry Christmas", "a/a6/We_Wish_you_a_Merry_Christmas_%28ISRC_USUAN1100369%29.mp3"], ["jinglecalm", "Jingle Bells, bản nhẹ", "transcoded/4/4f/Jingle_Bells_%28Calm%29_%28Kevin_MacLeod%29_%28ISRC_USUAN1100188%29.oga/Jingle_Bells_%28Calm%29_%28Kevin_MacLeod%29_%28ISRC_USUAN1100188%29.oga.mp3"], ["deck", "Deck the Halls", "transcoded/d/d9/Deck_the_Halls_A_%28Kevin_MacLeod%29_%28ISRC_USUAN1100263%29.oga/Deck_the_Halls_A_%28Kevin_MacLeod%29_%28ISRC_USUAN1100263%29.oga.mp3"], ["xtree", "Oh Christmas Tree", "9/99/Oh,_Christmas_Tree_%28ISRC_USUAN1100366%29.mp3"]], "party": [["brunch", "Jazz Brunch, jazz thư thả", "9/9b/Jazz_Brunch_%28ISRC_USUAN1700074%29.mp3"], ["bossa", "Bossa Antigua, bossa nova", "6/60/Bossa_Antigua_%28ISRC_USUAN1700069%29.mp3"], ["backbay", "Backbay Lounge, jazz lounge", "e/e2/Backbay_Lounge_%28ISRC_USUAN1700068%29.mp3"], ["funky", "Funky Chunk, funk vừa phải", "a/a2/Funky_Chunk_%28ISRC_USUAN1500054%29.mp3"]], "win": [["inspired", "Inspired, truyền cảm hứng", "a/a1/Inspired_%28ISRC_USUAN1600022%29.mp3"], ["fanfare", "Fanfare for Space, hùng tráng", "5/50/Fanfare_for_Space_%28ISRC_USUAN1300026%29.mp3"], ["curtain", "The Curtain Rises, mở màn", "6/6e/The_Curtain_Rises_%28ISRC_USUAN1500011%29.mp3"], ["heroic", "Heroic Reception, khải hoàn", "b/b7/Heroic_Reception_%28ISRC_USUAN1100206%29.mp3"]], "other": [["rainbows", "Rainbows, dịu nhẹ", "b/b0/Rainbows_%28ISRC_USUAN1600063%29.mp3"], ["fretless", "Fretless, thư thái", "3/38/Fretless_%28ISRC_USUAN1500074%29.mp3"], ["casa", "Casa Bossa Nova", "7/70/Casa_Bossa_Nova_%28ISRC_USUAN1600012%29.mp3"]] }, FRI = { "birthday": "hb", "newyear": "tet" };
+  FR.truong = [["truong", "Mừng Sinh Nhật Anh Trưởng, bài riêng của anh Trưởng", "nhac-anh-truong.mp3"], ...FR.birthday];
+  const boss = (c) => c.k == "birthday" && /(sếp|anh) trưởng/i.test(String(c.t || "").normalize("NFC"));
   const Fr = /* @__PURE__ */ (() => {
     let a, on = false, l = [], i = 0, bad = 0, vol = 60, tm, fail = () => {
     };
     const go = () => {
-      a.src = "https://upload.wikimedia.org/wikipedia/commons/" + l[i][2];
+      a.src = (l[i][2].includes("/") ? "https://upload.wikimedia.org/wikipedia/commons/" : "") + l[i][2];
       a.volume = vol / 100;
       clearTimeout(tm);
       tm = setTimeout(() => {
@@ -6940,7 +6942,7 @@ vec2 q=gl_FragCoord.xy/R;c*=1.-.35*pow(length(q-.5)*1.2,2.);gl_FragColor=vec4(c,
   };
   const isMu = (v) => own_(SONG, v) || /^fr:/.test(v) && Object.values(FR).some((l) => l.some((x) => "fr:" + x[0] == v)) || /^yt:[\w-]{11}$/.test(v);
   const muHTML = (first, cur) => {
-    const ks = Object.keys(TH).sort((a, b) => (b == first) - (a == first)), yt = (k) => `<optgroup label="YouTube, có hiện video: ${TH[k].n}">${YL[k].map(([i, n]) => `<option value="yt:${i}">${esc(n)}</option>`).join("")}</optgroup>`, fr = (k) => `<optgroup label="Không hiện cửa sổ: ${TH[k].n}">${FR[k].map(([i, n]) => `<option value="fr:${i}">${esc(n)}</option>`).join("")}</optgroup>`;
+    const ks = Object.keys(TH).sort((a, b) => (b == first) - (a == first)), yt = (k) => `<optgroup label="YouTube, có hiện video: ${TH[k].n}">${YL[k].map(([i, n]) => `<option value="yt:${i}">${esc(n)}</option>`).join("")}</optgroup>`, fr = (k) => `<optgroup label="Không hiện cửa sổ: ${TH[k].n}">${(k == "birthday" ? [...FR.birthday, FR.truong[0]] : FR[k]).map(([i, n]) => `<option value="fr:${i}">${esc(n)}</option>`).join("")}</optgroup>`;
     return `<option value="">Theo chủ đề (không hiện cửa sổ)</option>` + fr(ks[0]) + `<optgroup label="Hoà âm có sẵn, không cần mạng">${Object.entries(SONG).map(([k, v]) => `<option value="${k}">${v.n}</option>`).join("")}</optgroup>` + (/^yt:/.test(cur) && !Object.values(YL).some((l) => l.some((x) => "yt:" + x[0] == cur)) ? `<option value="${esc(cur)}">Link YouTube của cậu</option>` : "") + yt(ks[0]) + ks.slice(1).map((k) => fr(k) + yt(k)).join("");
   };
   const Yt = /* @__PURE__ */ (() => {
@@ -7099,7 +7101,7 @@ vec2 q=gl_FragCoord.xy/R;c*=1.-.35*pow(length(q-.5)*1.2,2.);gl_FragColor=vec4(c,
     const d = DEFSONG[c.k] || DEFSONG.birthday;
     return d[c.h === "x" ? 0 : c.h] || d[0];
   };
-  const song = (c) => c.mu || "auto:" + c.k;
+  const song = (c) => c.mu || (boss(c) ? "fr:truong" : "auto:" + c.k);
   const AV = [
     ["Trái tim", "#ffe1e6", '<path d="M24 38C8 27 10 13 18 13q4 0 6 5 2-5 6-5c8 0 10 14-6 25z" fill="#e8344e"/>'],
     ["Ngôi sao", "#fff3c4", '<path d="M24 9l5 10 11 1.500-8 8 2 11-10-5-10 5 2-11-8-8 11-1.500z" fill="#f2a900"/>'],
