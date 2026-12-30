@@ -1298,6 +1298,28 @@ input[type=color] {
   filter: drop-shadow(0 2px 6px rgba(0, 0, 0, .55));
   padding: .08em .12em .12em 0;
 }
+@keyframes wg {
+  from {
+    transform: scaleY(1);
+  }
+  to {
+    transform: scaleY(.42);
+  }
+}
+.wg {
+  animation: wg 2.6s ease-in-out infinite alternate;
+}
+@keyframes br2 {
+  from {
+    transform: scale(.96) rotate(-2deg);
+  }
+  to {
+    transform: scale(1.04) rotate(2deg);
+  }
+}
+.breathe2 {
+  animation: br2 6s ease-in-out infinite alternate;
+}
 @keyframes foil {
   to {
     background-position: -220% 0;
@@ -1501,6 +1523,35 @@ input[type=color] {
 #run .msg.big {
   z-index: 4;
 }
+.kb {
+  animation: kb 26s ease-in-out infinite alternate;
+}
+@keyframes kb {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.045);
+  }
+}
+.lt #wt,
+.lt #pt,
+.lt #empty {
+  text-shadow: 0 0 14px rgba(255, 255, 255, .95), 0 0 4px #fff !important;
+}
+.lt .qr {
+  color: var(--tc);
+  text-shadow: 0 0 6px #fff, 0 0 2px #fff;
+}
+.cred {
+  font-size: 13px;
+  color: #6a5b5f;
+  margin: 6px 0 0;
+  line-height: 1.45;
+}
+.cred a {
+  color: inherit;
+}
 .still * {
   animation: none !important;
 }
@@ -1536,7 +1587,7 @@ input[type=color] {
    <label for="ps">Kiểu khung</label><select class="field" id="ps"><option value="0">Ảnh gốc</option><option value="1">Bo góc</option><option value="2">Hình tròn</option><option value="3">Khung ảnh trắng</option></select>
    <button type="button" id="px" style="margin-top:12px">Xoá ảnh này</button></div>
   <label for="mu">Nhạc nền</label><div class="row" style="flex-wrap:nowrap"><select class="field" id="mu"></select><button type="button" id="mut" style="flex:none">Nghe thử</button></div>
-  <div class="row" style="flex-wrap:nowrap;margin-top:8px"><input class="field" id="ytl" placeholder="Hoặc dán link YouTube" autocomplete="off" aria-label="Link YouTube"><button type="button" id="ytb" style="flex:none">Dùng</button></div>
+  <div class="row" style="flex-wrap:nowrap;margin-top:8px"><input class="field" id="ytl" placeholder="Hoặc dán link YouTube" autocomplete="off" aria-label="Link YouTube"><button type="button" id="ytb" style="flex:none">Dùng</button></div><p class="cred">Nhạc không hiện cửa sổ: <a href="https://incompetech.com" target="_blank" rel="noopener">Kevin MacLeod (incompetech.com)</a>, giấy phép <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>; Auld Lang Syne do ban nhạc Không quân và Thuỷ quân lục chiến Hoa Kỳ biểu diễn. YouTube bắt buộc hiện khung video khi phát.</p>
   <details><summary>Bố cục màn hình</summary>
    <label for="qp">Vị trí mã QR</label><select class="field" id="qp"><option value="0">Góc trên bên phải</option><option value="3">Góc trên bên trái</option><option value="1">Góc dưới bên phải</option><option value="2">Góc dưới bên trái</option></select>
    <label for="zn">Lời chúc chạy ở</label><select class="field" id="zn"><option value="0">Cả màn hình</option><option value="1">Nửa dưới (không che mặt trong ảnh)</option><option value="2">Nửa trên</option></select>
@@ -1565,7 +1616,7 @@ input[type=color] {
   <p class="hint" style="margin-top:0">Kéo sang phải để chạy chậm hơn.</p>
   <label class="chk"><input type="checkbox" id="loop"> Chạy lại lời chúc cũ khi chưa có lời mới</label>
   <label class="chk"><input type="checkbox" id="mot"> Hiệu ứng chuyển động (tắt nếu máy chạy giật)</label>
-  <label for="song">Nhạc nền</label><select class="field" id="song"></select>
+  <label for="song">Nhạc nền</label><select class="field" id="song"></select><p class="cred">Nhạc không hiện cửa sổ: <a href="https://incompetech.com" target="_blank" rel="noopener">Kevin MacLeod (incompetech.com)</a>, giấy phép <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>; Auld Lang Syne do ban nhạc Không quân và Thuỷ quân lục chiến Hoa Kỳ biểu diễn. YouTube bắt buộc hiện khung video khi phát.</p>
   <div class="row" style="flex-wrap:nowrap;margin-top:8px"><input class="field" id="ytv" placeholder="Hoặc dán link YouTube" autocomplete="off" aria-label="Link YouTube"><button id="ytw" style="flex:none">Phát</button></div>
   <label for="vol">Âm lượng</label><input type="range" id="vol" min="0" max="100">
   <label for="mus">Hoặc dùng tệp nhạc trên máy</label><input type="file" id="mus" accept="audio/*" style="max-width:100%">
@@ -4361,13 +4412,13 @@ const DB = "https://loi-chuc-ha-default-rtdb.asia-southeast1.firebasedatabase.ap
       const v = look(S);
       paint("heroArt", S, 0.5, false);
       $("pt").style.top = (v.top || 5) + "%";
-      $("pt").hidden = !!S.ht;
+      $("pt").hidden = noT({ ...S, t: ttl.value.trim() });
       $("setup").dataset.q = S.qp;
       pics();
     };
     const draw = () => {
       $("picks").innerHTML = Object.entries(TH).map(([i, t]) => `<button type="button" data-k="${i}" aria-pressed="${!cat && i == S.k}" style="background:${V[i][0].bg}">${t.n}</button>`).join("") + mine.map((e, i) => `<button type="button" class="own" data-m="${i}" aria-pressed="${cat == e.r}" style="background:${IMG.test(e.bt) ? `linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,.42)),url(${e.bt}) center/cover` : hex(e.c1, "#5b2be0")}">${esc(e.t)}</button>`).join("");
-      $("tiles").innerHTML = ORD(S.k).map((i) => [V[S.k][i], i]).map(([v, i]) => `<button type="button" class="tile" data-h="${i}" aria-pressed="${S.h === i}"><span class="still" style="background:${v.bg}">${v.gl ? `<img src="${shot(v.gl)}" alt="">` : `<svg viewBox="0 0 1600 900" aria-hidden="true">${ART[v.a]()}</svg>`}</span>${v.n}</button>`).join("") + `<button type="button" class="tile" data-h="x" aria-pressed="${S.h === "x"}"><span style="background:linear-gradient(150deg,${S.c1},${S.c2})"><svg viewBox="0 0 160 90" aria-hidden="true"><path d="M80 25v40M60 45h40" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg></span>Tự tạo</button>`;
+      $("tiles").innerHTML = ORD(S.k).map((i) => [V[S.k][i], i]).map(([v, i]) => `<button type="button" class="tile" data-h="${i}" aria-pressed="${S.h === i}"><span class="still" style="background:${v.bg}">${v.img ? `<img src="${v.img}" alt="">` : v.gl ? `<img src="${shot(v.gl)}" alt="">` : `<svg viewBox="0 0 1600 900" aria-hidden="true">${ART[v.a]()}</svg>`}</span>${v.n}</button>`).join("") + `<button type="button" class="tile" data-h="x" aria-pressed="${S.h === "x"}"><span style="background:linear-gradient(150deg,${S.c1},${S.c2})"><svg viewBox="0 0 160 90" aria-hidden="true"><path d="M80 25v40M60 45h40" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg></span>Tự tạo</button>`;
       $("catx").hidden = !store.get("cats", []).some((e) => e.r == cat);
       $("qp").value = S.qp;
       $("zn").value = S.zn;
@@ -4398,6 +4449,7 @@ const DB = "https://loi-chuc-ha-default-rtdb.asia-southeast1.firebasedatabase.ap
     };
     ttl.oninput = () => {
       $("pt").textContent = ttl.value || TH[S.k].t;
+      $("pt").hidden = noT({ ...S, t: ttl.value.trim() });
     };
     $("picks").onclick = (e) => {
       const o = e.target.closest("[data-m]");
@@ -4693,9 +4745,9 @@ const DB = "https://loi-chuc-ha-default-rtdb.asia-southeast1.firebasedatabase.ap
       fx = paint("wallArt", S);
       const v = look(S);
       $("wt").style.top = v.top ? v.top + "vh" : "";
-      $("empty").style.top = v.top ? "28vh" : "18vh";
+      $("empty").style.top = v.img ? "84vh" : v.top ? "28vh" : "18vh";
       $("wt").textContent = document.title = S.t || e.t;
-      $("wt").hidden = !!S.ht;
+      $("wt").hidden = noT(S);
       $("wall").dataset.q = S.qp;
       if ($("song") && !songId) $("song").value = "";
     };
@@ -5245,7 +5297,40 @@ const DB = "https://loi-chuc-ha-default-rtdb.asia-southeast1.firebasedatabase.ap
   const cloud = (x, y, s, i) => `<g class="drift" style="animation-delay:${-i * 22}s;animation-duration:${70 + i * 14}s"><path transform="translate(${x} ${y}) scale(${s})" d="M-100 30a34 34 0 0 1 14-66 56 56 0 0 1 104-16 44 44 0 0 1 76 34 26 26 0 0 1 0 48z" fill="#fff" opacity=".3"/></g>`;
   const HT = [120, 170, 95, 205, 140, 240, 110, 185, 150, 90, 215];
   const pineS = (x, y, s, on) => `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-16" y="-40" width="32" height="46" fill="#5a3520"/>${rep(4, (i) => `<path d="M0 ${-420 + i * 70}L${-70 - i * 30} ${-215 + i * 62}Q0 ${-190 + i * 62} ${70 + i * 30} ${-215 + i * 62}z" fill="${["#1f7a55", "#1b6d4c", "#176143", "#13553b"][i]}"/><path d="M0 ${-420 + i * 70}L${-24 - i * 8} ${-350 + i * 66}Q${-6} ${-362 + i * 66} 4 ${-344 + i * 66}T${26 + i * 8} ${-352 + i * 66}z" fill="#fff" opacity=".92"/>`)}${on ? rep(16, (i) => `<circle class="tw" style="animation-delay:${-i * 0.37}s;animation-duration:${1.4 + i % 3 * 0.4}s" cx="${(i * 61 % 17 - 8) * (4 + Math.floor(i / 4) * 3.4)}" cy="${-330 + Math.floor(i / 4) * 84 + i % 4 * 9}" r="9" fill="${["#ffd23f", "#ff5a5a", "#8fd8ff", "#fff"][i % 4]}"/>`) + an("beat", 0, 2, "0px -430px", `<path d="M0-476l13 28 31 4-23 21 6 31-27-15-27 15 6-31-23-21 31-4z" fill="#ffd23f"/>`) : ""}</g>`;
+  const puff = (x, y, r, f, g, o = 1) => `<g opacity="${o}">${[1, 0.76, 0.52, 0.28].map((k, i) => `<circle cx="${x}" cy="${y}" r="${r * k}" fill="${i % 2 ? g : f}" stroke="#e9bd62" stroke-width="${i ? 1.6 : 2.6}"/>`).join("")}</g>`;
+  const bank = (y, n, r, f, g, ph) => rep(n, (i) => puff(i * 1600 / (n - 1), y + Math.sin(i * 1.9 + ph) * r * 0.38, r * (0.82 + (i * 7 + ph * 3) % 5 * 0.09), f, g));
+  const lat = (x, y, sx, sy) => `<g transform="translate(${x} ${y}) scale(${sx} ${sy})" fill="none" stroke="#e9bd62" stroke-width="5"><path d="M0 250V0H330M22 210V22H290M22 120H70V70H120V22M44 160H110V110H200V44M150 22V60H250V22"/></g>`;
+  const crane = (x, y, s, i) => `<g transform="translate(${x} ${y}) scale(${s})"><g class="roam" style="animation-delay:${-i * 7}s;animation-duration:${26 + i * 5}s"><g stroke="#3b2a2a" stroke-width="5" stroke-linecap="round"><path d="M70 14L196 40M64 18L184 54"/></g>${an("wg", i * 0.6, 2.6, "30px 0px", '<path d="M0 0Q34-120 150-186Q172-96 74 6z" fill="#eadbc8"/><path d="M150-186Q174-120 120-52Q136-114 118-152z" fill="#2b2326"/>')}<path d="M52-6Q112 0 128 26Q90 34 52 22z" fill="#2b2326"/><path d="M-64 8Q-20-30 44-14Q86-2 98 12Q44 38-18 30Q-52 24-64 8z" fill="#fff"/><path d="M-50 8Q-104 4-126-32Q-138-54-160-50" stroke="#fff" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M-84 0Q-112-10-128-36" stroke="#2b2326" stroke-width="13" fill="none" stroke-linecap="round"/><circle cx="-162" cy="-50" r="12" fill="#fff"/><path d="M-172-58q10-10 20 0z" fill="#e0252f"/><path d="M-172-52l-46 12 46 2z" fill="#c9983e"/><circle cx="-166" cy="-51" r="2.500" fill="#222"/>${an("wg", i * 0.6, 2.6, "10px 0px", '<path d="M-34 2Q-40-140 46-232Q104-120 52 10z" fill="#fff"/><path d="M46-232Q92-160 80-70Q66-150 34-206z" fill="#2b2326"/><path d="M-12-20Q-10-110 36-170M14-14Q20-90 48-136" stroke="#e6d8c6" stroke-width="4" fill="none"/>')}</g></g>`;
+  const mai = (x, y, s, c = "#ffd23f", m = "#b3421a") => bloom(x, y, s, c, m);
+  const peo = (x, y, s, a, b, c, i) => an("breathe2", i * 1.1, 6, `${x}px ${y}px`, `<g transform="translate(${x} ${y}) scale(${s})">${[[118, 9, a], [88, 8, b], [60, 7, a], [36, 6, c]].map(([r, n, f], k) => rep(n, (j) => `<path transform="rotate(${j * 360 / n + k * 17})" d="M0 0C${-r * 0.62} ${-r * 0.35} ${-r * 0.5} ${-r} 0 ${-r}C${r * 0.5} ${-r} ${r * 0.62} ${-r * 0.35} 0 0z" fill="${f}" stroke="#e9bd62" stroke-width="2.400"/>`)).join("")}<circle r="13" fill="#ffd98a"/></g>`);
+  const leaf = (x, y, r, s, c) => `<path transform="translate(${x} ${y}) rotate(${r}) scale(${s})" d="M0 0Q-46-70 0-170Q46-70 0 0M0 0V-140" fill="${c}" stroke="#e9bd62" stroke-width="2.400"/>`;
+  const chung = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-105-150L105-150 128-120V0H-128V-120z" fill="#2c6b34"/><path d="M-105-150H105L128-120H-128z" fill="#4a9150"/><path d="M-128-120H128V0H-128z" fill="#357a3c"/><path d="M-128-120L-40 0M40-120L128-20M-20-120L60 0" stroke="#2c6b34" stroke-width="5" opacity=".7"/><g stroke="#f2dfa8" stroke-width="7"><path d="M-46-150L-52-120V0M46-150L52-120V0M-128-60H128M-116-135H116"/></g><rect x="-34" y="-94" width="68" height="68" transform="rotate(45 0 -60)" fill="#d3202c" stroke="#ffd36b" stroke-width="4"/><text y="-46" text-anchor="middle" font-family="Charm" font-weight="700" font-size="40" fill="#ffe08a">Tết</text></g>`;
+  const lien = (x, t, i) => an("sway", i * 2, 6, `${x}px 0px`, `<path d="M${x} -240V150" stroke="#e9bd62" stroke-width="4"/><rect x="${x - 46}" y="150" width="92" height="430" rx="6" fill="#c8161f" stroke="#e9bd62" stroke-width="6"/><rect x="${x - 34}" y="162" width="68" height="406" fill="none" stroke="#e9bd62" stroke-width="2"/><rect x="${x - 58}" y="138" width="116" height="16" rx="8" fill="#e9bd62"/><rect x="${x - 58}" y="576" width="116" height="16" rx="8" fill="#e9bd62"/>${t.map((w, j) => `<text x="${x}" y="${246 + j * 92}" text-anchor="middle" font-family="Charm" font-weight="700" font-size="46" fill="#ffe08a">${w}</text>`).join("")}<path d="M${x - 10} 592v60M${x} 592v78M${x + 10} 592v60" stroke="#e9bd62" stroke-width="5"/>`);
   const ART = {
+    hac: () => `<defs><radialGradient id="hg" cx=".62" cy=".42" r=".8"><stop offset="0" stop-color="#d32a2a"/><stop offset=".5" stop-color="#981219"/><stop offset="1" stop-color="#4f060d"/></radialGradient><linearGradient id="hm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0c0"/><stop offset=".5" stop-color="#e9b14e"/><stop offset="1" stop-color="#b9772a"/></linearGradient><pattern id="hs" width="80" height="40" patternUnits="userSpaceOnUse"><g fill="none" stroke="#ffcf7a" stroke-width="1.500"><circle cx="40" cy="40" r="38"/><circle cx="40" cy="40" r="26"/><circle cx="40" cy="40" r="14"/><circle cx="0" cy="20" r="38"/><circle cx="80" cy="20" r="38"/></g></pattern></defs><rect width="1600" height="900" fill="url(#hg)"/><rect width="1600" height="900" fill="url(#hs)" opacity=".10"/>
+ <circle cx="960" cy="450" r="330" fill="#ffb84a" opacity=".12" class="glow"/><circle cx="960" cy="450" r="262" fill="none" stroke="url(#hm)" stroke-width="16"/><circle cx="960" cy="450" r="236" fill="#6d0a12" opacity=".55"/><circle cx="960" cy="450" r="236" fill="none" stroke="#e9bd62" stroke-width="3"/>
+ ${lat(24, 876, 1, -1)}${lat(1576, 876, -1, -1)}${lantern(1130, 190, 0.62, 0)}${lantern(1232, 310, 0.8, 1)}
+ ${an("branch", 0, 7, "0px 900px", `<g fill="none" stroke="#2b0c0c" stroke-linecap="round"><path d="M-20 700Q180 640 300 520T560 420" stroke-width="18"/><path d="M200 600Q260 480 240 380" stroke-width="11"/><path d="M350 490Q450 520 540 500" stroke-width="10"/></g>${[[560, 420, 1.5], [500, 440, 1.1], [440, 462, 1.4], [540, 500, 1.3], [460, 512, 1.1], [300, 520, 1.6], [240, 380, 1.5], [252, 450, 1.2], [210, 560, 1.3], [120, 652, 1.5], [350, 560, 1], [60, 676, 1.1]].map(([x, y, z], i) => bloom(x, y, z * 1.25, i % 3 ? "#ffc4cf" : "#fff0ea", "#e9a23a")).join("")}`)}
+ ${crane(790, 330, 1.05, 0)}${crane(560, 640, 0.78, 1)}${crane(1270, 560, 0.6, 2)}
+ ${bank(850, 10, 120, "#f6e3bd", "#e7c07a", 1)}${bank(905, 13, 104, "#fff3da", "#efcf92", 3)}`,
+    mamco: () => `<defs><radialGradient id="mg" cx=".5" cy=".5" r=".8"><stop offset="0" stop-color="#d8402a"/><stop offset=".55" stop-color="#a11f1c"/><stop offset="1" stop-color="#5a0d10"/></radialGradient><linearGradient id="mt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a3a1c"/><stop offset="1" stop-color="#43160c"/></linearGradient></defs><rect width="1600" height="900" fill="url(#mg)"/>
+ <circle cx="800" cy="430" r="320" fill="#ffcf7a" opacity=".16" class="glow"/><circle cx="800" cy="430" r="285" fill="#f8dca0"/><circle cx="800" cy="430" r="285" fill="none" stroke="#c98a32" stroke-width="12"/><g stroke="#c98a32" stroke-width="5" opacity=".45" fill="none"><circle cx="800" cy="430" r="250"/>${rep(12, (i) => `<path transform="rotate(${i * 30} 800 430)" d="M800 180q40 40 0 80q-40-40 0-80"/>`)}</g>
+ <g transform="translate(0 122)">${lien(130, ["Vạn", "sự", "như", "ý"], 0)}${lien(1470, ["An", "khang", "thịnh", "vượng"], 1)}</g>
+ <path d="M0 760H1600V900H0z" fill="url(#mt)"/><path d="M0 760H1600v14H0z" fill="#e9bd62"/>
+ ${[[430, 1], [1170, -1]].map(([x, f], k) => `<g transform="translate(${x} 770) scale(${f} 1)">${an("branch", k * 2, 6, "0px 0px", `<g fill="none" stroke="#4a2616" stroke-linecap="round"><path d="M0-150Q-20-300 60-420T40-620" stroke-width="13"/><path d="M14-290Q-90-360-110-470" stroke-width="9"/><path d="M50-400Q140-430 170-520" stroke-width="9"/><path d="M58-500Q-20-540-40-600" stroke-width="7"/></g>${[[40, -620, 1.7], [62, -550, 1.3], [-40, -600, 1.4], [10, -548, 1.1], [170, -520, 1.7], [130, -466, 1.2], [90, -418, 1.4], [-110, -470, 1.7], [-92, -404, 1.2], [-50, -346, 1.5], [56, -470, 1.3], [14, -290, 1.4], [44, -350, 1.1], [190, -470, 1], [-134, -420, 1]].map(([a, b, z]) => mai(a, b, z * 1.2)).join("")}`)}<path d="M-46-170H46Q36-140 62-104Q92-50 46 0H-46Q-92-50-62-104Q-36-140-46-170z" fill="#f4ead8"/><path d="M46-170Q36-140 62-104Q92-50 46 0H16Q60-60 26-120Q14-150 20-170z" fill="#d6c3a4"/><path d="M-40-76q20-30 40 0t40 0M-34-50q18-24 34 0t34 0" stroke="#2a5fa0" stroke-width="6" fill="none"/></g>`).join("")}
+ <ellipse cx="800" cy="826" rx="300" ry="26" fill="#2a0c06" opacity=".5"/>${chung(690, 826, 0.98)}${chung(905, 826, 0.98)}${chung(798, 700, 0.86)}
+ <g transform="translate(1075 838)"><path d="M-110-10A112 112 0 0 1 110-10z" fill="#2c7a3e"/><path d="M-98-10A98 98 0 0 1 98-10z" fill="#eaf5d0"/><path d="M-90-10A90 90 0 0 1 90-10z" fill="#ef3e4a"/>${[[-50, -30], [-20, -56], [14, -34], [46, -50], [-4, -22], [60, -24]].map(([a, b]) => `<ellipse cx="${a}" cy="${b}" rx="4" ry="7" fill="#2a1414"/>`).join("")}</g>
+ <g transform="translate(530 840)">${[[-54, 0], [0, 0], [54, 0], [-27, -42], [27, -42], [0, -84]].map(([a, b], i) => `<g transform="translate(${a} ${b})"><path d="M-40-14Q-44-34-20-30Q0-46 20-30Q44-34 40-14Q34 6 0 6T-40-14z" fill="#e9a92e"/><ellipse cy="-26" rx="20" ry="13" fill="#ffe08a"/></g>`).join("")}</g>
+ ${rep(10, (i) => twinkle(520 + i * 173 % 560, 560 + i * 97 % 230, 0.35 + i % 3 * 0.12, i, "#fff0c4"))}`,
+    xuanxanh: () => `<defs><radialGradient id="xg" cx=".55" cy=".4" r=".85"><stop offset="0" stop-color="#2a6f95"/><stop offset=".5" stop-color="#143f6a"/><stop offset="1" stop-color="#081c36"/></radialGradient><pattern id="xs" width="90" height="90" patternUnits="userSpaceOnUse"><path d="M45 5L85 45 45 85 5 45zM45 25L65 45 45 65 25 45z" fill="none" stroke="#ffd98a" stroke-width="1.500"/></pattern></defs><rect width="1600" height="900" fill="url(#xg)"/><rect width="1600" height="900" fill="url(#xs)" opacity=".09"/>
+ <circle cx="830" cy="430" r="330" fill="#ffd98a" opacity=".10" class="glow"/><circle cx="830" cy="430" r="270" fill="#f7e8c8" opacity=".95"/><circle cx="830" cy="430" r="270" fill="none" stroke="#d9a44a" stroke-width="10"/>
+ <path d="M560 440Q640 340 720 420T860 360T1000 430T1098 400A270 270 0 0 1 570 500z" fill="#7fb3b8"/><path d="M566 500Q680 420 790 500T960 450T1092 500A270 270 0 0 1 566 500z" fill="#2f7f86"/><path d="M590 555Q720 500 840 560T1070 555A270 270 0 0 1 590 555z" fill="#1c5a66"/><circle cx="930" cy="290" r="44" fill="#e2543f"/>
+ ${[[640, 270, 0.5, 0], [760, 220, 0.36, 1], [1030, 300, 0.42, 2]].map(([x, y, z, i]) => `<g transform="translate(${x} ${y}) scale(${z})"><g class="roam" style="animation-delay:${-i * 6}s;animation-duration:18s"><path d="M-90-70Q-30-50 0 0Q40-70 120-84Q70-30 40 14L96 60 34 36 10 76 6 30Q-40 10-90-70z" fill="#16202e"/><path d="M-14 4Q8 40 34 34Q20 6 0 0z" fill="#fff"/></g></g>`).join("")}
+ ${lat(24, 876, 0.9, -0.9)}${lat(1576, 876, -0.9, -0.9)}
+ ${bank(870, 11, 112, "#1d5a86", "#2f7ba6", 2)}${bank(925, 14, 96, "#cfe6ea", "#8fc0cc", 4)}
+ ${leaf(300, 760, -70, 1.1, "#1f7a68")}${leaf(330, 740, -28, 1.2, "#2a917a")}${leaf(150, 640, 30, 1, "#1f7a68")}${peo(210, 760, 1.35, "#e2543f", "#f58a6c", "#ffd0b0", 0)}${peo(70, 640, 0.82, "#f7c9b4", "#fff0e2", "#f58a6c", 1)}${peo(400, 850, 0.8, "#fff0e2", "#f7c9b4", "#e2543f", 2)}
+ ${leaf(1330, 770, 60, 1.1, "#1f7a68")}${leaf(1300, 740, 20, 1.2, "#2a917a")}${peo(1420, 770, 1.4, "#f7c9b4", "#fff0e2", "#f58a6c", 3)}${peo(1545, 640, 0.85, "#e2543f", "#f58a6c", "#ffd0b0", 4)}${peo(1235, 855, 0.8, "#e2543f", "#f58a6c", "#fff0e2", 5)}
+ ${rep(12, (i) => twinkle(120 + i * 251 % 1380, 90 + i * 137 % 460, 0.3 + i % 3 * 0.12, i, "#ffe6a6"))}`,
     xmas: () => `<circle cx="1120" cy="190" r="120" fill="#fff" opacity=".12" class="glow"/><circle cx="1120" cy="190" r="74" fill="#fff6da"/>${rep(26, (i) => twinkle(40 + i * 277 % 1540, 30 + i * 131 % 380, 0.3 + i % 3 * 0.16, i))}
  <path d="M0 690Q260 560 560 660T1100 620T1600 680V900H0z" fill="#2f6fae"/>${rep(9, (i) => pineS(60 + i * 185, 690 - i * 37 % 46, 0.42 + i * 13 % 5 * 0.05, 0))}
  <path d="M0 770Q420 660 860 750T1600 730V900H0z" fill="#a9cdee"/>${pineS(1290, 800, 1.12, 1)}${pineS(250, 790, 0.8, 0)}
@@ -5382,14 +5467,14 @@ const DB = "https://loi-chuc-ha-default-rtdb.asia-southeast1.firebasedatabase.ap
  ${hill("M0 900V830Q400 750 800 830T1600 800V900z", "#9c1746")}${[[330, 1], [1270, -1]].map(([x, f], i) => an("hop", i * 1.5, 3.6, `${x}px 840px`, `<g transform="translate(${x} 780) rotate(${f * -7})"><rect x="-110" y="-70" width="220" height="140" rx="12" fill="#fff"/><path d="M-110-58L0 30 110-58M-110 60l78-66M110 60L32-6" stroke="#f3a7bd" stroke-width="7" fill="none"/><path transform="translate(0 12) scale(.3)" d="${HP}" fill="#ff2f55"/></g>`)).join("")}`
   });
   const FT = { paytone: ["Tròn đậm", "Paytone One", 400, 1], pacifico: ["Bút lông mềm", "Pacifico", 400, 0.95], baloo: ["Bong bóng", "Baloo 2", 800, 1.12], lemonada: ["Kẹo ngọt", "Lemonada", 700, 0.86], charm: ["Thư pháp", "Charm", 700, 1.2], playfair: ["Sang trọng", "Playfair Display", 800, 1.05, 1], yeseva: ["Cổ điển", "Yeseva One", 400, 1.05], coiny: ["Dễ thương", "Coiny", 400, 1.08], bungee: ["Bảng hiệu", "Bungee", 400, 0.84], lobster: ["Quán xưa", "Lobster", 400, 1.12], sigmar: ["Siêu đậm", "Sigmar One", 400, 0.84], anton: ["Thể thao", "Anton", 400, 1.08], saira: ["Phi thuyền", "Saira Stencil One", 400, 1], bangers: ["Truyện tranh", "Bangers", 400, 1.18], dancing: ["Viết tay", "Dancing Script", 700, 1.25], grand: ["Vui nhộn", "Grandstander", 800, 1.05], itim: ["Nhẹ nhàng", "Itim", 400, 1.15], vibes: ["Lãng mạn", "Great Vibes", 400, 1.75], mont: ["Hiện đại", "Montserrat", 800, 0.92] };
-  const THF = { birthday: ["pacifico", "baloo", "lemonada", "lobster", "playfair"], newyear: ["charm", "playfair", "yeseva", "coiny", "mont", "yeseva"], xmas: ["lobster", "vibes", "playfair", "yeseva"], party: ["bungee", "lobster", "sigmar", "mont", "playfair"], win: ["anton", "saira", "bangers", "playfair", "mont"], other: ["dancing", "grand", "itim", "mont", "vibes"] }, CF = { birthday: '"Baloo 2"', newyear: '"Be Vietnam Pro"', xmas: '"Baloo 2"', party: "Grandstander", win: '"Be Vietnam Pro"', other: "Mali" };
+  const THF = { birthday: ["pacifico", "baloo", "lemonada", "lobster", "playfair", "vibes", "grand", "pacifico", "lobster"], newyear: ["charm", "playfair", "yeseva", "coiny", "mont", "yeseva", "charm", "lobster", "playfair"], xmas: ["lobster", "vibes", "playfair", "yeseva"], party: ["bungee", "lobster", "sigmar", "mont", "playfair", "mont"], win: ["anton", "saira", "bangers", "playfair", "mont", "yeseva"], other: ["dancing", "grand", "itim", "mont", "vibes"] }, CF = { birthday: '"Baloo 2"', newyear: '"Be Vietnam Pro"', xmas: '"Baloo 2"', party: "Grandstander", win: '"Be Vietnam Pro"', other: "Mali" };
   const C5 = ["#ffd23f", "#fff", "#4fc3c9", "#ff9fb0"];
   const V = {
-    birthday: [{ n: "Bánh kem", a: "birthday", bg: "#e23d52", deep: "#a81f38", ray: "78%", top: 14, fx: { balloon: 0.55, conf: 5 }, pal: C5 }, { n: "Khinh khí cầu", a: "sky", bg: "#2b83d3", deep: "#1c62a5", fx: { balloon: 0.7, conf: 3 }, pal: C5 }, { n: "Đêm sao", a: "night", bg: "#43208a", deep: "#2a1152", fx: { star: 5, conf: 3 }, pal: ["#ffd23f", "#ff7ab8", "#7be0ff", "#fff"] }, { n: "Lấp lánh vàng hồng", gl: "bokeh", gold: 1, bg: "#6b2536", deep: "#35101c", fx: { foil: 7 }, pal: ["#ffd98a", "#f2b36b", "#ffd0c4", "#fff3dc"] }, { n: "Đêm nến lung linh", gl: "candle", gold: 1, bg: "#3a1710", deep: "#1f0c08", fx: { ember: 5, emw: 1 }, pal: ["#ffb45c", "#ffd9a0", "#ff8a3c"] }],
-    newyear: [{ n: "Hoa đào", a: "newyear", bg: "#b3141f", deep: "#8a0c17", fx: { fire: 0.75, petal: 2.6 }, pal: ["#ffd36b", "#ff9d7a", "#fff1c4", "#ff6f91", "#8fe8ff"], pp: ["#ffb3c4", "#ffd9e1", "#ffc93c"] }, { n: "Đêm giao thừa", a: "midnight", bg: "#101f5c", deep: "#0a1238", fx: { fire: 1.5 }, pal: ["#ffd36b", "#ff6f91", "#8fe8ff", "#b48cff", "#8fe3a0"] }, { n: "Mai vàng lì xì", a: "mai", bg: "#0d6e4f", deep: "#0a4c37", fx: { lixi: 0.9, petal: 2.6 }, pal: ["#ffd23f", "#ff5a4a", "#fff"], pp: ["#ffd23f", "#ffe680"] }, { n: "Dê Đinh Mùi chúc Tết", a: "dinhmui", bg: "#1668c9", deep: "#0f478c", ray: "56%", bot: 0.82, fx: { lixi: 0.45, petal: 2.2, fire: 0.25 }, pal: ["#ffd23f", "#ff6f91", "#fff1c4", "#ff9d7a"], pp: ["#ffb3c4", "#ffd9e1", "#ffd23f"] }, { n: "Đại tiệc pháo hoa", gl: "sky", real: 1, bg: "#10123a", deep: "#07081f", fx: { fire: 1.35 }, pal: ["#ffc46b", "#ff5c7a", "#7fc4ff", "#c79bff", "#8ff0b0", "#fff0c8"] }, { n: "Lụa đỏ ánh kim", gl: "silk", gold: 1, bg: "#7a0a18", deep: "#48050e", fx: { foil: 5, star: 3 }, pal: ["#ffd98a", "#f0b04e", "#fff0c4"] }],
+    birthday: [{ n: "Bánh kem", a: "birthday", bg: "#e23d52", deep: "#a81f38", ray: "78%", top: 14, fx: { balloon: 0.55, conf: 5 }, pal: C5 }, { n: "Khinh khí cầu", a: "sky", bg: "#2b83d3", deep: "#1c62a5", fx: { balloon: 0.7, conf: 3 }, pal: C5 }, { n: "Đêm sao", a: "night", bg: "#43208a", deep: "#2a1152", fx: { star: 5, conf: 3 }, pal: ["#ffd23f", "#ff7ab8", "#7be0ff", "#fff"] }, { n: "Lấp lánh vàng hồng", gl: "bokeh", gold: 1, bg: "#6b2536", deep: "#35101c", fx: { foil: 7 }, pal: ["#ffd98a", "#f2b36b", "#ffd0c4", "#fff3dc"] }, { n: "Đêm nến lung linh", gl: "candle", gold: 1, bg: "#3a1710", deep: "#1f0c08", fx: { ember: 5, emw: 1 }, pal: ["#ffb45c", "#ffd9a0", "#ff8a3c"] }, { n: "Bóng vàng sang trọng", img: "sn-bong-vang.jpg", bg: "#1c201f", deep: "#0f1211", fx: { foil: 6, star: 2 }, pal: ["#ffd98a", "#e8b24e", "#fff0c4"] }, { n: "Sinh nhật vũ trụ", img: "sn-vu-tru.jpg", bg: "#271a66", deep: "#1a1147", fx: { star: 5, meteor: 0.5 }, pal: ["#ffd23f", "#fff", "#7fd6cf"] }, { n: "Tím pastel", img: "sn-tim-pastel.jpg", lt: "#5a3f94", bg: "#8d5fb0", deep: "#5a3f94", fx: { conf: 5 }, pal: ["#f7a8c4", "#8fb6e8", "#ffd86b", "#b79be0", "#ffb27a"] }, { n: "Kem dịu ngọt", img: "sn-kem-diu.jpg", lt: "#5557a0", bg: "#7a78b8", deep: "#4c4d8f", fx: { conf: 4 }, pal: ["#ff9fb5", "#8a90cc", "#f3cf7e", "#c48fd0"] }],
+    newyear: [{ n: "Hoa đào", a: "newyear", bg: "#b3141f", deep: "#8a0c17", fx: { fire: 0.75, petal: 2.6 }, pal: ["#ffd36b", "#ff9d7a", "#fff1c4", "#ff6f91", "#8fe8ff"], pp: ["#ffb3c4", "#ffd9e1", "#ffc93c"] }, { n: "Đêm giao thừa", a: "midnight", bg: "#101f5c", deep: "#0a1238", fx: { fire: 1.5 }, pal: ["#ffd36b", "#ff6f91", "#8fe8ff", "#b48cff", "#8fe3a0"] }, { n: "Mai vàng lì xì", a: "mai", bg: "#0d6e4f", deep: "#0a4c37", fx: { lixi: 0.9, petal: 2.6 }, pal: ["#ffd23f", "#ff5a4a", "#fff"], pp: ["#ffd23f", "#ffe680"] }, { n: "Dê Đinh Mùi chúc Tết", a: "dinhmui", bg: "#1668c9", deep: "#0f478c", ray: "56%", bot: 0.82, fx: { lixi: 0.45, petal: 2.2, fire: 0.25 }, pal: ["#ffd23f", "#ff6f91", "#fff1c4", "#ff9d7a"], pp: ["#ffb3c4", "#ffd9e1", "#ffd23f"] }, { n: "Đại tiệc pháo hoa", gl: "sky", real: 1, bg: "#10123a", deep: "#07081f", fx: { fire: 1.35 }, pal: ["#ffc46b", "#ff5c7a", "#7fc4ff", "#c79bff", "#8ff0b0", "#fff0c8"] }, { n: "Lụa đỏ ánh kim", gl: "silk", gold: 1, bg: "#7a0a18", deep: "#48050e", fx: { foil: 5, star: 3 }, pal: ["#ffd98a", "#f0b04e", "#fff0c4"] }, { n: "Hạc vàng chúc xuân", a: "hac", gold: 1, bg: "#8e1018", deep: "#560710", bot: 0.9, fx: { foil: 5, petal: 1.2 }, pal: ["#ffd98a", "#f0b04e", "#fff0c4"], pp: ["#ffc4cf", "#ffe3d0"] }, { n: "Mâm cỗ ngày Tết", a: "mamco", bg: "#a3231c", deep: "#5e0f10", fx: { petal: 3, foil: 2 }, pal: ["#ffd98a", "#fff0c4"], pp: ["#ffd23f", "#ffe680"] }, { n: "Xuân xanh ngọc", a: "xuanxanh", gold: 1, bg: "#123a63", deep: "#0a2340", fx: { petal: 2.4, foil: 3 }, pal: ["#ffd98a", "#fff0c4", "#ffb4a2"], pp: ["#ffb4a2", "#ffe3d0"] }],
     xmas: [{ n: "Người tuyết", a: "xmas", bg: "#17508a", deep: "#0c2f57", fx: { snow: 11 }, pal: ["#fff", "#ffd23f", "#ff6b6b"] }, { n: "Cây thông ánh đèn", gl: "xtree", gold: 1, bg: "#1c2c26", deep: "#0a1512", fx: { snow: 5, foil: 2 }, pal: ["#ffd98a", "#fff3cf", "#f2b36b"] }, { n: "Đêm tuyết bình yên", gl: "xnight", bg: "#1a3560", deep: "#0a1834", fx: { snow: 15 }, pal: ["#fff", "#cfe4ff"] }, { n: "Lò sưởi ấm áp", gl: "xfire", gold: 1, bg: "#4a1f12", deep: "#220d08", fx: { ember: 3, emw: 1 }, pal: ["#ffb45c", "#ffd9a0", "#ff8a3c"] }],
-    party: [{ n: "Cụng ly disco", a: "party", bg: "#14466b", deep: "#0f3654", top: 17, fx: { bubble: 7, conf: 2.5 }, pal: ["#ffe08a", "#ff8ad0", "#8fe3d0", "#fff"] }, { n: "Tiệc nướng", a: "bbq", bg: "#8a3270", deep: "#4a1c52", top: 17, fx: { ember: 14 }, pal: ["#ffb03a", "#ff7a2e", "#ffe08a"] }, { n: "Karaoke", a: "karaoke", bg: "#c2186b", deep: "#5c0a3a", fx: { note: 2.2, conf: 2 }, pal: ["#ffd23f", "#7be0ff", "#fff", "#ffb0dc"] }, { n: "Sân khấu ánh sáng", gl: "stage", bg: "#2b1450", deep: "#150926", fx: { foil: 4 }, pal: ["#ff8ad0", "#8fd8ff", "#ffe08a", "#c79bff"] }, { n: "Champagne sủi bọt", gl: "champagne", bg: "#a0681c", deep: "#5c390c", fx: { star: 2.5 }, pal: ["#fff3cf", "#ffe08a"] }],
-    win: [{ n: "Cúp vàng", a: "win", bg: "#2446d8", deep: "#142a94", ray: "72%", fx: { conf: 6, cannon: 1 }, pal: ["#ffd23f", "#fff", "#ff6b6b", "#5fe0c0"] }, { n: "Tên lửa bứt phá", a: "rocket", bg: "#251a63", deep: "#171040", fx: { meteor: 9 }, pal: ["#fff", "#ffd23f", "#8fd8ff"] }, { n: "Chinh phục đỉnh cao", a: "summit", bg: "#1b7fa3", deep: "#0f3850", ray: "47%", fx: { conf: 5, cannon: 1 }, pal: ["#ffd23f", "#fff", "#ff4d5e"] }, { n: "Đêm vinh danh", gl: "gold", gold: 1, bg: "#2a1e10", deep: "#120d07", fx: { foil: 8 }, pal: ["#ffd98a", "#e8a94a", "#fff0c4", "#c98a32"] }, { n: "Tốc độ ánh sáng", gl: "warp", bg: "#14205c", deep: "#080c2a", fx: {}, pal: ["#bcd8ff", "#ffe0a8", "#d6b8ff"] }],
+    party: [{ n: "Cụng ly disco", a: "party", bg: "#14466b", deep: "#0f3654", top: 17, fx: { bubble: 7, conf: 2.5 }, pal: ["#ffe08a", "#ff8ad0", "#8fe3d0", "#fff"] }, { n: "Tiệc nướng", a: "bbq", bg: "#8a3270", deep: "#4a1c52", top: 17, fx: { ember: 14 }, pal: ["#ffb03a", "#ff7a2e", "#ffe08a"] }, { n: "Karaoke", a: "karaoke", bg: "#c2186b", deep: "#5c0a3a", fx: { note: 2.2, conf: 2 }, pal: ["#ffd23f", "#7be0ff", "#fff", "#ffb0dc"] }, { n: "Sân khấu ánh sáng", gl: "stage", bg: "#2b1450", deep: "#150926", fx: { foil: 4 }, pal: ["#ff8ad0", "#8fd8ff", "#ffe08a", "#c79bff"] }, { n: "Champagne sủi bọt", gl: "champagne", bg: "#a0681c", deep: "#5c390c", fx: { star: 2.5 }, pal: ["#fff3cf", "#ffe08a"] }, { n: "Rèm sao lấp lánh", gl: "rain", bg: "#12294f", deep: "#081630", fx: { foil: 4, star: 2 }, pal: ["#ffd98a", "#fff0c4", "#cfe0ff"] }],
+    win: [{ n: "Cúp vàng", a: "win", bg: "#2446d8", deep: "#142a94", ray: "72%", fx: { conf: 6, cannon: 1 }, pal: ["#ffd23f", "#fff", "#ff6b6b", "#5fe0c0"] }, { n: "Tên lửa bứt phá", a: "rocket", bg: "#251a63", deep: "#171040", fx: { meteor: 9 }, pal: ["#fff", "#ffd23f", "#8fd8ff"] }, { n: "Chinh phục đỉnh cao", a: "summit", bg: "#1b7fa3", deep: "#0f3850", ray: "47%", fx: { conf: 5, cannon: 1 }, pal: ["#ffd23f", "#fff", "#ff4d5e"] }, { n: "Đêm vinh danh", gl: "gold", gold: 1, bg: "#2a1e10", deep: "#120d07", fx: { foil: 8 }, pal: ["#ffd98a", "#e8a94a", "#fff0c4", "#c98a32"] }, { n: "Tốc độ ánh sáng", gl: "warp", bg: "#14205c", deep: "#080c2a", fx: {}, pal: ["#bcd8ff", "#ffe0a8", "#d6b8ff"] }, { n: "Bục vinh quang", gl: "podium", gold: 1, bg: "#3a2208", deep: "#1c1004", fx: { foil: 6, ember: 3, emw: 1 }, pal: ["#ffd98a", "#f0b04e", "#fff0c4"] }],
     other: [{ n: "Vườn hoa", a: "other", bg: "#d9530f", deep: "#8f3208", ray: "96%", fx: { petal: 3, heart: 0.6 }, pal: ["#ffd23f", "#fff", "#ff9fb0"], pp: ["#fff", "#ffd0dc", "#ffe28a"] }, { n: "Đại dương", a: "ocean", bg: "#0a6fae", deep: "#074b78", fx: { bubble: 9 }, pal: ["#fff", "#bfe9ff", "#8fe8cd"] }, { n: "Yêu thương", a: "love", bg: "#d6336c", deep: "#9c1746", ray: "62%", fx: { heart: 3 }, pal: ["#fff", "#ffd23f", "#ff5f7e"] }, { n: "Cực quang", gl: "aurora", bg: "#0c3540", deep: "#061a22", fx: { snow: 5 }, pal: ["#fff", "#b8ffe0"] }, { n: "Hoàng hôn trên biển", gl: "sea", bg: "#8a3a3c", deep: "#3a1a36", fx: { ember: 4, emw: 1 }, pal: ["#ffd9a0", "#ffb87a", "#fff0d0"] }]
   };
   const EF = { "": ["Theo theme"], balloon: ["Bóng bay", { balloon: 0.8, conf: 3 }], conf: ["Pháo giấy", { conf: 9, cannon: 1 }], fire: ["Pháo hoa", { fire: 1.2 }], petal: ["Cánh hoa rơi", { petal: 5 }], heart: ["Trái tim bay", { heart: 3 }], bubble: ["Bong bóng", { bubble: 9 }], snow: ["Tuyết rơi", { snow: 14 }], note: ["Nốt nhạc", { note: 3 }], lixi: ["Lì xì rơi", { lixi: 1.6 }], star: ["Sao lấp lánh", { star: 8 }], none: ["Không có", {}] };
@@ -5399,6 +5484,20 @@ float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i)
 float fb(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*ns(p);p=p*2.03+vec2(17.3,9.1);a*=.5;}return s;}
 vec3 bokeh(vec2 u,float sc,float sp,float sd,vec3 a,vec3 b,float soft){vec2 p=u*sc+vec2(sin(T*.07+sd)*.6,-T*sp);p.x+=sd*3.7;vec2 i=floor(p),f=fract(p)-.5;float k=h2(i+sd);vec2 o=(vec2(h2(i+3.1+sd),h2(i+7.7+sd))-.5)*.42;float r=.1+.17*h2(i+1.7+sd),d=length(f-o);float v=smoothstep(r,r*(1.-soft),d)*(.5+.6*smoothstep(r*.45,r*.95,d));float tw=.45+.55*sin(T*(.4+k)+k*40.);return mix(a,b,h2(i+9.2+sd))*v*tw*step(.42,k);}
 `, GLS = {
+    rain: `void main(){vec2 u=gl_FragCoord.xy/R.y,q=gl_FragCoord.xy/R;vec3 G=vec3(1.,.76,.38);vec3 c=mix(vec3(.05,.13,.27),vec3(.012,.03,.09),q.y);c+=vec3(.10,.22,.42)*exp(-length((q-vec2(.5,.22))*vec2(1.2,2.2))*2.2);
+for(int L=0;L<3;L++){float l=float(L),sc=16.+l*13.,X=u.x*sc+l*3.7,id=floor(X),h=h1(id+l*31.);float len=.22+.62*h*h+.05*sin(T*.4+id);float x=fract(X)-.5+.10*sin(u.y*3.+T*.6+id);float top=1.-u.y;float in_=smoothstep(len,len*.55,top);c+=G*.13*in_*smoothstep(.06,.0,abs(x));float Y=u.y*(34.+l*16.)+T*(.35+.4*h),iy=floor(Y),k=h2(vec2(id+l*9.,iy));vec2 p=vec2(x+(k-.5)*.35,(fract(Y)-.5)*sc/(34.+l*16.));float d=length(p),tw=pow(.5+.5*sin(T*(1.5+3.*k)+k*60.),2.);c+=mix(G,vec3(1.,.95,.85),k)*step(.35,k)*in_*(.25+tw)*(.0065/(d*d+.004))*(1.25-.25*l);}
+c+=bokeh(u,4.,.02,2.,G,vec3(.6,.75,1.),.25)*.18;c+=bokeh(u,11.,.05,5.,vec3(1.,.93,.8),G,.35)*.32;
+float fy=.16;if(u.y<fy){float d=(fy-u.y)/fy;float r=fb(vec2(u.x*26.,u.y*9.+T*.12));c=mix(c,vec3(.03,.07,.16),.6*d)+G*.35*pow(r,3.)*(1.-d*.6)+vec3(.2,.35,.6)*.12*(1.-d);}c+=vec3(.5,.62,.85)*.16*exp(-abs(u.y-fy)*16.)*(.6+.6*fb(vec2(u.x*2.-T*.06,u.y*6.)));
+c*=1.-.4*pow(length(q-.5)*1.2,2.);gl_FragColor=vec4(c,1.);}`,
+    podium: `void main(){vec2 u=gl_FragCoord.xy/R.y,q=gl_FragCoord.xy/R;float w=R.x/R.y,x=u.x-w*.5;vec3 G=vec3(1.,.70,.28);vec3 c=mix(vec3(.17,.085,.022),vec3(.03,.014,.005),u.y);vec2 o=vec2(x,u.y-.16);float a=atan(o.x,o.y),l=length(o);float ry=0.;for(int i=0;i<3;i++){float f=float(i);ry+=pow(.5+.5*sin(a*(9.+f*7.)+T*(.12+.07*f)*(f==1.?-1.:1.)+f*2.),7.);}c+=G*ry*.30*exp(-l*1.5)*smoothstep(.0,.25,o.y+.1);c+=G*.55*exp(-l*3.2);
+for(int i=0;i<3;i++){float f=float(i);float s=.95+f*.13;float e=length(vec2(x*.62,(u.y-.12)))-s*.62;c+=G*(.0016/(abs(e)+.0025))*(.35+.65*pow(.5+.5*sin(a*3.+T*.5+f*2.),2.));}
+c+=bokeh(u,5.,.03,2.,G,vec3(1.,.9,.6),.25)*.22;c+=bokeh(u,12.,.08,4.,vec3(1.,.93,.75),G,.35)*.40;
+vec2 p=vec2(abs(x),u.y-.60);for(int i=0;i<11;i++){float f=float(i)/10.,an=-1.45+f*2.35,r=.245;vec2 b=vec2(cos(an),sin(an))*r;c+=G*.0;for(int k=0;k<2;k++){float sd=k==0?1.:-1.;float dir=an+1.5708-sd*.62;vec2 ax=vec2(cos(dir),sin(dir));vec2 m=p-b-ax*.040;vec2 e=vec2(dot(m,ax),dot(m,vec2(-ax.y,ax.x)));float hw=.0165*(1.-f*.25);float d=abs(e.y)/hw-(1.-pow(abs(e.x)/.044,1.7));if(abs(e.x)<.044&&d<0.){float sh=.45+.55*smoothstep(-hw,hw,e.y);float gl=pow(.5+.5*sin(e.x*30.+T*1.4-f*7.+(x>0.?0.:2.)),6.);vec3 lc=mix(vec3(.55,.30,.07),vec3(1.,.80,.40),sh)+vec3(1.,.95,.75)*gl*.45;c=mix(c,lc,smoothstep(0.,-.12,d));}}}
+{float rd=abs(length(p)-.245);float an=atan(p.y,p.x);if(an>-1.5&&an<.95)c=mix(c,vec3(.75,.47,.15),smoothstep(.004,.002,rd));}
+if(u.y<.10)c=mix(c,vec3(.10,.05,.015)+G*.30*exp(-abs(x)*2.2)*(.7+.5*fb(vec2(u.x*7.,u.y*50.))),.85);
+for(int i=0;i<3;i++){float f=float(i),W=.50-f*.135,y0=.035+f*.068,y1=y0+.068,k=.13;float ex=1.-x*x/(W*W);if(ex>0.){float e=-k*W*sqrt(ex);if(u.y>y0+e&&u.y<y1+e){float n=x/W;float sh=.18+.55*pow(max(0.,1.-abs(n+.35)*1.1),2.)+.35*pow(max(0.,1.-abs(n-.5)*1.6),2.);float v=(u.y-y0-e)/.068;c=mix(vec3(.30,.15,.035),vec3(1.,.72,.32),sh)*(.55+.45*v);c+=vec3(1.,.9,.6)*(smoothstep(.10,.03,abs(v-.92))+.5*smoothstep(.06,.02,abs(v-.10)))*.55;}
+float t=x*x/(W*W)+pow((u.y-y1)/(k*W),2.);if(t<1.){c=mix(vec3(.95,.70,.34),vec3(.42,.22,.06),t*.8)+G*.18*exp(-abs(x)*7.);c+=vec3(1.,.9,.65)*smoothstep(.93,.99,t)*.7;}}}
+float sp=h2(floor(u*150.));if(sp>.9965)c+=vec3(1.,.85,.5)*pow(.5+.5*sin(T*3.+sp*9000.),8.)*smoothstep(.6,0.,length(fract(u*150.)-.5));c*=1.-.45*pow(length(q-.5)*1.15,2.);gl_FragColor=vec4(c,1.);}`,
     xtree: `void main(){vec2 u=gl_FragCoord.xy/R.y,q=gl_FragCoord.xy/R;float w=R.x/R.y;vec3 G=vec3(1.,.72,.34);vec3 c=mix(vec3(.05,.022,.026),vec3(.012,.035,.04),q.y);c+=vec3(.42,.17,.07)*exp(-length((u-vec2(w*.56,.42))*vec2(.8,1.))*2.3);
 c+=bokeh(u,2.6,.012,1.,vec3(1.,.35,.25),G,.3)*.24;c+=bokeh(u,4.6,.02,3.,G,vec3(.35,.8,.6),.2)*.26;c+=bokeh(u,9.,.05,5.,vec3(1.,.93,.8),G,.3)*.34;
 float H=.76,b=.10;if(u.y<b+.015){float d=(b+.015-u.y)/.115;c=mix(vec3(.30,.14,.08),vec3(.06,.025,.02),d)*(.8+.35*fb(vec2(u.x*5.,u.y*60.)));c+=G*.35*exp(-abs(u.x-w*.56)*3.5)*(1.-d);}
@@ -5520,18 +5619,20 @@ vec2 q=gl_FragCoord.xy/R;c*=1.-.35*pow(length(q-.5)*1.2,2.);gl_FragColor=vec4(c,
       p: Object.values(g.p || {}).filter((p) => p && IMG.test(p.i)).slice(0, 8).map((p) => ({ i: p.i, x: num(p.x, 0, 100, 50), y: num(p.y, 0, 100, 50), w: num(p.w, 4, 70, 20), a: num(p.a, 0, 5, 1) | 0, s: num(p.s, 0, 3, 0) | 0 }))
     };
   };
-  const ORD = (k) => V[k].map((v, i) => i).sort((a, b) => !!V[k][b].gl - !!V[k][a].gl || a - b);
+  const rk = (v) => v.img ? 2 : v.gl ? 1 : 0, ORD = (k) => V[k].map((v, i) => i).sort((a, b) => rk(V[k][b]) - rk(V[k][a]) || a - b);
+  const noT = (c) => !!c.ht || !!look(c).img && (!c.t || c.t == TH[c.k].t);
   const look = (c) => c.h === "x" ? { bg: c.c1, deep: c.c2, fx: { conf: 4, star: 3 }, pal: C5 } : V[c.k][c.h] || V[c.k][0];
   const picHTML = (p, i) => `<div class="pic" data-i="${i}" style="left:${p.x}%;top:${p.y}%;width:${p.w}%"><img class="s${p.s} m${p.a}" src="${p.i}" alt="" draggable="false"></div>`;
   const backHTML = (c) => {
     const v = look(c), b = c.b || c.bt;
-    return c.h === "x" ? `<div class="art" style="background:${b ? `url(${b}) center/cover` : `linear-gradient(150deg,${c.c1},${c.c2})`}"></div>${b ? `<div class="art" style="background:#000;opacity:${c.dk / 100}"></div>` : ""}` : v.gl ? `<div class="art" style="background:linear-gradient(${v.bg},${v.deep})"></div><canvas class="art" data-gl></canvas>` : `${v.ray ? `<div class="rays" style="--y:${v.ray}"><i></i></div>` : ""}<svg class="art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${ART[v.a]()}</svg>`;
+    return c.h === "x" ? `<div class="art" style="background:${b ? `url(${b}) center/cover` : `linear-gradient(150deg,${c.c1},${c.c2})`}"></div>${b ? `<div class="art" style="background:#000;opacity:${c.dk / 100}"></div>` : ""}` : v.img ? `<div class="art kb" style="background:url(${v.img}) center/cover"></div>` : v.gl ? `<div class="art" style="background:linear-gradient(${v.bg},${v.deep})"></div><canvas class="art" data-gl></canvas>` : `${v.ray ? `<div class="rays" style="--y:${v.ray}"><i></i></div>` : ""}<svg class="art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${ART[v.a]()}</svg>`;
   };
   const tint = (c) => {
     const s = document.documentElement.style, v = look(c);
     s.setProperty("--bg", v.bg);
     s.setProperty("--deep", v.deep);
-    s.setProperty("--tc", c.h === "x" ? c.tc : "#fff");
+    s.setProperty("--tc", c.h === "x" ? c.tc : v.lt || "#fff");
+    document.body.classList.toggle("lt", !!v.lt);
     const f = FT[c.ft] || FT[c.h === "x" ? "paytone" : (THF[c.k] || [])[c.h]] || FT.paytone;
     document.body.classList.toggle("foil", !!v.gold && !c.ft);
     s.setProperty("--tf", `"${f[1]}"`);
@@ -5549,7 +5650,7 @@ vec2 q=gl_FragCoord.xy/R;c*=1.-.35*pow(length(q-.5)*1.2,2.);gl_FragColor=vec4(c,
     el.innerHTML = backHTML(c) + '<canvas class="art" data-fx></canvas>' + (pics ? c.p.map(picHTML).join("") : "");
     el._fl = [];
     const g = v.gl ? GLV2(el.querySelector("[data-gl]"), v.gl, el, q2) : null, f = FX2(el, c.fx ? EF[c.fx][1] : v.fx, v, q2);
-    el.classList.toggle("noshade", !!v.gl);
+    el.classList.toggle("noshade", !!v.gl || !!v.img);
     return el._fx = { burst: f.burst, pop: f.pop, stop() {
       f.stop();
       g && g.stop();
@@ -5749,6 +5850,9 @@ vec2 q=gl_FragCoord.xy/R;c*=1.-.35*pow(length(q-.5)*1.2,2.);gl_FragColor=vec4(c,
         go();
         tm = setInterval(go, 250);
       },
+      len(id) {
+        return plan(SONG[id]).len;
+      },
       async peak(id) {
         const P = plan(SONG[id]), o = cx;
         const c = new OfflineAudioContext(1, Math.ceil((P.len + 1) * 22050), 22050);
@@ -5766,9 +5870,68 @@ vec2 q=gl_FragCoord.xy/R;c*=1.-.35*pow(length(q-.5)*1.2,2.);gl_FragColor=vec4(c,
       }
     };
   })();
+  const FR = { "birthday": [["carefree", "Carefree, ukulele vui nhẹ", "f/f5/Carefree_%28ISRC_USUAN1400037%29.mp3"], ["riley", "Life of Riley, tươi vui", "2/2e/Life_of_Riley_%28ISRC_USUAN1400054%29.mp3"], ["bee", "Happy Bee, rộn ràng", "8/8a/Happy_Bee_%28ISRC_USUAN1300014%29.mp3"], ["alley", "Happy Alley, guitar vui", "9/98/Happy_Alley_%28ISRC_USUAN1100482%29.mp3"]], "newyear": [["auldband", "Auld Lang Syne, dàn kèn", "9/9e/Auld_Lang_Syne_-_Concert_Band_-_United_States_Air_Force_Heritage_of_America_Band.mp3"], ["vivacity", "Vivacity, tươi sáng", "3/39/Vivacity_%28ISRC_USUAN1400052%29.mp3"], ["auldmarine", "Auld Lang Syne, bản hoà tấu", "4/46/%22Auld_Lang_Syne%22_performed_by_the_United_States_Marine_Band.mp3"]], "xmas": [["wewish", "We Wish You a Merry Christmas", "a/a6/We_Wish_you_a_Merry_Christmas_%28ISRC_USUAN1100369%29.mp3"], ["jinglecalm", "Jingle Bells, bản nhẹ", "transcoded/4/4f/Jingle_Bells_%28Calm%29_%28Kevin_MacLeod%29_%28ISRC_USUAN1100188%29.oga/Jingle_Bells_%28Calm%29_%28Kevin_MacLeod%29_%28ISRC_USUAN1100188%29.oga.mp3"], ["deck", "Deck the Halls", "transcoded/d/d9/Deck_the_Halls_A_%28Kevin_MacLeod%29_%28ISRC_USUAN1100263%29.oga/Deck_the_Halls_A_%28Kevin_MacLeod%29_%28ISRC_USUAN1100263%29.oga.mp3"], ["xtree", "Oh Christmas Tree", "9/99/Oh,_Christmas_Tree_%28ISRC_USUAN1100366%29.mp3"]], "party": [["brunch", "Jazz Brunch, jazz thư thả", "9/9b/Jazz_Brunch_%28ISRC_USUAN1700074%29.mp3"], ["bossa", "Bossa Antigua, bossa nova", "6/60/Bossa_Antigua_%28ISRC_USUAN1700069%29.mp3"], ["backbay", "Backbay Lounge, jazz lounge", "e/e2/Backbay_Lounge_%28ISRC_USUAN1700068%29.mp3"], ["funky", "Funky Chunk, funk vừa phải", "a/a2/Funky_Chunk_%28ISRC_USUAN1500054%29.mp3"]], "win": [["inspired", "Inspired, truyền cảm hứng", "a/a1/Inspired_%28ISRC_USUAN1600022%29.mp3"], ["fanfare", "Fanfare for Space, hùng tráng", "5/50/Fanfare_for_Space_%28ISRC_USUAN1300026%29.mp3"], ["curtain", "The Curtain Rises, mở màn", "6/6e/The_Curtain_Rises_%28ISRC_USUAN1500011%29.mp3"], ["heroic", "Heroic Reception, khải hoàn", "b/b7/Heroic_Reception_%28ISRC_USUAN1100206%29.mp3"]], "other": [["rainbows", "Rainbows, dịu nhẹ", "b/b0/Rainbows_%28ISRC_USUAN1600063%29.mp3"], ["fretless", "Fretless, thư thái", "3/38/Fretless_%28ISRC_USUAN1500074%29.mp3"], ["casa", "Casa Bossa Nova", "7/70/Casa_Bossa_Nova_%28ISRC_USUAN1600012%29.mp3"]] }, FRI = { "birthday": "hb", "newyear": "tet" };
+  const Fr = /* @__PURE__ */ (() => {
+    let a, on = false, l = [], i = 0, bad = 0, vol = 60, tm, fail = () => {
+    };
+    const go = () => {
+      a.src = "https://upload.wikimedia.org/wikipedia/commons/" + l[i][2];
+      a.volume = vol / 100;
+      clearTimeout(tm);
+      tm = setTimeout(() => {
+        if (on && !a.currentTime) err();
+      }, 12e3);
+      const p = a.play();
+      p && p.catch(() => {
+      });
+    };
+    const nx = () => {
+      if (on) {
+        i = (i + 1) % l.length;
+        go();
+      }
+    }, err = () => {
+      if (!on) return;
+      clearTimeout(tm);
+      if (++bad >= Math.min(2, l.length)) {
+        on = false;
+        a.pause();
+        fail();
+      } else nx();
+    };
+    return { get on() {
+      return on;
+    }, vol(v) {
+      vol = v;
+      if (a) a.volume = v / 100;
+    }, stop() {
+      on = false;
+      clearTimeout(tm);
+      if (a) a.pause();
+    }, play(id, f) {
+      const k = Object.keys(FR).find((k2) => FR[k2].some((x) => x[0] == id));
+      if (!k) return;
+      if (!a) {
+        a = new Audio();
+        a.onended = nx;
+        a.onerror = err;
+        a.onplaying = () => {
+          bad = 0;
+          clearTimeout(tm);
+        };
+      }
+      l = FR[k];
+      i = l.findIndex((x) => x[0] == id);
+      on = true;
+      bad = 0;
+      fail = f || (() => {
+      });
+      go();
+    } };
+  })();
   const YL = {
-    birthday: [["Wu8NeFXaoOc", "Khúc Hát Mừng Sinh Nhật (Phan Đinh Tùng)"], ["2-V3-WM-T-Y", "Đây Là Bài Hát Sinh Nhật (Bùi Công Nam)"], ["h53q6iIORhw", "Happy Birthday to You (AMEE, Obito, Hoàng Dũng, Hứa Kim Tuyền)"], ["S7KA4tQ483o", "Sinh Nhật (HIEUTHUHAI)"], ["sv71xn_1oRk", "Sinh Nhật Của Xinh Nhất (24K.Right, HIEUTHUHAI, HIPZ)"], ["nzUnmAuQA0U", "Happy Birthday Remix"], ["_9O6GytfVIo", "Liên khúc sinh nhật remix (30 phút)"]],
-    newyear: [["hjYOanJelUs", "Vạn Sự Như Ý (Trúc Nhân)"], ["Thf6-faRGI4", "Một Năm Mới Bình An (Sơn Tùng M-TP)"], ["kDmOOj5Y0DI", "Chuyện Cũ Bỏ Qua (Bích Phương)"], ["YtH1P4X-8_o", "Tết Nhớ Tới Già (Trúc Nhân, HIEUTHUHAI, Bùi Công Nam)"], ["Hzbr4jMxvBk", "Bao Giờ Lấy Chồng? (Bích Phương)"], ["0fBAmn6REhM", "Thấy Tết Lớn, Mừng Tết Lớn (Trúc Nhân)"], ["zesT0HyoIW4", "Em Chào Tết (Bích Phương)"], ["F9aLdanAtKM", "Tuổi Gì Mà Chẳng Thích Lì Xì (Bích Phương, Bình Gold)"], ["3Uo0JAUWijM", "Happy New Year (ABBA)"], ["JjcQU-xQmsI", "Ngày Tết Quê Em (Lý Hùng)"], ["kVg9DaltBaw", "Như Hoa Mùa Xuân (Hồ Ngọc Hà, Thuỷ Tiên, Minh Hằng)"], ["sHl2kj9gAJc", "Liên khúc xuân Đinh Mùi 2027 (76 phút)"], ["DWnel8Bgk8c", "Nhạc Tết 2027 remix (32 phút)"]],
+    birthday: [["Wu8NeFXaoOc", "Khúc Hát Mừng Sinh Nhật (Phan Đinh Tùng)"], ["2-V3-WM-T-Y", "Đây Là Bài Hát Sinh Nhật (Bùi Công Nam)"], ["h53q6iIORhw", "Happy Birthday to You (AMEE, Obito, Hoàng Dũng, Hứa Kim Tuyền)"], ["S7KA4tQ483o", "Sinh Nhật (HIEUTHUHAI)"], ["sv71xn_1oRk", "Sinh Nhật Của Xinh Nhất (24K.Right, HIEUTHUHAI, HIPZ)"]],
+    newyear: [["hjYOanJelUs", "Vạn Sự Như Ý (Trúc Nhân)"], ["Thf6-faRGI4", "Một Năm Mới Bình An (Sơn Tùng M-TP)"], ["kDmOOj5Y0DI", "Chuyện Cũ Bỏ Qua (Bích Phương)"], ["YtH1P4X-8_o", "Tết Nhớ Tới Già (Trúc Nhân, HIEUTHUHAI, Bùi Công Nam)"], ["Hzbr4jMxvBk", "Bao Giờ Lấy Chồng? (Bích Phương)"], ["0fBAmn6REhM", "Thấy Tết Lớn, Mừng Tết Lớn (Trúc Nhân)"], ["zesT0HyoIW4", "Em Chào Tết (Bích Phương)"], ["F9aLdanAtKM", "Tuổi Gì Mà Chẳng Thích Lì Xì (Bích Phương, Bình Gold)"], ["3Uo0JAUWijM", "Happy New Year (ABBA)"], ["JjcQU-xQmsI", "Ngày Tết Quê Em (Lý Hùng)"], ["kVg9DaltBaw", "Như Hoa Mùa Xuân (Hồ Ngọc Hà, Thuỷ Tiên, Minh Hằng)"], ["sHl2kj9gAJc", "Liên khúc xuân Đinh Mùi 2027 (76 phút)"]],
     xmas: [["yXQViqx6GMY", "All I Want for Christmas Is You (Mariah Carey)"], ["E8gmARGvPlI", "Last Christmas (Wham!)"], ["ZnDmmiiFSUU", "Jingle Bell Rock (Bobby Helms)"], ["nlR0MkrRklg", "Santa Tell Me (Ariana Grande)"], ["N8NcQzMQN_U", "Feliz Navidad (José Feliciano)"], ["F074LkX6zr4", "Hoà Nhịp Giáng Sinh (MIN)"], ["H1I5sM6fdzA", "Jolly Christmas (Bùi Công Nam)"], ["0hJ-n7Q_7zI", "Jazz Giáng sinh không lời (3 giờ)"]],
     party: [["OPf0YbXqDm0", "Uptown Funk (Bruno Mars)"], ["3GwjfUFyY6M", "Celebration (Kool & The Gang)"], ["ru0K8uYEZWw", "Can't Stop the Feeling (Justin Timberlake)"], ["xFrGuyw1V8s", "Dancing Queen (ABBA)"], ["ZbZSe6N_BXs", "Happy (Pharrell Williams)"]],
     win: [["IMWGj1wr8_A", "Đường Đến Ngày Vinh Quang (Bức Tường)"], ["04854XqcfCY", "We Are The Champions (Queen)"], ["9jK-NcRmVcw", "The Final Countdown (Europe)"]],
@@ -5778,8 +5941,11 @@ vec2 q=gl_FragCoord.xy/R;c*=1.-.35*pow(length(q-.5)*1.2,2.);gl_FragColor=vec4(c,
     const m = String(s || "").match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/|\/live\/)([\w-]{11})(?![\w-])/) || String(s || "").trim().match(/^([\w-]{11})$/);
     return m ? m[1] : "";
   };
-  const isMu = (v) => own_(SONG, v) || /^yt:[\w-]{11}$/.test(v);
-  const muHTML = (first, cur) => `<option value="">Theo chủ đề</option>` + Object.keys(TH).sort((a, b) => (b == first) - (a == first)).map((k) => `<optgroup label="YouTube: ${TH[k].n}">${YL[k].map(([i, n]) => `<option value="yt:${i}">${esc(n)}</option>`).join("")}</optgroup>`).join("") + (/^yt:/.test(cur) && !Object.values(YL).some((l) => l.some((x) => "yt:" + x[0] == cur)) ? `<option value="${esc(cur)}">Link YouTube của cậu</option>` : "") + `<optgroup label="Hoà âm có sẵn (không cần YouTube)">${Object.entries(SONG).map(([k, v]) => `<option value="${k}">${v.n}</option>`).join("")}</optgroup>`;
+  const isMu = (v) => own_(SONG, v) || /^fr:/.test(v) && Object.values(FR).some((l) => l.some((x) => "fr:" + x[0] == v)) || /^yt:[\w-]{11}$/.test(v);
+  const muHTML = (first, cur) => {
+    const ks = Object.keys(TH).sort((a, b) => (b == first) - (a == first)), yt = (k) => `<optgroup label="YouTube, có hiện video: ${TH[k].n}">${YL[k].map(([i, n]) => `<option value="yt:${i}">${esc(n)}</option>`).join("")}</optgroup>`, fr = (k) => `<optgroup label="Không hiện cửa sổ: ${TH[k].n}">${FR[k].map(([i, n]) => `<option value="fr:${i}">${esc(n)}</option>`).join("")}</optgroup>`;
+    return `<option value="">Theo chủ đề (không hiện cửa sổ)</option>` + fr(ks[0]) + `<optgroup label="Hoà âm có sẵn, không cần mạng">${Object.entries(SONG).map(([k, v]) => `<option value="${k}">${v.n}</option>`).join("")}</optgroup>` + (/^yt:/.test(cur) && !Object.values(YL).some((l) => l.some((x) => "yt:" + x[0] == cur)) ? `<option value="${esc(cur)}">Link YouTube của cậu</option>` : "") + yt(ks[0]) + ks.slice(1).map((k) => fr(k) + yt(k)).join("");
+  };
   const Yt = /* @__PURE__ */ (() => {
     let api, pl, want = "", list = [], fail = () => {
     }, vol = 60, tm, made;
@@ -5873,16 +6039,35 @@ vec2 q=gl_FragCoord.xy/R;c*=1.-.35*pow(length(q-.5)*1.2,2.);gl_FragColor=vec4(c,
       }
     };
   })();
+  let muT;
   const Mu = { get on() {
-    return Music.on || Yt.on;
+    return Music.on || Yt.on || Fr.on;
   }, stop() {
+    clearTimeout(muT);
     Music.stop();
     Yt.stop();
+    Fr.stop();
   }, vol(v) {
     Music.vol(v / 100);
     Yt.vol(v);
+    Fr.vol(v);
   }, play(id, c, note) {
     this.stop();
+    const free = (x) => Fr.play(x, () => {
+      Music.play(synth(c));
+      note && note("Mạng chậm, đã chuyển sang hoà âm có sẵn");
+    });
+    if (/^auto:/.test(id)) {
+      const k = id.slice(5), y = c.k == "newyear" && c.h == 1 ? "auld" : FRI[k], f = FR[k][0][0];
+      if (!y) return free(f);
+      Music.play(y);
+      muT = setTimeout(() => {
+        Music.stop();
+        free(f);
+      }, Music.len(y) * 2e3 + 300);
+      return;
+    }
+    if (/^fr:/.test(id)) return free(id.slice(3));
     const m = /^yt:/.test(id) ? id.slice(3) : "";
     if (!m) return Music.play(id);
     const l = Object.values(YL).find((x) => x.some((y) => y[0] == m));
@@ -5895,7 +6080,7 @@ vec2 q=gl_FragCoord.xy/R;c*=1.-.35*pow(length(q-.5)*1.2,2.);gl_FragColor=vec4(c,
     const d = DEFSONG[c.k] || DEFSONG.birthday;
     return d[c.h === "x" ? 0 : c.h] || d[0];
   };
-  const song = (c) => c.mu || "yt:" + (c.k == "newyear" && c.h == 1 ? "3Uo0JAUWijM" : YL[c.k][0][0]);
+  const song = (c) => c.mu || "auto:" + c.k;
   const AV = [
     ["Trái tim", "#ffe1e6", '<path d="M24 38C8 27 10 13 18 13q4 0 6 5 2-5 6-5c8 0 10 14-6 25z" fill="#e8344e"/>'],
     ["Ngôi sao", "#fff3c4", '<path d="M24 9l5 10 11 1.500-8 8 2 11-10-5-10 5 2-11-8-8 11-1.500z" fill="#f2a900"/>'],
