@@ -544,6 +544,7 @@ input[type=color] {
   bottom: 0;
   left: 0;
   overflow: hidden;
+  overflow: clip;
   background: var(--bg);
 }
 #wall h1 {
@@ -5491,6 +5492,12 @@ const DB = "https://loi-chuc-ha-default-rtdb.asia-southeast1.firebasedatabase.ap
       }
       store.set("hide:" + e.r, [...hid]);
       list();
+    };
+    $("wall").onscroll = () => {
+      $("wall").scrollLeft = $("wall").scrollTop = 0;
+    };
+    $("run").onscroll = () => {
+      $("run").scrollLeft = $("run").scrollTop = 0;
     };
     let z;
     const wake = () => {
