@@ -593,7 +593,7 @@ input[type=color] {
   display: flex;
   align-items: center;
   gap: .55em;
-  font-size: clamp(16px, 1.9vw, 56px);
+  font-size: clamp(15px, 1.48vw, 44px);
   color: #221a1c;
   width: max-content;
 }
@@ -1255,7 +1255,7 @@ input[type=color] {
   position: fixed;
   left: 2.4vw;
   bottom: 3vh;
-  width: 356px;
+  width: 200px;
   height: 200px;
   z-index: 5;
   border-radius: 12px;
@@ -1784,6 +1784,99 @@ input[type=color] {
     transform: translateY(.09em) rotate(.5deg);
   }
 }
+#disc {
+  position: fixed;
+  left: 2.4vw;
+  bottom: 3vh;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 16px 6px 6px;
+  border-radius: 40px;
+  background: rgba(18, 14, 22, .62);
+  color: #fff;
+  font-size: 13px;
+  line-height: 1.3;
+  max-width: 230px;
+}
+#disc[hidden] {
+  display: none;
+}
+[data-q="2"] ~ #disc {
+  left: auto;
+  right: 2.4vw;
+  bottom: 12vh;
+}
+[data-q="1"] ~ #disc {
+  bottom: 12vh;
+}
+#disc .vn {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      circle,
+      #17131b 0 7%,
+      var(--pop) 8% 33%,
+      transparent 34%),
+    conic-gradient(
+      rgba(255, 255, 255, .34),
+      transparent 14% 46%,
+      rgba(255, 255, 255, .26) 52%,
+      transparent 66%),
+    repeating-radial-gradient(
+      circle,
+      #17131b 0,
+      #17131b 1.5px,
+      #2c2632 2px,
+      #2c2632 3px);
+  animation: spin 3.2s linear infinite;
+}
+#disc > div {
+  min-width: 0;
+  flex: 1 1 110px;
+  width: 130px;
+}
+#disc b {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  font-weight: 600;
+}
+#disc b span {
+  display: inline-block;
+}
+#disc.lg b span {
+  animation: mq 9s linear infinite alternate;
+}
+@keyframes mq {
+  0%, 14% {
+    transform: none;
+  }
+  86%, 100% {
+    transform: translateX(var(--mx,0));
+  }
+}
+#disc .pg {
+  display: block;
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, .28);
+  margin-top: 5px;
+  overflow: hidden;
+}
+#dp {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--pop);
+}
+body.mus #stat {
+  bottom: calc(3vh + 66px);
+}
 .still * {
   animation: none !important;
 }
@@ -1820,7 +1913,7 @@ input[type=color] {
    <label for="ps">Kiểu khung</label><select class="field" id="ps"><option value="0">Ảnh gốc</option><option value="1">Bo góc</option><option value="2">Hình tròn</option><option value="3">Khung ảnh trắng</option></select>
    <button type="button" id="px" style="margin-top:12px">Xoá ảnh này</button></div>
   <label for="mu">Nhạc nền</label><div class="row" style="flex-wrap:nowrap"><select class="field" id="mu"></select><button type="button" id="mut" style="flex:none">Nghe thử</button></div>
-  <div class="row" style="flex-wrap:nowrap;margin-top:8px"><input class="field" id="ytl" placeholder="Hoặc dán link YouTube" autocomplete="off" aria-label="Link YouTube"><button type="button" id="ytb" style="flex:none">Dùng</button></div><p class="cred">Nhạc không hiện cửa sổ: <a href="https://incompetech.com" target="_blank" rel="noopener">Kevin MacLeod (incompetech.com)</a>, giấy phép <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>; Auld Lang Syne do ban nhạc Không quân và Thuỷ quân lục chiến Hoa Kỳ biểu diễn. YouTube bắt buộc hiện khung video khi phát.</p>
+  <div class="row" style="flex-wrap:nowrap;margin-top:8px"><input class="field" id="ytl" placeholder="Hoặc dán link YouTube" autocomplete="off" aria-label="Link YouTube"><button type="button" id="ytb" style="flex:none">Dùng</button></div><p class="cred">Nhạc không hiện cửa sổ: <a href="https://incompetech.com" target="_blank" rel="noopener">Kevin MacLeod (incompetech.com)</a>, giấy phép <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>; Auld Lang Syne do ban nhạc Không quân và Thuỷ quân lục chiến Hoa Kỳ biểu diễn. Bài YouTube phải hiện khung video khi phát, trang để ở cỡ nhỏ nhất được phép.</p>
   <details><summary>Bố cục màn hình</summary>
    <label for="qp">Vị trí mã QR</label><select class="field" id="qp"><option value="0">Góc trên bên phải</option><option value="3">Góc trên bên trái</option><option value="1">Góc dưới bên phải</option><option value="2">Góc dưới bên trái</option></select>
    <label for="zn">Lời chúc chạy ở</label><select class="field" id="zn"><option value="0">Cả màn hình</option><option value="1">Nửa dưới (không che mặt trong ảnh)</option><option value="2">Nửa trên</option></select>
@@ -1849,17 +1942,17 @@ input[type=color] {
   <p class="hint" style="margin-top:0">Kéo sang phải để chạy chậm hơn.</p>
   <label class="chk"><input type="checkbox" id="loop"> Chạy lại lời chúc cũ khi chưa có lời mới</label>
   <label class="chk"><input type="checkbox" id="mot"> Hiệu ứng chuyển động (tắt nếu máy chạy giật)</label>
-  <label for="song">Nhạc nền</label><select class="field" id="song"></select><p class="cred">Nhạc không hiện cửa sổ: <a href="https://incompetech.com" target="_blank" rel="noopener">Kevin MacLeod (incompetech.com)</a>, giấy phép <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>; Auld Lang Syne do ban nhạc Không quân và Thuỷ quân lục chiến Hoa Kỳ biểu diễn. YouTube bắt buộc hiện khung video khi phát.</p>
+  <label for="song">Nhạc nền</label><select class="field" id="song"></select><p class="cred">Nhạc không hiện cửa sổ: <a href="https://incompetech.com" target="_blank" rel="noopener">Kevin MacLeod (incompetech.com)</a>, giấy phép <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>; Auld Lang Syne do ban nhạc Không quân và Thuỷ quân lục chiến Hoa Kỳ biểu diễn. Bài YouTube phải hiện khung video khi phát, trang để ở cỡ nhỏ nhất được phép.</p>
   <div class="row" style="flex-wrap:nowrap;margin-top:8px"><input class="field" id="ytv" placeholder="Hoặc dán link YouTube" autocomplete="off" aria-label="Link YouTube"><button id="ytw" style="flex:none">Phát</button></div>
   <label for="vol">Âm lượng</label><input type="range" id="vol" min="0" max="100">
-  <label for="mus">Hoặc dùng tệp nhạc trên máy</label><input type="file" id="mus" accept="audio/*" style="max-width:100%">
+  <label for="mus">Hoặc dùng nhạc trên máy (chọn được nhiều bài)</label><input type="file" id="mus" multiple accept="audio/*" style="max-width:100%">
   <label class="chk"><input type="checkbox" id="appr"> Duyệt trước: lời chúc mới chờ cậu bấm Hiện</label>
   <div class="row" style="margin-top:18px"><button id="bEdit" hidden>Sửa theme và ảnh</button><button id="bTest">Chạy thử lời chúc mẫu</button><button id="bCat" hidden>Chép link mục riêng</button><button id="bLink">Chép link gửi lời chúc</button><button id="bHome">Về trang tạo sự kiện</button></div>
   <h2 style="font-size:20px;margin-top:26px">Đã nhận <span id="num">0</span> lời chúc</h2>
   <div class="row" style="margin-top:8px"><button id="bCopy">Chép tất cả</button></div>
   <p class="hint" id="pmsg" role="status"></p><ul id="list"></ul>
  </aside>
- <audio id="aud" loop></audio>
+ <audio id="aud"></audio>
 </main>
 
 <main id="send" hidden>
@@ -1879,6 +1972,7 @@ input[type=color] {
 </main>
 
 <div id="yt" hidden></div>
+<div id="disc" hidden><i class="vn" aria-hidden="true"></i><div><b><span id="dn"></span></b><i class="pg" aria-hidden="true"><i id="dp"></i></i></div></div>
 <script>//---------------------------------------------------------------------
 //
 // QR Code Generator for JavaScript
@@ -5159,7 +5253,7 @@ const DB = "https://loi-chuc-ha-default-rtdb.asia-southeast1.firebasedatabase.ap
       $("empty").hidden = !!S.ht || !!live.size || [...all.keys()].some((i) => !hid.has(i));
       if (!$("empty").hidden && !look(S).img) $("empty").style.top = Math.max(innerHeight * 0.18, $("wt").hidden ? 0 : $("wt").getBoundingClientRect().bottom + innerHeight * 0.025) + "px";
       if (paused || document.hidden) return;
-      const f = Math.min(56, Math.max(16, innerWidth * 0.019)), box = S.zn == 1 ? innerHeight * 0.47 : Math.max(S.qp % 3 == 0 || S.qp == 3 ? $("qr").getBoundingClientRect().bottom : 0, S.ht ? 0 : $("wt").getBoundingClientRect().bottom, innerHeight * 0.03) + 8;
+      const f = Math.min(44, Math.max(15, innerWidth * 0.0148)), box = S.zn == 1 ? innerHeight * 0.47 : Math.max(S.qp % 3 == 0 || S.qp == 3 ? $("qr").getBoundingClientRect().bottom : 0, S.ht ? 0 : $("wt").getBoundingClientRect().bottom, innerHeight * 0.03) + 8;
       const ph = [...all.values()].some((m2) => m2.i && !hid.has(m2.id)), area = innerHeight * (S.zn == 2 ? 0.55 : look(S).bot || 0.97) - box, n = Math.max(1, Math.floor(area / (f * (ph ? 8.2 : 6.3)))), h = area / n;
       if (tick-- > 0) return;
       const lx = S.k == "newyear" && mo;
@@ -5284,10 +5378,34 @@ const DB = "https://loi-chuc-ha-default-rtdb.asia-southeast1.firebasedatabase.ap
       store.set("vol", +x.target.value);
       vv();
     };
+    let fl = [], fi = 0;
+    const fgo = () => {
+      if (aud.src) URL.revokeObjectURL(aud.src);
+      aud.src = URL.createObjectURL(fl[fi]);
+      aud.dataset.n = fl[fi].name.replace(/\.[^.]+$/, "");
+    };
+    let fb = 0;
+    aud.onplaying = () => {
+      fb = 0;
+    };
+    aud.onended = () => {
+      if (file) {
+        fi = (fi + 1) % fl.length;
+        fgo();
+        aud.play().catch(() => {
+        });
+      }
+    };
+    aud.onerror = () => {
+      if (file && fl.length > 1 && ++fb < fl.length) aud.onended();
+      else if (file) say("Không phát được tệp này");
+    };
     $("mus").onchange = (x) => {
-      const f = x.target.files[0];
-      if (f) {
-        aud.src = URL.createObjectURL(f);
+      const f = [...x.target.files];
+      if (f.length) {
+        fl = f;
+        fi = 0;
+        fgo();
         file = true;
         mplay();
         setTimeout(mi, 300);
@@ -5967,7 +6085,7 @@ vec2 q=gl_FragCoord.xy/R;c*=1.-.35*pow(length(q-.5)*1.2,2.);gl_FragColor=vec4(c,
   };
   const DEFSONG = { birthday: ["hb", "hb", "hb"], newyear: ["auld", "auld", "tet", "tet"], xmas: ["jb"], party: ["disco", "saints", "disco"], win: ["ode", "ode", "ode"], other: ["canon", "sea", "canon"] };
   const Music = /* @__PURE__ */ (() => {
-    let cx, out, tm, on = false, vol = 0.6;
+    let cx, out, tm, on = false, vol = 0.6, nid, nt, nl;
     const N = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }, hz = (n, o) => 261.63 * 2 ** ((N[n] + (o - 4) * 12) / 12), CH = { C: ["C", "E", "G"], G: ["G", "B", "D"], F: ["F", "A", "C"], Am: ["A", "C", "E"], Em: ["E", "G", "B"] };
     const tone = (f, t, d, v, ty = "triangle", at = 6e-3) => {
       const o = cx.createOscillator(), g = cx.createGain();
@@ -6093,6 +6211,9 @@ vec2 q=gl_FragCoord.xy/R;c*=1.-.35*pow(length(q-.5)*1.2,2.);gl_FragColor=vec4(c,
       get on() {
         return on;
       },
+      get now() {
+        return [SONG[nid].n.split(" (")[0], Math.max(0, cx.currentTime - nt) % nl / nl];
+      },
       vol(v) {
         vol = v;
         if (out) out.gain.value = v;
@@ -6108,6 +6229,9 @@ vec2 q=gl_FragCoord.xy/R;c*=1.-.35*pow(length(q-.5)*1.2,2.);gl_FragColor=vec4(c,
         on = true;
         const P = plan(S);
         let i = 0, t0 = cx.currentTime + 0.15;
+        nid = id;
+        nt = t0;
+        nl = P.len;
         const go = () => {
           while (t0 + P.ev[i][0] < cx.currentTime + 1.2) {
             const w = t0 + P.ev[i][0];
@@ -6172,6 +6296,8 @@ vec2 q=gl_FragCoord.xy/R;c*=1.-.35*pow(length(q-.5)*1.2,2.);gl_FragColor=vec4(c,
     };
     return { get on() {
       return on;
+    }, get now() {
+      return [l[i][1].split(",")[0], a.duration ? a.currentTime / a.duration : 0];
     }, vol(v) {
       vol = v;
       if (a) a.volume = v / 100;
@@ -6347,6 +6473,25 @@ vec2 q=gl_FragCoord.xy/R;c*=1.-.35*pow(length(q-.5)*1.2,2.);gl_FragColor=vec4(c,
       note && note("YouTube không phát được, đã chuyển sang hoà âm có sẵn");
     });
   } };
+  {
+    let last = "";
+    setInterval(() => {
+      const a = $("aud"), m = Fr.on ? Fr.now : Music.on ? Music.now : a && !a.paused && a.src ? [a.dataset.n || "Nhạc trên máy", a.duration ? a.currentTime / a.duration : 0] : null, d = $("disc");
+      d.hidden = !m;
+      document.body.classList.toggle("mus", !!m);
+      if (!m) {
+        last = "";
+        return;
+      }
+      $("dp").style.width = m[1] * 100 + "%";
+      if (m[0] != last) {
+        last = $("dn").textContent = m[0];
+        const x = $("dn").offsetWidth - $("dn").parentNode.clientWidth;
+        d.classList.toggle("lg", x > 2);
+        d.style.setProperty("--mx", -x + "px");
+      }
+    }, 400);
+  }
   const synth = (c) => {
     const d = DEFSONG[c.k] || DEFSONG.birthday;
     return d[c.h === "x" ? 0 : c.h] || d[0];
