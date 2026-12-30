@@ -2798,7 +2798,7 @@ function setup(edit,add){
  $('dk').oninput=e=>{S.dk=+e.target.value;const a=$('heroArt').children[1];if(S.b&&a)a.style.opacity=S.dk/100};
  $('fx').onchange=e=>{S.fx=e.target.value;stage()};
  const pickImg=async(e,f)=>{const l=[...e.target.files];e.target.value='';for(const x of l){msg('Đang xử lý ảnh');try{await f(x);msg('')}catch{msg('Không đọc được ảnh này. Thử ảnh JPG hoặc PNG khác nhé.')}}draw()};
- $('bgf').onchange=e=>pickImg(e,async f=>{const b=await shrink(f,1600,900000,false,.8),t=await shrink(f,480,60000,false,.6);S.b=b;S.bt=t;S.h='x';const im=new Image;im.src=t;await im.decode();const v=document.createElement('canvas');v.width=v.height=1;const z=v.getContext('2d');z.drawImage(im,0,0,1,1);const px=[...z.getImageData(0,0,1,1).data].slice(0,3),mx=Math.max(...px)||1,h=k=>'#'+px.map(p=>Math.round(Math.max(0,p-(mx-p)*.9)*k).toString(16).padStart(2,'0')).join('');S.c1=h(.72);S.c2=h(.42)});
+ $('bgf').onchange=e=>pickImg(e,async f=>{const b=await shrink(f,1600,900000,false,.8),t=await shrink(f,480,60000,false,.6);S.b=b;S.bt=t;S.h='x';const im=new Image;im.src=t;await im.decode();const v=document.createElement('canvas');v.width=32;v.height=18;const z=v.getContext('2d');z.drawImage(im,0,0,32,18);const da=z.getImageData(0,0,32,18).data,sm=[0,0,0,.001];for(let i=0;i<da.length;i+=4){const q=[da[i],da[i+1],da[i+2]],w=(Math.max(...q)-Math.min(...q))**2;q.forEach((c,n)=>sm[n]+=c*w);sm[3]+=w}const px=sm.slice(0,3).map(c=>c/sm[3]),mx=Math.max(...px)||1,h=k=>'#'+px.map(p=>Math.round(Math.max(0,p-(mx-p)*.9)*k).toString(16).padStart(2,'0')).join('');S.c1=h(.72);S.c2=h(.42)});
  $('bgx').onclick=()=>{S.b=S.bt='';draw()};
  $('pf').onchange=e=>pickImg(e,async f=>{if(S.p.length>=8)return;const al=/png|webp|gif/.test(f.type),i=await shrink(f,al?480:720,al?520000:260000,al,.82),n=S.p.length;S.p.push({i,x:[50,20,80,35,65,50,20,80][n],y:[48,50,55,70,70,75,75,35][n],w:20,a:1,s:al?0:3});cur=n});
  $('pw').oninput=e=>{S.p[cur].w=+e.target.value;$('ppics').children[cur].style.width=S.p[cur].w+'%'};
@@ -2843,7 +2843,7 @@ function wall(e,cfg){
   an.playbackRate=1/sec;if(paused)an.pause();const o={el,an};live.set(m.id,o);lanes[n]=o;an.onfinish=()=>{el.remove();live.delete(m.id)}};
  let tick=0;
  setInterval(()=>{if(dirty){dirty=false;list()}
-  $('empty').hidden=!!live.size||[...all.keys()].some(i=>!hid.has(i));
+  $('empty').hidden=!!S.ht||!!live.size||[...all.keys()].some(i=>!hid.has(i));
   if(paused||document.hidden)return;
   const f=Math.min(56,Math.max(16,innerWidth*.019)),box=S.zn==1?innerHeight*.47:Math.max(S.qp%3==0||S.qp==3?$('qr').getBoundingClientRect().bottom:0,S.ht?0:$('wt').getBoundingClientRect().bottom,innerHeight*.03)+8;
   const ph=[...all.values()].some(m=>m.i&&!hid.has(m.id)),area=innerHeight*(S.zn==2?.55:.97)-box,n=Math.max(1,Math.floor(area/(f*(ph?8.2:6.3)))),h=area/n;
