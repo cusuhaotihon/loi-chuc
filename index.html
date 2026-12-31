@@ -441,6 +441,42 @@ input[type=color] {
   width: 110px;
   max-height: 130px;
 }
+.msg.po p {
+  position: relative;
+  display: block;
+  padding: 0;
+  overflow: hidden;
+  max-width: none;
+}
+.msg.po p img {
+  height: var(--ih,10.8em);
+  width: calc(var(--ih,10.8em)*var(--r,1));
+  max-width: none;
+  border-radius: 0;
+}
+.msg.po span {
+  position: absolute;
+  left: .5em;
+  bottom: .5em;
+  max-width: calc(100% - 1em);
+  box-sizing: border-box;
+  padding: .2em .7em;
+  border-radius: 1em;
+  background: rgba(20, 14, 18, .72);
+  color: #fff;
+}
+.msg.po small {
+  opacity: 1;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.view .msg.po p img {
+  width: 220px;
+  height: auto;
+  max-height: 280px;
+}
 #list img {
   width: 52px;
   height: 52px;
@@ -5576,7 +5612,7 @@ const DB = "https://loi-chuc-ha-default-rtdb.asia-southeast1.firebasedatabase.ap
     let appr = store.get("appr:" + e.r, false);
     const add = (id, m) => {
       if (all.has(id)) return;
-      const c = clean(m, id);
+      const c = ratio(clean(m, id));
       if (!c) return;
       all.set(id, c);
       if (!first) {
@@ -5713,7 +5749,8 @@ const DB = "https://loi-chuc-ha-default-rtdb.asia-southeast1.firebasedatabase.ap
       if (!$("empty").hidden && !look(S).img) $("empty").style.top = Math.max(innerHeight * 0.18, $("wt").hidden ? 0 : $("wt").getBoundingClientRect().bottom + innerHeight * 0.025) + "px";
       if (paused || document.hidden) return;
       const f = Math.min(44, Math.max(15, innerWidth * 0.0148)) * msz, box = S.zn == 1 ? innerHeight * 0.47 : Math.max(S.qp % 3 == 0 || S.qp == 3 ? $("qr").getBoundingClientRect().bottom : 0, S.ht ? 0 : $("wt").getBoundingClientRect().bottom, innerHeight * 0.03) + 8;
-      const ph = [...all.values()].some((m2) => m2.i && !hid.has(m2.id)), area = innerHeight * (S.zn == 2 ? 0.55 : look(S).bot || 0.97) - box, n = Math.max(1, Math.floor(area / (f * (ph ? 8.2 : 6.3)))), h = area / n;
+      const vis = [...all.values()].filter((m2) => m2.i && !hid.has(m2.id)), ph = vis.length, po = vis.some((m2) => !m2.x), area = innerHeight * (S.zn == 2 ? 0.55 : look(S).bot || 0.97) - box, n = Math.max(1, Math.floor(area / (f * (po ? 11.6 : ph ? 8.2 : 6.3)))), h = area / n;
+      $("run").style.setProperty("--ih", Math.min(f * 10.8, h - f * 0.6) + "px");
       if (tick-- > 0) return;
       const lx = S.k == "newyear" && mo;
       if (lx) {
@@ -5730,7 +5767,9 @@ const DB = "https://loi-chuc-ha-default-rtdb.asia-southeast1.firebasedatabase.ap
           c.remove();
         }
       }
+      const lim = lx ? innerWidth * 0.96 - hold.w : innerWidth * (fresh.length ? 0.96 : 0.8), rc = [...live.values()].filter((o) => !o.busy && o.el.isConnected).map((o) => o.el.getBoundingClientRect()).filter((r) => r.right >= lim);
       const free = [...Array(n).keys()].filter((i) => {
+        if (rc.some((r) => r.top < box + (i + 1) * h - 4 && r.bottom > box + i * h + 4)) return false;
         const o = lanes[i];
         return !o || !o.el.isConnected || !o.busy && o.el.getBoundingClientRect().right < (lx ? innerWidth * 0.96 - hold.w : innerWidth * (fresh.length ? 0.96 : 0.8));
       });
@@ -7011,14 +7050,14 @@ vec2 q=gl_FragCoord.xy/R;c*=1.-.35*pow(length(q-.5)*1.2,2.);gl_FragColor=vec4(c,
     } };
   })();
   const YL = {
-    birthday: [["Wu8NeFXaoOc", "Khúc Hát Mừng Sinh Nhật (Phan Đinh Tùng)"], ["RcVZfJO01NI", "Happy Birthday (Stevie Wonder)"], ["2-V3-WM-T-Y", "Đây Là Bài Hát Sinh Nhật (Bùi Công Nam)"], ["jqYxyd1iSNk", "Birthday (Katy Perry)"], ["h53q6iIORhw", "Happy Birthday to You (AMEE, Obito, Hoàng Dũng, Hứa Kim Tuyền)"], ["AgFeZr5ptV8", "22 (Taylor Swift)"], ["S7KA4tQ483o", "Sinh Nhật (HIEUTHUHAI)"], ["egVAW6l_QU8", "Birthday (Anne-Marie)"], ["Ts-kp8qjo1w", "Birthday (Selena Gomez)"], ["gcxR9ejZpUI", "Happy Birthday bản jazz nhẹ (60 phút)"]],
-    newyear: [["QrybRMRWoy4", "Thơm Xinh Bling (Phương Ly, Thanh Thuỷ)"], ["gOtfJ151ue4", "Tết Đong Đầy (KHOA, Kay Trần, Duck V)"], ["vTJdVE_gjI0", "Đi Về Nhà (Đen, JustaTee)"], ["HEblLwDSBSE", "Tết Ta Về (Đông Nhi, Jun Phạm, Bùi Công Nam)"], ["hjYOanJelUs", "Vạn Sự Như Ý (Trúc Nhân)"], ["Thf6-faRGI4", "Một Năm Mới Bình An (Sơn Tùng M-TP)"], ["kDmOOj5Y0DI", "Chuyện Cũ Bỏ Qua (Bích Phương)"], ["YtH1P4X-8_o", "Tết Nhớ Tới Già (Trúc Nhân, HIEUTHUHAI, Bùi Công Nam)"], ["Hzbr4jMxvBk", "Bao Giờ Lấy Chồng? (Bích Phương)"], ["0fBAmn6REhM", "Thấy Tết Lớn, Mừng Tết Lớn (Trúc Nhân)"], ["zesT0HyoIW4", "Em Chào Tết (Bích Phương)"], ["F9aLdanAtKM", "Tuổi Gì Mà Chẳng Thích Lì Xì (Bích Phương, Bình Gold)"], ["3Uo0JAUWijM", "Happy New Year (ABBA)"], ["JjcQU-xQmsI", "Ngày Tết Quê Em (Lý Hùng)"], ["kVg9DaltBaw", "Như Hoa Mùa Xuân (Hồ Ngọc Hà, Thuỷ Tiên, Minh Hằng)"], ["sHl2kj9gAJc", "Liên khúc xuân Đinh Mùi 2027 (76 phút)"]],
-    xmas: [["LUjn3RpkcKY", "Mistletoe (Justin Bieber)"], ["yXQViqx6GMY", "All I Want for Christmas Is You (Mariah Carey)"], ["E8gmARGvPlI", "Last Christmas (Wham!)"], ["ZnDmmiiFSUU", "Jingle Bell Rock (Bobby Helms)"], ["nlR0MkrRklg", "Santa Tell Me (Ariana Grande)"], ["N8NcQzMQN_U", "Feliz Navidad (José Feliciano)"], ["F074LkX6zr4", "Hoà Nhịp Giáng Sinh (MIN)"], ["H1I5sM6fdzA", "Jolly Christmas (Bùi Công Nam)"], ["0hJ-n7Q_7zI", "Jazz Giáng sinh không lời (3 giờ)"]],
-    party: [["nfWlot6h_JM", "Shake It Off (Taylor Swift)"], ["KIvToUOc2Tc", "SUPERCAR (Sơn Tùng M-TP)"], ["ekr2nIex040", "APT. (ROSÉ, Bruno Mars)"], ["XQkze4rQMsU", "Sớm Muộn Thì (Anh Trai Say Hi)"], ["yebNIHKAC4A", "Golden (HUNTR/X)"], ["CL13X-8o4h0", "Bắc Bling (Hoà Minzy)"], ["fcnDmrtj6Sk", "Dai Dai (Shakira, Burna Boy)"], ["i0nd3NPJ4MI", "Không Thể Say (HIEUTHUHAI)"], ["tD4HCZe-tew", "Lush Life (Zara Larsson)"], ["TM9SGdrOMsk", "Ngáo Ngơ (HIEUTHUHAI, Atus, Jsol, Erik, Orange)"], ["Jh6Xz1WD3C0", "Hề (Phương Mỹ Chi, Phương Ly, Pháo...)"], ["OZmK0YuSmXU", "Dancing In The Dark (SOOBIN)"], ["OPf0YbXqDm0", "Uptown Funk (Bruno Mars)"], ["3GwjfUFyY6M", "Celebration (Kool & The Gang)"], ["ru0K8uYEZWw", "Can't Stop the Feeling (Justin Timberlake)"], ["xFrGuyw1V8s", "Dancing Queen (ABBA)"], ["ZbZSe6N_BXs", "Happy (Pharrell Williams)"]],
-    win: [["HX3UcwUYMjM", "Made in Vietnam (DTAP, Trúc Nhân, Phương Mỹ Chi, NSND Thanh Hoa)"], ["S5TtIKDrqAo", "Việt Nam Ơi (Minh Beta)"], ["bWfvam9ybqA", "Niềm Tin Chiến Thắng (Mỹ Tâm)"], ["4cSTibyaG8A", "Viết Tiếp Câu Chuyện Hoà Bình (Tùng Dương, Nguyễn Văn Chung)"], ["mk48xRzuNvA", "Hall of Fame (The Script)"], ["YaEG2aWJnZ8", "Unstoppable (Sia)"], ["w5tWYmIOWGk", "On Top of the World (Imagine Dragons)"], ["VPRjCeoBqrI", "A Sky Full of Stars (Coldplay)"], ["IMWGj1wr8_A", "Đường Đến Ngày Vinh Quang (Bức Tường)"], ["04854XqcfCY", "We Are The Champions (Queen)"], ["9jK-NcRmVcw", "The Final Countdown (Europe)"]],
-    other: [["jPjQJYKhhk4", "Phép Màu (MAYDAYs, Minh Tốc)"], ["FN7ALfpGxiI", "Nơi Này Có Anh (Sơn Tùng M-TP)"], ["qRuSS93OEfw", "Tràn Bộ Nhớ (Dương Domic)"], ["kPa7bsKwL-c", "Die With A Smile (Lady Gaga, Bruno Mars)"], ["lY5V4hSLWY8", "Risk It All (Bruno Mars)"], ["2Vv-BfVoq4g", "Perfect (Ed Sheeran)"], ["PEM0Vs8jf1w", "golden hour (JVKE)"], ["rtOvBOTyX00", "A Thousand Years (Christina Perri)"], ["lz-fbky6V3s", "Piano thư giãn (43 phút)"], ["VcBFvnwAt-Y", "Jazz piano nhẹ nhàng (10 giờ)"]]
+    birthday: [["Wu8NeFXaoOc", "Khúc Hát Mừng Sinh Nhật (Phan Đinh Tùng)"], ["RcVZfJO01NI", "Happy Birthday (Stevie Wonder)"], ["2-V3-WM-T-Y", "Đây Là Bài Hát Sinh Nhật (Bùi Công Nam)"], ["jqYxyd1iSNk", "Birthday (Katy Perry)"], ["h53q6iIORhw", "Happy Birthday to You (AMEE, Obito, Hoàng Dũng, Hứa Kim Tuyền)"], ["AgFeZr5ptV8", "22 (Taylor Swift)"], ["S7KA4tQ483o", "Sinh Nhật (HIEUTHUHAI)"], ["egVAW6l_QU8", "Birthday (Anne-Marie)"], ["Ts-kp8qjo1w", "Birthday (Selena Gomez)"], ["gcxR9ejZpUI", "Happy Birthday bản jazz nhẹ (60 phút)"], ["7ruKtCbe-iA", "Birthday Xinh Iu (Lập Nguyên)"], ["78pHgBMWcEQ", "Khúc Hát Mừng Sinh Nhật Em (Phong Blaze)"], ["vpRi8S6uXAg", "Có Hẹn Với Thanh Xuân (MONSTAR)"], ["oDJ4ct59NC4", "Birthday (SOMI)"], ["tyrVtwE8Gv0", "Make A Wish (NCT U)"], ["Y66j_BUCBMY", "Best Day of My Life (American Authors)"], ["6k8cpUkKK4c", "Count on Me (Bruno Mars)"], ["jZhQOvvV45w", "Good Life (OneRepublic)"], ["dhdOPhTHeoE", "Birthday (The Beatles)"], ["oNjQXmoxiQ8", "Forever Young (Alphaville)"]],
+    newyear: [["QrybRMRWoy4", "Thơm Xinh Bling (Phương Ly, Thanh Thuỷ)"], ["gOtfJ151ue4", "Tết Đong Đầy (KHOA, Kay Trần, Duck V)"], ["vTJdVE_gjI0", "Đi Về Nhà (Đen, JustaTee)"], ["HEblLwDSBSE", "Tết Ta Về (Đông Nhi, Jun Phạm, Bùi Công Nam)"], ["hjYOanJelUs", "Vạn Sự Như Ý (Trúc Nhân)"], ["Thf6-faRGI4", "Một Năm Mới Bình An (Sơn Tùng M-TP)"], ["kDmOOj5Y0DI", "Chuyện Cũ Bỏ Qua (Bích Phương)"], ["YtH1P4X-8_o", "Tết Nhớ Tới Già (Trúc Nhân, HIEUTHUHAI, Bùi Công Nam)"], ["Hzbr4jMxvBk", "Bao Giờ Lấy Chồng? (Bích Phương)"], ["0fBAmn6REhM", "Thấy Tết Lớn, Mừng Tết Lớn (Trúc Nhân)"], ["zesT0HyoIW4", "Em Chào Tết (Bích Phương)"], ["F9aLdanAtKM", "Tuổi Gì Mà Chẳng Thích Lì Xì (Bích Phương, Bình Gold)"], ["3Uo0JAUWijM", "Happy New Year (ABBA)"], ["JjcQU-xQmsI", "Ngày Tết Quê Em (Lý Hùng)"], ["kVg9DaltBaw", "Như Hoa Mùa Xuân (Hồ Ngọc Hà, Thuỷ Tiên, Minh Hằng)"], ["sHl2kj9gAJc", "Liên khúc xuân Đinh Mùi 2027 (76 phút)"], ["wUPA2utaTnY", "Tết Tấn Tới (Trúc Nhân)"], ["Dh0GtUR0zKY", "Bước Tới Tết Mới (Quang Hùng MasterD)"], ["Q6ZNsHvspEg", "Gieo Quẻ (Hoàng Thuỳ Linh, Đen)"], ["vDfa1iXXmhw", "Tết Luôn Mỉm Cười (Kay Trần)"], ["kslj9TEGFWs", "Thuyền Xuân (Bùi Công Nam)"], ["i6QjJwGOGe0", "Tết Ổn Rồi (Đông Nhi, Hiền Thục, Jun Phạm, Bùi Công Nam)"], ["Hdf8q-SGXTQ", "Kho Báu Sau Mỗi Đường Lau (Văn Mai Hương, Rhymastic)"], ["1seYuaWehxY", "Làm Gì Phải Hốt (JustaTee, Hoàng Thuỳ Linh, Đen)"], ["UVbv-PJXm14", "Mang Tiền Về Cho Mẹ (Đen, Nguyên Thảo)"], ["QGJuMBdaqIw", "Firework (Katy Perry)"]],
+    xmas: [["LUjn3RpkcKY", "Mistletoe (Justin Bieber)"], ["yXQViqx6GMY", "All I Want for Christmas Is You (Mariah Carey)"], ["E8gmARGvPlI", "Last Christmas (Wham!)"], ["ZnDmmiiFSUU", "Jingle Bell Rock (Bobby Helms)"], ["nlR0MkrRklg", "Santa Tell Me (Ariana Grande)"], ["N8NcQzMQN_U", "Feliz Navidad (José Feliciano)"], ["F074LkX6zr4", "Hoà Nhịp Giáng Sinh (MIN)"], ["H1I5sM6fdzA", "Jolly Christmas (Bùi Công Nam)"], ["0hJ-n7Q_7zI", "Jazz Giáng sinh không lời (3 giờ)"], ["RQjkqZxQO3E", "xmas day, em dau (Kai Đinh, PiaLinh, Dangrangto)"], ["5XX7udP4iHM", "Noel Biết Yêu (Tiên Tiên)"], ["7Bh8FOTNWAE", "chẳng giống giáng sinh (Lu)"], ["AcQCMoLIM4M", "Đêm Giáng Sinh Mùa Hạ (buitruonglinh, BigDaddy, Vương Bình, Phúc Du)"], ["gset79KMmt0", "Snowman (Sia)"], ["EM2Fnp_qnE8", "Underneath the Tree (Kelly Clarkson)"], ["QJ5DOWPGxwg", "It's Beginning to Look a Lot Like Christmas (Michael Bublé)"], ["TFsZy9t-qDc", "Rockin' Around the Christmas Tree (Brenda Lee)"], ["Rnil5LyK_B0", "Let It Snow! (Dean Martin)"], ["8gWHlHWIaRQ", "Happy Xmas (John Lennon)"]],
+    party: [["nfWlot6h_JM", "Shake It Off (Taylor Swift)"], ["KIvToUOc2Tc", "SUPERCAR (Sơn Tùng M-TP)"], ["ekr2nIex040", "APT. (ROSÉ, Bruno Mars)"], ["XQkze4rQMsU", "Sớm Muộn Thì (Anh Trai Say Hi)"], ["yebNIHKAC4A", "Golden (HUNTR/X)"], ["CL13X-8o4h0", "Bắc Bling (Hoà Minzy)"], ["fcnDmrtj6Sk", "Dai Dai (Shakira, Burna Boy)"], ["i0nd3NPJ4MI", "Không Thể Say (HIEUTHUHAI)"], ["tD4HCZe-tew", "Lush Life (Zara Larsson)"], ["TM9SGdrOMsk", "Ngáo Ngơ (HIEUTHUHAI, Atus, Jsol, Erik, Orange)"], ["Jh6Xz1WD3C0", "Hề (Phương Mỹ Chi, Phương Ly, Pháo...)"], ["OZmK0YuSmXU", "Dancing In The Dark (SOOBIN)"], ["OPf0YbXqDm0", "Uptown Funk (Bruno Mars)"], ["3GwjfUFyY6M", "Celebration (Kool & The Gang)"], ["ru0K8uYEZWw", "Can't Stop the Feeling (Justin Timberlake)"], ["xFrGuyw1V8s", "Dancing Queen (ABBA)"], ["ZbZSe6N_BXs", "Happy (Pharrell Williams)"], ["gJHSDZfJrRY", "See Tình (Hoàng Thuỳ Linh)"], ["ZF3b1nK-TjM", "Đi Đu Đưa Đi (Bích Phương)"], ["VHjMJeLsI0o", "Bật Tình Yêu Lên (Hoà Minzy, Tăng Duy Tân)"], ["nXiwlKJSkHY", "Trống Cơm (Tự Long, SOOBIN, Cường Seven)"], ["FdLnDBnppu4", "Thế Giới Của Anh (Dương Domic, buitruonglinh...)"], ["gdZLi9oWNZg", "Dynamite (BTS)"], ["eVli-tstM5E", "Espresso (Sabrina Carpenter)"], ["TUVcZfQe-Kw", "Levitating (Dua Lipa)"], ["uSD4vsh1zDA", "I Gotta Feeling (Black Eyed Peas)"], ["Gs069dndIYk", "September (Earth, Wind & Fire)"]],
+    win: [["HX3UcwUYMjM", "Made in Vietnam (DTAP, Trúc Nhân, Phương Mỹ Chi, NSND Thanh Hoa)"], ["S5TtIKDrqAo", "Việt Nam Ơi (Minh Beta)"], ["bWfvam9ybqA", "Niềm Tin Chiến Thắng (Mỹ Tâm)"], ["4cSTibyaG8A", "Viết Tiếp Câu Chuyện Hoà Bình (Tùng Dương, Nguyễn Văn Chung)"], ["mk48xRzuNvA", "Hall of Fame (The Script)"], ["YaEG2aWJnZ8", "Unstoppable (Sia)"], ["w5tWYmIOWGk", "On Top of the World (Imagine Dragons)"], ["VPRjCeoBqrI", "A Sky Full of Stars (Coldplay)"], ["IMWGj1wr8_A", "Đường Đến Ngày Vinh Quang (Bức Tường)"], ["04854XqcfCY", "We Are The Champions (Queen)"], ["9jK-NcRmVcw", "The Final Countdown (Europe)"], ["INQ20VdF9uQ", "Một Vòng Việt Nam (Tùng Dương)"], ["vSHLQHaMkx8", "Việt Nam - Tự Hào Tiếp Bước Tương Lai (Tùng Dương)"], ["qaVjA4a9O7w", "Thịnh Vượng Việt Nam Sáng Ngời (buitruonglinh)"], ["iI1QHvHcNyA", "Khát Vọng Vinh Quang (Tùng Dương)"], ["CPNj7LAGaDA", "Việt Nam Vô Địch - Sẽ Chiến Thắng (NHP Entertainment)"], ["pRpeEdMmmQ0", "Waka Waka (Shakira)"], ["IPXIgEAGe4U", "High Hopes (Panic! At The Disco)"], ["7wtfhZwyrcc", "Believer (Imagine Dragons)"], ["dvgZkm1xWPE", "Viva La Vida (Coldplay)"], ["btPJPFnesV4", "Eye of the Tiger (Survivor)"]],
+    other: [["jPjQJYKhhk4", "Phép Màu (MAYDAYs, Minh Tốc)"], ["FN7ALfpGxiI", "Nơi Này Có Anh (Sơn Tùng M-TP)"], ["qRuSS93OEfw", "Tràn Bộ Nhớ (Dương Domic)"], ["kPa7bsKwL-c", "Die With A Smile (Lady Gaga, Bruno Mars)"], ["lY5V4hSLWY8", "Risk It All (Bruno Mars)"], ["2Vv-BfVoq4g", "Perfect (Ed Sheeran)"], ["PEM0Vs8jf1w", "golden hour (JVKE)"], ["rtOvBOTyX00", "A Thousand Years (Christina Perri)"], ["lz-fbky6V3s", "Piano thư giãn (43 phút)"], ["VcBFvnwAt-Y", "Jazz piano nhẹ nhàng (10 giờ)"], ["abPmZCZZrFA", "Đừng Làm Trái Tim Anh Đau (Sơn Tùng M-TP)"], ["lRsaDQtYqAo", "Mất Kết Nối (Dương Domic)"], ["ukHK1GVyr0I", "Nấu Ăn Cho Em (Đen, PiaLinh)"], ["-nJ0WHEetsQ", "Còn Gì Đẹp Hơn (Nguyễn Hùng)"], ["pX6nutvtDnI", "Hẹn Một Mai (Bùi Anh Tuấn)"], ["V9PVRfjEBTI", "Birds of a Feather (Billie Eilish)"], ["u2ah9tWTkmk", "Ordinary (Alex Warren)"], ["Oa_RSwwpPaA", "Beautiful Things (Benson Boone)"], ["GxldQ9eX2wo", "Until I Found You (Stephen Sanchez)"], ["LjhCEhWiKXk", "Just the Way You Are (Bruno Mars)"]]
   };
-  const VNS = new Set("HX3UcwUYMjM S5TtIKDrqAo bWfvam9ybqA 4cSTibyaG8A jPjQJYKhhk4 FN7ALfpGxiI qRuSS93OEfw vTJdVE_gjI0 gOtfJ151ue4 QrybRMRWoy4 HEblLwDSBSE Wu8NeFXaoOc 2-V3-WM-T-Y h53q6iIORhw S7KA4tQ483o hjYOanJelUs Thf6-faRGI4 kDmOOj5Y0DI YtH1P4X-8_o Hzbr4jMxvBk 0fBAmn6REhM zesT0HyoIW4 F9aLdanAtKM JjcQU-xQmsI kVg9DaltBaw sHl2kj9gAJc F074LkX6zr4 H1I5sM6fdzA KIvToUOc2Tc XQkze4rQMsU CL13X-8o4h0 i0nd3NPJ4MI TM9SGdrOMsk Jh6Xz1WD3C0 OZmK0YuSmXU IMWGj1wr8_A".split(" "));
+  const VNS = new Set("7ruKtCbe-iA 78pHgBMWcEQ vpRi8S6uXAg wUPA2utaTnY Dh0GtUR0zKY Q6ZNsHvspEg vDfa1iXXmhw kslj9TEGFWs i6QjJwGOGe0 Hdf8q-SGXTQ 1seYuaWehxY UVbv-PJXm14 RQjkqZxQO3E 5XX7udP4iHM 7Bh8FOTNWAE AcQCMoLIM4M gJHSDZfJrRY ZF3b1nK-TjM VHjMJeLsI0o nXiwlKJSkHY FdLnDBnppu4 INQ20VdF9uQ vSHLQHaMkx8 qaVjA4a9O7w iI1QHvHcNyA CPNj7LAGaDA abPmZCZZrFA lRsaDQtYqAo ukHK1GVyr0I -nJ0WHEetsQ pX6nutvtDnI HX3UcwUYMjM S5TtIKDrqAo bWfvam9ybqA 4cSTibyaG8A jPjQJYKhhk4 FN7ALfpGxiI qRuSS93OEfw vTJdVE_gjI0 gOtfJ151ue4 QrybRMRWoy4 HEblLwDSBSE Wu8NeFXaoOc 2-V3-WM-T-Y h53q6iIORhw S7KA4tQ483o hjYOanJelUs Thf6-faRGI4 kDmOOj5Y0DI YtH1P4X-8_o Hzbr4jMxvBk 0fBAmn6REhM zesT0HyoIW4 F9aLdanAtKM JjcQU-xQmsI kVg9DaltBaw sHl2kj9gAJc F074LkX6zr4 H1I5sM6fdzA KIvToUOc2Tc XQkze4rQMsU CL13X-8o4h0 i0nd3NPJ4MI TM9SGdrOMsk Jh6Xz1WD3C0 OZmK0YuSmXU IMWGj1wr8_A".split(" "));
   for (const k in YL) YL[k] = [...YL[k].filter((x) => VNS.has(x[0])), ...YL[k].filter((x) => !VNS.has(x[0]))];
   const ytId = (s) => {
     const m = String(s || "").match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/|\/live\/)([\w-]{11})(?![\w-])/) || String(s || "").trim().match(/^([\w-]{11})$/);
@@ -7294,11 +7333,20 @@ vec2 q=gl_FragCoord.xy/R;c*=1.-.35*pow(length(q-.5)*1.2,2.);gl_FragColor=vec4(c,
     const a = AV[i] || AV[0];
     return `<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="${a[1]}"/>${a[2]}</svg>`;
   };
-  const card = (m) => `<div class="msg${m.i ? " ph" : ""}">${avatar(m.a | 0)}<p style="background:${(CO[m.c | 0] || CO[0])[1]}">${m.i ? `<img src="${m.i}" alt="Ảnh đính kèm">` : ""}${m.x || m.n ? `<span>${m.n ? `<small>${esc(m.n)}</small>` : ""}${esc(m.x)}</span>` : ""}</p></div>`;
+  const card = (m) => `<div class="msg${m.i ? m.x ? " ph" : " ph po" : ""}">${avatar(m.a | 0)}<p style="background:${(CO[m.c | 0] || CO[0])[1]}">${m.i ? `<img src="${m.i}" alt="Ảnh đính kèm"${m.x ? "" : ` style="--r:${Math.max(0.62, Math.min(1.78, m.r || 1))}"`}>` : ""}${m.x || m.n ? `<span>${m.n ? `<small>${esc(m.n)}</small>` : ""}${esc(m.x)}</span>` : ""}</p></div>`;
   const clean = (m, id) => {
     if (!m || typeof m.x != "string") return null;
     const i = typeof m.i == "string" && m.i.length < 2e5 && IMG.test(m.i) ? m.i : "";
     return m.x.trim() || i ? { id, x: m.x.slice(0, 100), n: typeof m.n == "string" ? m.n.slice(0, 30) : "", a: m.a | 0, c: m.c | 0, s: +m.s || 0, i } : null;
+  }, ratio = (m) => {
+    if (m && m.i && !m.x) {
+      const g = new Image();
+      g.onload = () => {
+        m.r = g.naturalWidth / g.naturalHeight;
+      };
+      g.src = m.i;
+    }
+    return m;
   };
   const base = DB.trim().replace(/\/+$/, ""), url = (r) => `${base}/rooms/${r}/m.json`;
   async function post(r, m) {
