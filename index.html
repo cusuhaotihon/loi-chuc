@@ -1750,6 +1750,14 @@ body.pnl #disc {
 .scene.noshade {
   background: none;
 }
+.gs {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: url(nen-nho.jpg) 0 0/100% auto;
+}
 .tile img {
   position: absolute;
   left: 0;
@@ -5125,11 +5133,29 @@ const DB = "https://loi-chuc-ha-default-rtdb.asia-southeast1.firebasedatabase.ap
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
   }, GLV2 = function(cv, n, el, q2) {
-    const gl = cv.getContext("webgl", { alpha: false, antialias: false, depth: false });
-    if (!gl) {
-      cv.remove();
-      return { stop() {
-      } };
+    let gl = null;
+    if (GX && !GX.gl.isContextLost()) {
+      cv.replaceWith(GX.cv);
+      cv = GX.cv;
+      gl = GX.gl;
+      const p = gl.getParameter(gl.CURRENT_PROGRAM);
+      if (p) gl.deleteProgram(p);
+    } else {
+      GX = null;
+      try {
+        gl = cv.getContext("webgl", { alpha: false, antialias: false, depth: false });
+      } catch (e) {
+      }
+      if (!gl) {
+        cv.remove();
+        return { stop() {
+        } };
+      }
+      GX = { cv, gl };
+      cv.addEventListener("webglcontextlost", () => {
+        if (GX && GX.cv == cv) GX = null;
+        cv.remove();
+      });
     }
     const draw = GLprog2(gl, n);
     let sc = q2 < 1 ? 0.8 : 0.6, raf = 0, dead = false, last = 0, slow = 0, t0 = performance.now() - 14e3;
@@ -5180,8 +5206,6 @@ const DB = "https://loi-chuc-ha-default-rtdb.asia-southeast1.firebasedatabase.ap
       dead = true;
       cancelAnimationFrame(raf);
       ro.disconnect();
-      const x = gl.getExtension("WEBGL_lose_context");
-      x && x.loseContext();
     } };
   }, listen2 = function(r, add, stat, del) {
     if (!base) {
@@ -5247,7 +5271,7 @@ const DB = "https://loi-chuc-ha-default-rtdb.asia-southeast1.firebasedatabase.ap
     };
     const draw = () => {
       $("picks").innerHTML = Object.entries(TH).map(([i, t]) => `<button type="button" data-k="${i}" aria-pressed="${!cat && i == S.k}" style="background:${V[i][0].bg}">${t.n}</button>`).join("") + mine.map((e, i) => `<button type="button" class="own" data-m="${i}" aria-pressed="${cat == e.r}" style="background:${IMG.test(e.bt) ? `linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,.42)),url(${e.bt}) center/cover` : hex(e.c1, "#5b2be0")}">${esc(e.t)}</button>`).join("");
-      $("tiles").innerHTML = ORD(S.k).map((i) => [V[S.k][i], i]).map(([v, i]) => `<button type="button" class="tile" data-h="${i}" aria-pressed="${S.h === i}"><span class="still" style="background:${v.bg}">${v.img ? `<img src="${v.img}" alt="">${v.over ? `<svg viewBox="0 0 1600 900" aria-hidden="true">${ART[v.a]()}</svg>` : ""}` : v.gl ? `<img src="${shot(v.gl)}" alt="">${v.over ? `<svg viewBox="0 0 1600 900" aria-hidden="true">${ART[v.a]()}</svg>` : ""}` : `<svg viewBox="0 0 1600 900" aria-hidden="true">${ART[v.a]()}</svg>`}</span>${v.n}</button>`).join("") + `<button type="button" class="tile" data-h="x" aria-pressed="${S.h === "x"}"><span style="background:linear-gradient(150deg,${S.c1},${S.c2})"><svg viewBox="0 0 160 90" aria-hidden="true"><path d="M80 25v40M60 45h40" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg></span>Tự tạo</button>`;
+      $("tiles").innerHTML = ORD(S.k).map((i) => [V[S.k][i], i]).map(([v, i]) => `<button type="button" class="tile" data-h="${i}" aria-pressed="${S.h === i}"><span class="still" style="background:${v.bg}">${v.img ? `<img src="${v.img}" alt="">${v.over ? `<svg viewBox="0 0 1600 900" aria-hidden="true">${ART[v.a]()}</svg>` : ""}` : v.gl ? `${shotH(v.gl)}${v.over ? `<svg viewBox="0 0 1600 900" aria-hidden="true">${ART[v.a]()}</svg>` : ""}` : `<svg viewBox="0 0 1600 900" aria-hidden="true">${ART[v.a]()}</svg>`}</span>${v.n}</button>`).join("") + `<button type="button" class="tile" data-h="x" aria-pressed="${S.h === "x"}"><span style="background:linear-gradient(150deg,${S.c1},${S.c2})"><svg viewBox="0 0 160 90" aria-hidden="true"><path d="M80 25v40M60 45h40" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg></span>Tự tạo</button>`;
       $("catx").hidden = !store.get("cats", []).some((e) => e.r == cat);
       $("qp").value = S.qp;
       $("zn").value = S.zn;
@@ -6090,7 +6114,7 @@ const DB = "https://loi-chuc-ha-default-rtdb.asia-southeast1.firebasedatabase.ap
       own0 = own0 || S.h === "x" || !!S.bt;
       $("qt").innerHTML = (own0 ? ["x"] : []).concat(ORD(S.k)).map((i) => {
         const v = i == "x" ? null : V[S.k][i];
-        return `<button data-h="${i}" aria-pressed="${S.h === i}"><span style="background-color:${v ? v.bg : S.c1};${v || !S.bt ? "" : `background-image:url(${S.bt})`}">${!v ? "" : v.img ? `<img src="${v.img}" alt="">${v.over ? `<svg viewBox="0 0 1600 900" aria-hidden="true">${ART[v.a]()}</svg>` : ""}` : v.gl ? `<img src="${shot(v.gl)}" alt="">${v.over ? `<svg viewBox="0 0 1600 900" aria-hidden="true">${ART[v.a]()}</svg>` : ""}` : `<svg viewBox="0 0 1600 900" aria-hidden="true">${ART[v.a]()}</svg>`}</span>${v ? v.n : "Theme của cậu"}</button>`;
+        return `<button data-h="${i}" aria-pressed="${S.h === i}"><span style="background-color:${v ? v.bg : S.c1};${v || !S.bt ? "" : `background-image:url(${S.bt})`}">${!v ? "" : v.img ? `<img src="${v.img}" alt="">${v.over ? `<svg viewBox="0 0 1600 900" aria-hidden="true">${ART[v.a]()}</svg>` : ""}` : v.gl ? `${shotH(v.gl)}${v.over ? `<svg viewBox="0 0 1600 900" aria-hidden="true">${ART[v.a]()}</svg>` : ""}` : `<svg viewBox="0 0 1600 900" aria-hidden="true">${ART[v.a]()}</svg>`}</span>${v ? v.n : "Theme của cậu"}</button>`;
       }).join("");
     };
     $("qt").onclick = async (x) => {
@@ -6714,23 +6738,9 @@ else{float z=(hz-u.y)/hz,ds=1./(z+.03);vec2 p=vec2((u.x-w*.5)*ds*1.6,ds*3.);floa
 vec3 base=mix(vec3(.80,.38,.24),vec3(.06,.07,.17),smoothstep(0.,.75,z));c=base*(.72+.30*n*smoothstep(0.,.12,z)+.1);float gx=abs(u.x-w*.5+.03*n*(.4+z*2.));float path=exp(-gx*gx/(.004+.030*z));float gt=smoothstep(.10,.95,n+.55*path-.15*z);c+=vec3(1.,.72,.36)*path*(.30+1.15*gt)*(1.-.35*z);c+=vec3(1.,.8,.5)*pow(clamp(n*.5+.5,0.,1.),14.)*.35*(1.-z);}
 vec2 q=gl_FragCoord.xy/R;c*=1.-.35*pow(length(q-.5)*1.2,2.);gl_FragColor=vec4(c,1.);}`
   };
-  const shots = {};
-  let shotGL;
-  const shot = (n) => {
-    if (shots[n] !== void 0) return shots[n];
-    try {
-      if (!shotGL) {
-        const c = document.createElement("canvas");
-        c.width = 288;
-        c.height = 162;
-        shotGL = c.getContext("webgl", { preserveDrawingBuffer: true });
-      }
-      GLprog2(shotGL, n)(14, n == "sky" ? { b: [0.55, 0.72, 0.25, 0, 1.15, 0.62, 0.3, 0, 0.9, 0.8, 0.4, 0, 0, 0, 9, 0], k: [1, 0.65, 0.3, 1, 0.35, 0.5, 0.5, 0.7, 1, 0, 0, 0] } : null);
-      return shots[n] = shotGL.canvas.toDataURL("image/jpeg", 0.8);
-    } catch (e) {
-      return shots[n] = "";
-    }
-  };
+  const GN16 = ["scrap", "rain", "podium", "xtree", "xnight", "xfire", "bokeh", "candle", "sky", "silk", "stage", "champagne", "gold", "warp", "aurora", "sea"];
+  const shotH = (n) => `<i class="gs" style="background-position:0 ${GN16.indexOf(n) / 15 * 100}%"></i>`;
+  let GX = null;
   const IMG = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/, hex = (c, d) => /^#[0-9a-f]{6}$/i.test(c) ? c : d, num = (v, a, b, d) => Number.isFinite(+v) && v !== null && v !== "" ? Math.min(b, Math.max(a, +v)) : d;
   const norm = (c = {}, g) => {
     c = c || {};
@@ -6762,7 +6772,7 @@ vec2 q=gl_FragCoord.xy/R;c*=1.-.35*pow(length(q-.5)*1.2,2.);gl_FragColor=vec4(c,
   const picHTML = (p, i) => `<div class="pic" data-i="${i}" style="left:${p.x}%;top:${p.y}%;width:${p.w}%"><img class="s${p.s} m${p.a}" src="${p.i}" alt="" draggable="false"></div>`;
   const backHTML = (c) => {
     const v = look(c), b = c.b || c.bt;
-    return c.h === "x" ? `<div class="art" style="background:${b ? `url(${b}) center/cover` : `linear-gradient(150deg,${c.c1},${c.c2})`}"></div>${b ? `<div class="art" style="background:#000;opacity:${c.dk / 100}"></div>` : ""}` : v.img ? `<div class="art${v.over ? "" : " kb"}" style="background:url(${v.img}) center ${v.over ? "bottom" : "center"}/cover"></div>${v.over ? `<svg class="art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${ART[v.a]()}</svg>` : ""}` : v.gl ? `<div class="art" style="background:linear-gradient(${v.bg},${v.deep})"></div><canvas class="art" data-gl></canvas>${v.over ? `<svg class="art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${ART[v.a]()}</svg>` : ""}` : `${v.ray ? `<div class="rays" style="--y:${v.ray}"><i></i></div>` : ""}<svg class="art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${ART[v.a]()}</svg>`;
+    return c.h === "x" ? `<div class="art" style="background:${b ? `url(${b}) center/cover` : `linear-gradient(150deg,${c.c1},${c.c2})`}"></div>${b ? `<div class="art" style="background:#000;opacity:${c.dk / 100}"></div>` : ""}` : v.img ? `<div class="art${v.over ? "" : " kb"}" style="background:url(${v.img}) center ${v.over ? "bottom" : "center"}/cover"></div>${v.over ? `<svg class="art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${ART[v.a]()}</svg>` : ""}` : v.gl ? `<div class="art" style="background:url(nen-${v.gl}.jpg) center/cover,linear-gradient(${v.bg},${v.deep})"></div><canvas class="art" data-gl></canvas>${v.over ? `<svg class="art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${ART[v.a]()}</svg>` : ""}` : `${v.ray ? `<div class="rays" style="--y:${v.ray}"><i></i></div>` : ""}<svg class="art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${ART[v.a]()}</svg>`;
   };
   const tint = (c) => {
     const s = document.documentElement.style, v = look(c);
