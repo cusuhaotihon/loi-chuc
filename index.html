@@ -1750,6 +1750,149 @@ body.pnl #disc {
 .scene.noshade {
   background: none;
 }
+.cv {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 100%;
+  transform: translateX(-50%);
+}
+.cv::before {
+  content: "";
+  display: block;
+  padding-top: 56.25%;
+}
+#wallArt .cv {
+  width: max(100vw, 177.8vh);
+}
+.cv i {
+  position: absolute;
+  display: block;
+  background-size: 100% 100%;
+}
+.cv .mam {
+  left: 54.0625%;
+  top: 27.222%;
+  width: 37.5%;
+  height: 66.667%;
+  animation: mam 150s linear infinite;
+  will-change: transform;
+}
+@keyframes mam {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.cv .dao {
+  right: -1.2%;
+  top: -1.5%;
+  width: 35%;
+  height: 35.556%;
+  transform-origin: 100% 12%;
+  animation: dao 7s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes dao {
+  from {
+    transform: rotate(-1.6deg);
+  }
+  to {
+    transform: rotate(1.8deg);
+  }
+}
+.cv .khoi {
+  top: 46%;
+  width: 2.6%;
+  height: 13%;
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      closest-side,
+      rgba(255, 255, 255, .75),
+      rgba(255, 255, 255, 0));
+  opacity: 0;
+  animation: khoi 5.1s ease-out infinite;
+}
+@keyframes khoi {
+  0% {
+    opacity: 0;
+    transform: translateY(30%) scale(.7);
+  }
+  30% {
+    opacity: .8;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(22%, -75%) scale(1.7, 1.3);
+  }
+}
+.chay {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 200%;
+  padding-top: 3.625%;
+  background: #ffd34d url(tn-chu.jpg) 0 0/50% 100%;
+  animation: chay 48s linear infinite;
+  will-change: transform;
+}
+@keyframes chay {
+  to {
+    transform: translateX(-50%);
+  }
+}
+#wall[data-sq=tn] .qr {
+  width: max(6.6vw, 72px);
+  right: 1.6vw;
+  bottom: calc(3.625vw + 1.4vh);
+  font-size: max(.72vw, 10px);
+}
+#wall[data-sq=tn][data-q="2"] .qr {
+  right: auto;
+  left: 1.6vw;
+}
+#wall[data-sq=tn] .qr {
+  background: #fff;
+  border-radius: .7vw;
+  padding: 0 0 .5em;
+  color: #0b3f9f;
+  text-shadow: none;
+  white-space: nowrap;
+  font-weight: 700;
+  font-size: max(.6vw, 8px);
+  box-shadow: 0 6px 18px rgba(4, 25, 74, .35);
+}
+#wall[data-sq=tn] .qr div {
+  border-radius: .7vw;
+  margin-bottom: 0;
+  padding: 7% 7% 4%;
+}
+#wall[data-sq=tn] #empty {
+  left: 3.1vw;
+  right: auto;
+  width: 42vw;
+  text-align: left;
+  transform: none;
+  padding: 0;
+  font-size: 1.7vw;
+}
+#wall[data-sq=tn] #stat {
+  bottom: calc(3.625vw + 2vh);
+  left: 27vw;
+}
+#setup[data-sq=tn] #pt {
+  max-width: 44%;
+}
+#wall[data-sq=tn] .bar {
+  bottom: calc(3.625vw + 1.6vh);
+}
+#setup[data-sq=tn] .fq {
+  width: 6.6%;
+  height: 11.7%;
+}
+#setup[data-sq=tn][data-q="1"] .fq {
+  bottom: 9%;
+}
 .gs {
   position: absolute;
   left: 0;
@@ -5266,7 +5409,8 @@ const DB = "https://loi-chuc-ha-default-rtdb.asia-southeast1.firebasedatabase.ap
       $("pt").style.top = (v.top || 5) + "%";
       ani($("pt"), ttl.value.trim() || dT(S), S);
       $("pt").hidden = noT({ ...S, t: ttl.value.trim() });
-      $("setup").dataset.q = S.qp;
+      $("setup").dataset.q = qpO(S);
+      $("setup").dataset.sq = look(S).ly || "";
       pics();
     };
     const draw = () => {
@@ -5605,13 +5749,14 @@ const DB = "https://loi-chuc-ha-default-rtdb.asia-southeast1.firebasedatabase.ap
       fx = paint("wallArt", S);
       const v = look(S);
       $("wt").style.top = v.top ? v.top + "vh" : "";
-      $("wt").style.maxWidth = v.tw && isD({ ...S, t: S.t || e.t }) ? v.tw + "vw" : "";
-      $("wt").style.fontSize = $("wt").style.maxWidth ? "calc(clamp(26px,4.4vw,110px)*.87)" : "";
-      $("empty").style.top = v.img && !v.over ? "84vh" : v.top ? "28vh" : "18vh";
+      $("wt").style.maxWidth = v.tw && (v.ly || isD({ ...S, t: S.t || e.t })) ? v.tw + "vw" : "";
+      $("wt").style.fontSize = $("wt").style.maxWidth ? "calc(clamp(26px,4.4vw,110px)*" + (v.tk || 0.87) + ")" : "";
+      $("empty").style.top = v.img && !v.over && !v.ly ? "84vh" : v.top ? "28vh" : "18vh";
       document.title = S.t || e.t;
       ani($("wt"), document.title, S);
       $("wt").hidden = noT(S);
-      $("wall").dataset.q = S.qp;
+      $("wall").dataset.q = qpO(S);
+      $("wall").dataset.sq = v.ly || "";
       if (ready) ready();
     };
     let songId = "", ready = null;
@@ -5780,9 +5925,9 @@ const DB = "https://loi-chuc-ha-default-rtdb.asia-southeast1.firebasedatabase.ap
         list();
       }
       $("empty").hidden = !!S.ht || !!live.size || [...all.keys()].some((i) => !hid.has(i));
-      if (!$("empty").hidden && (!look(S).img || look(S).over)) $("empty").style.top = Math.max(innerHeight * 0.18, $("wt").hidden ? 0 : $("wt").getBoundingClientRect().bottom + innerHeight * 0.025) + "px";
+      if (!$("empty").hidden && (!look(S).img || look(S).over || look(S).ly)) $("empty").style.top = Math.max(innerHeight * 0.18, $("wt").hidden ? 0 : $("wt").getBoundingClientRect().bottom + innerHeight * 0.025) + "px";
       if (paused || document.hidden) return;
-      const f = Math.min(44, Math.max(15, innerWidth * 0.0148)) * msz, box = S.zn == 1 ? innerHeight * 0.47 : Math.max(S.qp % 3 == 0 || S.qp == 3 ? $("qr").getBoundingClientRect().bottom : 0, S.ht ? 0 : $("wt").getBoundingClientRect().bottom, innerHeight * 0.03) + 8;
+      const f = Math.min(44, Math.max(15, innerWidth * 0.0148)) * msz, box = S.zn == 1 ? innerHeight * 0.47 : Math.max(qpO(S) % 3 == 0 ? $("qr").getBoundingClientRect().bottom : 0, S.ht ? 0 : $("wt").getBoundingClientRect().bottom, innerHeight * 0.03) + 8;
       const vis = [...all.values()].filter((m2) => m2.i && !hid.has(m2.id)), ph = vis.length, po = vis.some((m2) => !m2.x), area = innerHeight * (S.zn == 2 ? 0.55 : look(S).bot || 0.97) - box, n = Math.max(1, Math.floor(area / (f * (po ? 11.6 : ph ? 8.2 : 6.3)))), h = area / n;
       $("run").style.setProperty("--ih", Math.min(f * 10.8, h - f * 0.6) + "px");
       if (tick-- > 0) return;
@@ -6610,7 +6755,7 @@ const DB = "https://loi-chuc-ha-default-rtdb.asia-southeast1.firebasedatabase.ap
   });
   const FT = { unbounded: ["Tròn dày hiện đại", "Unbounded", 800, 0.8], dela: ["Khối đậm", "Dela Gothic One", 400, 0.82], phudu: ["Biển hiệu Việt", "Phudu", 900, 1.38], brico: ["Tối giản", "Bricolage Grotesque", 800, 1.02], malt: ["Tròn mềm", "Montserrat Alternates", 800, 0.92], tilt: ["Mập mạp", "Tilt Warp", 400, 1.02], shantell: ["Vẽ tay", "Shantell Sans", 800, 0.95], playpen: ["Bút dạ", "Playpen Sans", 800, 0.95], graf: ["Graffiti", "Sedgwick Ave Display", 400, 1.2], fraun: ["Tạp chí", "Fraunces", 900, 1.04, 1], space: ["Công nghệ", "Space Grotesk", 700, 1], giga: ["Siêu rộng", "Lexend Giga", 800, 0.74] };
   const TX = { pop: "Nhảy từng chữ", wave: "Lượn sóng", grad: "Đổi màu chuyển sắc", neon: "Đèn neon", d3: "Chữ nổi 3D", cut: "Cắt dán tạp chí", shine: "Ánh kim chạy sáng", none: "Đứng yên" };
-  const TXF = { birthday: ["pop", "wave", "neon", "shine", "shine", "shine", "pop", "d3", "wave", "cut", "cut"], newyear: ["d3", "neon", "pop", "d3", "grad", "shine", "shine", "d3", "shine"], xmas: ["pop", "shine", "wave", "shine"], party: ["grad", "d3", "neon", "grad", "shine", "neon"], win: ["d3", "grad", "pop", "shine", "neon", "shine"], other: ["wave", "wave", "pop", "grad", "shine"] };
+  const TXF = { birthday: ["pop", "wave", "neon", "shine", "shine", "shine", "pop", "d3", "wave", "cut", "cut"], newyear: ["d3", "neon", "pop", "d3", "grad", "shine", "shine", "d3", "shine"], xmas: ["pop", "shine", "wave", "shine"], party: ["grad", "d3", "neon", "grad", "shine", "neon", "pop"], win: ["d3", "grad", "pop", "shine", "neon", "shine"], other: ["wave", "wave", "pop", "grad", "shine"] };
   const txOf = (c) => own_(TX, c.tx) ? c.tx : c.h === "x" ? "pop" : (TXF[c.k] || [])[c.h] || "pop";
   const CUT = [["#e8354a", "#fff"], ["#ffd23f", "#2a1a4a"], ["#2447d8", "#fff"], ["#fff8ea", "#1d1d1d"], ["#ff9ac1", "#5a1036"], ["#1f9d7a", "#fff7d6"], ["#1d1d1d", "#fff"], ["#8fd3ff", "#12305c"]], CUF = ["Dela Gothic One", "Phudu", "Fraunces", "Unbounded", "Shantell Sans", "Bricolage Grotesque", "Tilt Warp"];
   const ani = (el, t, c) => {
@@ -6623,13 +6768,13 @@ const DB = "https://loi-chuc-ha-default-rtdb.asia-southeast1.firebasedatabase.ap
       return `<span class="ch" style="--i:${n}${k == "cut" ? `;--b:${p[0]};--c:${p[1]};--r:${n * 37 % 13 - 6}deg;font-family:'${CUF[n * 3 % 7]}';font-size:${0.92 + n * 7 % 5 * 0.07}em` : ""}">${esc(h)}</span>`;
     }).join("")}</span>`).join(" ");
   };
-  const THF = { birthday: ["tilt", "shantell", "unbounded", "fraun", "fraun", "unbounded", "shantell", "playpen", "malt", "dela", "dela"], newyear: ["phudu", "unbounded", "tilt", "shantell", "dela", "fraun", "fraun", "phudu", "malt"], xmas: ["shantell", "fraun", "malt", "unbounded"], party: ["dela", "phudu", "graf", "unbounded", "fraun", "space"], win: ["phudu", "unbounded", "dela", "fraun", "unbounded", "dela"], other: ["shantell", "malt", "playpen", "unbounded", "fraun"] }, CF = 0;
+  const THF = { birthday: ["tilt", "shantell", "unbounded", "fraun", "fraun", "unbounded", "shantell", "playpen", "malt", "dela", "dela"], newyear: ["phudu", "unbounded", "tilt", "shantell", "dela", "fraun", "fraun", "phudu", "malt"], xmas: ["shantell", "fraun", "malt", "unbounded"], party: ["dela", "phudu", "graf", "unbounded", "fraun", "space", "brico"], win: ["phudu", "unbounded", "dela", "fraun", "unbounded", "dela"], other: ["shantell", "malt", "playpen", "unbounded", "fraun"] }, CF = 0;
   const C5 = ["#ffd23f", "#fff", "#4fc3c9", "#ff9fb0"];
   const V = {
     birthday: [{ n: "Bánh kem", a: "birthday", bg: "#e23d52", deep: "#a81f38", ray: "78%", top: 14, fx: { balloon: 0.55, conf: 5 }, pal: C5 }, { n: "Khinh khí cầu", a: "sky", bg: "#2b83d3", deep: "#1c62a5", fx: { balloon: 0.7, conf: 3 }, pal: C5 }, { n: "Đêm sao", a: "night", bg: "#43208a", deep: "#2a1152", fx: { star: 5, conf: 3 }, pal: ["#ffd23f", "#ff7ab8", "#7be0ff", "#fff"] }, { n: "Lấp lánh vàng hồng", gl: "bokeh", gold: 1, bg: "#6b2536", deep: "#35101c", fx: { foil: 7 }, pal: ["#ffd98a", "#f2b36b", "#ffd0c4", "#fff3dc"] }, { n: "Đêm nến lung linh", gl: "candle", gold: 1, bg: "#3a1710", deep: "#1f0c08", fx: { ember: 5, emw: 1 }, pal: ["#ffb45c", "#ffd9a0", "#ff8a3c"] }, { n: "Bóng vàng sang trọng", img: "sn-bong-vang.jpg", bg: "#1c201f", deep: "#0f1211", fx: { foil: 6, star: 2 }, pal: ["#ffd98a", "#e8b24e", "#fff0c4"] }, { n: "Sinh nhật vũ trụ", img: "sn-vu-tru.jpg", bg: "#271a66", deep: "#1a1147", fx: { star: 5, meteor: 0.5 }, pal: ["#ffd23f", "#fff", "#7fd6cf"] }, { n: "Tím pastel", img: "sn-tim-pastel.jpg", lt: "#5a3f94", bg: "#8d5fb0", deep: "#5a3f94", fx: { conf: 5 }, pal: ["#f7a8c4", "#8fb6e8", "#ffd86b", "#b79be0", "#ffb27a"] }, { n: "Kem dịu ngọt", img: "sn-kem-diu.jpg", lt: "#5557a0", bg: "#7a78b8", deep: "#4c4d8f", fx: { conf: 4 }, pal: ["#ff9fb5", "#8a90cc", "#f3cf7e", "#c48fd0"] }, { n: "Scrapbook disco", top: 19, gl: "scrap", a: "scrap", over: 1, lt: "#3a2a3f", bg: "#b9a58c", deep: "#6d5a49", fx: { star: 2.5 }, pal: ["#fff", "#ffe9b0", "#ffd0e0", "#cfe8ff"] }, { n: "Sinh nhật quý 4 Ban Sản phẩm", t: "Chúc mừng sinh nhật ACE quý 4 Ban Sản phẩm", top: 7, tw: 76, img: "sn-scrap-quy4.jpg", a: "scrapq4", over: 1, lt: "#24406b", bg: "#4f93cf", deep: "#2f5f9e", fx: { petal: 1.4, conf: 2 }, pal: ["#e8413f", "#ffd666", "#5fa3d8", "#f58aa6", "#6fc3b2"], pp: ["#e8772f", "#f6bf32", "#c9372c"] }],
     newyear: [{ n: "Hoa đào", a: "newyear", bg: "#b3141f", deep: "#8a0c17", fx: { fire: 0.75, petal: 2.6 }, pal: ["#ffd36b", "#ff9d7a", "#fff1c4", "#ff6f91", "#8fe8ff"], pp: ["#ffb3c4", "#ffd9e1", "#ffc93c"] }, { n: "Đêm giao thừa", a: "midnight", bg: "#101f5c", deep: "#0a1238", fx: { fire: 1.5 }, pal: ["#ffd36b", "#ff6f91", "#8fe8ff", "#b48cff", "#8fe3a0"] }, { n: "Mai vàng lì xì", a: "mai", bg: "#0d6e4f", deep: "#0a4c37", fx: { lixi: 0.9, petal: 2.6 }, pal: ["#ffd23f", "#ff5a4a", "#fff"], pp: ["#ffd23f", "#ffe680"] }, { n: "Dê Đinh Mùi chúc Tết", a: "dinhmui", bg: "#1668c9", deep: "#0f478c", ray: "56%", bot: 0.82, fx: { lixi: 0.45, petal: 2.2, fire: 0.25 }, pal: ["#ffd23f", "#ff6f91", "#fff1c4", "#ff9d7a"], pp: ["#ffb3c4", "#ffd9e1", "#ffd23f"] }, { n: "Đại tiệc pháo hoa", gl: "sky", real: 1, bg: "#10123a", deep: "#07081f", fx: { fire: 1.35 }, pal: ["#ffc46b", "#ff5c7a", "#7fc4ff", "#c79bff", "#8ff0b0", "#fff0c8"] }, { n: "Lụa đỏ ánh kim", gl: "silk", gold: 1, bg: "#7a0a18", deep: "#48050e", fx: { foil: 5, star: 3 }, pal: ["#ffd98a", "#f0b04e", "#fff0c4"] }, { n: "Hạc vàng chúc xuân", a: "hac", gold: 1, bg: "#8e1018", deep: "#560710", bot: 0.9, fx: { foil: 5, petal: 1.2 }, pal: ["#ffd98a", "#f0b04e", "#fff0c4"], pp: ["#ffc4cf", "#ffe3d0"] }, { n: "Mâm cỗ ngày Tết", a: "mamco", bg: "#a3231c", deep: "#5e0f10", fx: { petal: 3, foil: 2 }, pal: ["#ffd98a", "#fff0c4"], pp: ["#ffd23f", "#ffe680"] }, { n: "Xuân xanh ngọc", a: "xuanxanh", gold: 1, bg: "#123a63", deep: "#0a2340", fx: { petal: 2.4, foil: 3 }, pal: ["#ffd98a", "#fff0c4", "#ffb4a2"], pp: ["#ffb4a2", "#ffe3d0"] }],
     xmas: [{ n: "Người tuyết", a: "xmas", bg: "#17508a", deep: "#0c2f57", fx: { snow: 11 }, pal: ["#fff", "#ffd23f", "#ff6b6b"] }, { n: "Cây thông ánh đèn", gl: "xtree", gold: 1, bg: "#1c2c26", deep: "#0a1512", fx: { snow: 5, foil: 2 }, pal: ["#ffd98a", "#fff3cf", "#f2b36b"] }, { n: "Đêm tuyết bình yên", gl: "xnight", bg: "#1a3560", deep: "#0a1834", fx: { snow: 15 }, pal: ["#fff", "#cfe4ff"] }, { n: "Lò sưởi ấm áp", gl: "xfire", gold: 1, bg: "#4a1f12", deep: "#220d08", fx: { ember: 3, emw: 1 }, pal: ["#ffb45c", "#ffd9a0", "#ff8a3c"] }],
-    party: [{ n: "Cụng ly disco", a: "party", bg: "#14466b", deep: "#0f3654", top: 17, fx: { bubble: 7, conf: 2.5 }, pal: ["#ffe08a", "#ff8ad0", "#8fe3d0", "#fff"] }, { n: "Tiệc nướng", a: "bbq", bg: "#8a3270", deep: "#4a1c52", top: 17, fx: { ember: 14 }, pal: ["#ffb03a", "#ff7a2e", "#ffe08a"] }, { n: "Karaoke", a: "karaoke", bg: "#c2186b", deep: "#5c0a3a", fx: { note: 2.2, conf: 2 }, pal: ["#ffd23f", "#7be0ff", "#fff", "#ffb0dc"] }, { n: "Sân khấu ánh sáng", gl: "stage", bg: "#2b1450", deep: "#150926", fx: { foil: 4 }, pal: ["#ff8ad0", "#8fd8ff", "#ffe08a", "#c79bff"] }, { n: "Champagne sủi bọt", gl: "champagne", bg: "#a0681c", deep: "#5c390c", fx: { star: 2.5 }, pal: ["#fff3cf", "#ffe08a"] }, { n: "Rèm sao lấp lánh", gl: "rain", bg: "#12294f", deep: "#081630", fx: { foil: 4, star: 2 }, pal: ["#ffd98a", "#fff0c4", "#cfe0ff"] }],
+    party: [{ n: "Cụng ly disco", a: "party", bg: "#14466b", deep: "#0f3654", top: 17, fx: { bubble: 7, conf: 2.5 }, pal: ["#ffe08a", "#ff8ad0", "#8fe3d0", "#fff"] }, { n: "Tiệc nướng", a: "bbq", bg: "#8a3270", deep: "#4a1c52", top: 17, fx: { ember: 14 }, pal: ["#ffb03a", "#ff7a2e", "#ffe08a"] }, { n: "Karaoke", a: "karaoke", bg: "#c2186b", deep: "#5c0a3a", fx: { note: 2.2, conf: 2 }, pal: ["#ffd23f", "#7be0ff", "#fff", "#ffb0dc"] }, { n: "Sân khấu ánh sáng", gl: "stage", bg: "#2b1450", deep: "#150926", fx: { foil: 4 }, pal: ["#ff8ad0", "#8fd8ff", "#ffe08a", "#c79bff"] }, { n: "Champagne sủi bọt", gl: "champagne", bg: "#a0681c", deep: "#5c390c", fx: { star: 2.5 }, pal: ["#fff3cf", "#ffe08a"] }, { n: "Rèm sao lấp lánh", gl: "rain", bg: "#12294f", deep: "#081630", fx: { foil: 4, star: 2 }, pal: ["#ffd98a", "#fff0c4", "#cfe0ff"] }, { n: "Bữa cơm tất niên Công đoàn", t: "Bữa cơm tất niên Công đoàn 2027", ly: "tn", img: "tn-nho.jpg", top: 18.5, tw: 45, tk: 1.16, qp: 1, bot: 0.9, bg: "#1560cf", deep: "#0a3a96", fx: { petal: 1.5, conf: 1.2 }, pal: ["#ffd34d", "#fff", "#ff9fc0", "#8fc2ff"], pp: ["#ffb3cc", "#ff8fb6", "#ffd9e6"] }],
     win: [{ n: "Cúp vàng", a: "win", bg: "#2446d8", deep: "#142a94", ray: "72%", fx: { conf: 6, cannon: 1 }, pal: ["#ffd23f", "#fff", "#ff6b6b", "#5fe0c0"] }, { n: "Tên lửa bứt phá", a: "rocket", bg: "#251a63", deep: "#171040", fx: { meteor: 9 }, pal: ["#fff", "#ffd23f", "#8fd8ff"] }, { n: "Chinh phục đỉnh cao", a: "summit", bg: "#1b7fa3", deep: "#0f3850", ray: "47%", fx: { conf: 5, cannon: 1 }, pal: ["#ffd23f", "#fff", "#ff4d5e"] }, { n: "Đêm vinh danh", gl: "gold", gold: 1, bg: "#2a1e10", deep: "#120d07", fx: { foil: 8 }, pal: ["#ffd98a", "#e8a94a", "#fff0c4", "#c98a32"] }, { n: "Tốc độ ánh sáng", gl: "warp", bg: "#14205c", deep: "#080c2a", fx: {}, pal: ["#bcd8ff", "#ffe0a8", "#d6b8ff"] }, { n: "Bục vinh quang", gl: "podium", gold: 1, bg: "#3a2208", deep: "#1c1004", fx: { foil: 6, ember: 3, emw: 1 }, pal: ["#ffd98a", "#f0b04e", "#fff0c4"] }],
     other: [{ n: "Vườn hoa", a: "other", bg: "#d9530f", deep: "#8f3208", ray: "96%", fx: { petal: 3, heart: 0.6 }, pal: ["#ffd23f", "#fff", "#ff9fb0"], pp: ["#fff", "#ffd0dc", "#ffe28a"] }, { n: "Đại dương", a: "ocean", bg: "#0a6fae", deep: "#074b78", fx: { bubble: 9 }, pal: ["#fff", "#bfe9ff", "#8fe8cd"] }, { n: "Yêu thương", a: "love", bg: "#d6336c", deep: "#9c1746", ray: "62%", fx: { heart: 3 }, pal: ["#fff", "#ffd23f", "#ff5f7e"] }, { n: "Cực quang", gl: "aurora", bg: "#0c3540", deep: "#061a22", fx: { snow: 5 }, pal: ["#fff", "#b8ffe0"] }, { n: "Hoàng hôn trên biển", gl: "sea", bg: "#8a3a3c", deep: "#3a1a36", fx: { ember: 4, emw: 1 }, pal: ["#ffd9a0", "#ffb87a", "#fff0d0"] }]
   };
@@ -6767,12 +6912,14 @@ vec2 q=gl_FragCoord.xy/R;c*=1.-.35*pow(length(q-.5)*1.2,2.);gl_FragColor=vec4(c,
     };
   };
   const rk = (v) => v.img || v.over ? 2 : v.gl ? 1 : 0, ORD = (k) => V[k].map((v, i) => i).sort((a, b) => rk(V[k][b]) - rk(V[k][a]) || a - b);
-  const dT = (c) => c.h !== "x" && look(c).t || TH[c.k].t, isD = (c) => !c.t || c.t == TH[c.k].t || V[c.k].some((v) => v.t && v.t == c.t), noT = (c) => !!c.ht || !!look(c).img && !look(c).over && isD(c);
+  const dT = (c) => c.h !== "x" && look(c).t || TH[c.k].t, isD = (c) => !c.t || c.t == TH[c.k].t || V[c.k].some((v) => v.t && v.t == c.t), noT = (c) => !!c.ht || !!look(c).img && !look(c).over && !look(c).ly && isD(c);
   const look = (c) => c.h === "x" ? { bg: c.c1, deep: c.c2, fx: { conf: 4, star: 3 }, pal: C5 } : V[c.k][c.h] || V[c.k][0];
   const picHTML = (p, i) => `<div class="pic" data-i="${i}" style="left:${p.x}%;top:${p.y}%;width:${p.w}%"><img class="s${p.s} m${p.a}" src="${p.i}" alt="" draggable="false"></div>`;
+  const LY = { tn: `<div class="cv"><i style="inset:0;top:0;left:0;width:100%;height:100%;background-image:url(tn-nen.jpg)"></i><i class="mam" style="background-image:url(tn-mam.webp)"></i>${[0, 1, 2].map((i) => `<i class="khoi" style="left:${70.3 + i * 1.7}%;animation-delay:${-i * 1.7}s"></i>`).join("")}<i class="dao" style="background-image:url(tn-dao.webp)"></i></div><div class="chay"></div>` };
+  const qpO = (c) => c.qp || look(c).qp || 0;
   const backHTML = (c) => {
     const v = look(c), b = c.b || c.bt;
-    return c.h === "x" ? `<div class="art" style="background:${b ? `url(${b}) center/cover` : `linear-gradient(150deg,${c.c1},${c.c2})`}"></div>${b ? `<div class="art" style="background:#000;opacity:${c.dk / 100}"></div>` : ""}` : v.img ? `<div class="art${v.over ? "" : " kb"}" style="background:url(${v.img}) center ${v.over ? "bottom" : "center"}/cover"></div>${v.over ? `<svg class="art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${ART[v.a]()}</svg>` : ""}` : v.gl ? `<div class="art" style="background:url(nen-${v.gl}.jpg) center/cover,linear-gradient(${v.bg},${v.deep})"></div><canvas class="art" data-gl></canvas>${v.over ? `<svg class="art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${ART[v.a]()}</svg>` : ""}` : `${v.ray ? `<div class="rays" style="--y:${v.ray}"><i></i></div>` : ""}<svg class="art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${ART[v.a]()}</svg>`;
+    return c.h === "x" ? `<div class="art" style="background:${b ? `url(${b}) center/cover` : `linear-gradient(150deg,${c.c1},${c.c2})`}"></div>${b ? `<div class="art" style="background:#000;opacity:${c.dk / 100}"></div>` : ""}` : v.ly ? LY[v.ly] : v.img ? `<div class="art${v.over ? "" : " kb"}" style="background:url(${v.img}) center ${v.over ? "bottom" : "center"}/cover"></div>${v.over ? `<svg class="art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${ART[v.a]()}</svg>` : ""}` : v.gl ? `<div class="art" style="background:url(nen-${v.gl}.jpg) center/cover,linear-gradient(${v.bg},${v.deep})"></div><canvas class="art" data-gl></canvas>${v.over ? `<svg class="art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${ART[v.a]()}</svg>` : ""}` : `${v.ray ? `<div class="rays" style="--y:${v.ray}"><i></i></div>` : ""}<svg class="art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${ART[v.a]()}</svg>`;
   };
   const tint = (c) => {
     const s = document.documentElement.style, v = look(c);
@@ -7413,7 +7560,7 @@ vec2 q=gl_FragCoord.xy/R;c*=1.-.35*pow(length(q-.5)*1.2,2.);gl_FragColor=vec4(c,
   const page = () => location.href.split(/[?#]/)[0];
   const q = new URLSearchParams(location.search), room = /^[a-z0-9]{12,40}$/;
   const ev = { r: q.get("gui") || q.get("man") || "", k: key(q.get("d")), h: q.get("h") || 0, t: (q.get("t") || "").slice(0, 60) };
-  const link = (mode, e) => `${page()}?${new URLSearchParams({ [mode]: e.r, d: e.k, h: e.h || 0, t: e.t })}`;
+  const link = (mode, e) => `${page()}?${new URLSearchParams({ [mode]: e.r, d: e.k, h: e.h || 0, ...mode == "gui" && isD(norm(e)) && (!e.t || e.t == dT(norm(e))) ? {} : { t: e.t } })}`;
   const rnd = (n) => [...crypto.getRandomValues(new Uint8Array(n))].map((b) => "abcdefghijkmnpqrstuvwxyz23456789"[b % 32]).join("");
   const get = async (r, p) => {
     const q2 = await fetch(`${base}/rooms/${r}/${p}.json`);
