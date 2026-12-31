@@ -1685,6 +1685,26 @@ body.pnl #disc {
   height: 100%;
   border: 0;
 }
+#yth {
+  margin: 0;
+  padding: 10px 14px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #fff;
+  background: #211a26;
+}
+#yth:empty {
+  display: none;
+}
+#yt.ask {
+  width: min(480px, 92vw);
+  height: auto;
+  outline: 4px solid var(--pop);
+}
+#yt.ask iframe {
+  height: min(270px, 52vw);
+}
 .scene.noshade {
   background: none;
 }
@@ -2410,7 +2430,7 @@ body.mus #stat {
  </form></div>
 </main>
 
-<div id="yt" hidden></div>
+<div id="yt" hidden><p id="yth"></p></div>
 <div id="disc" hidden><i class="vn" aria-hidden="true"></i><div><b><span id="dn"></span></b><i class="pg" aria-hidden="true"><i id="dp"></i></i></div></div>
 <script>//---------------------------------------------------------------------
 //
@@ -5939,6 +5959,7 @@ const DB = "https://loi-chuc-ha-default-rtdb.asia-southeast1.firebasedatabase.ap
       seen = c + mon();
       seg("msrc", src);
       $("ytbox").hidden = src != "yt";
+      if (src == "yt" && !$("panel").hidden) Yt.pre();
       $("mybox").hidden = src != "my";
       $("mclr").hidden = src != "my" || !fl.length;
       $("moc").hidden = src == "my";
@@ -7009,10 +7030,10 @@ vec2 q=gl_FragCoord.xy/R;c*=1.-.35*pow(length(q-.5)*1.2,2.);gl_FragColor=vec4(c,
     return `<option value="">Theo chủ đề (không hiện cửa sổ)</option>` + fr(ks[0]) + `<optgroup label="Hoà âm có sẵn, không cần mạng">${Object.entries(SONG).map(([k, v]) => `<option value="${k}">${v.n}</option>`).join("")}</optgroup>` + (/^yt:/.test(cur) && !Object.values(YL).some((l) => l.some((x) => "yt:" + x[0] == cur)) ? `<option value="${esc(cur)}">Link YouTube của cậu</option>` : "") + yt(ks[0]) + ks.slice(1).map((k) => fr(k) + yt(k)).join("");
   };
   const Yt = /* @__PURE__ */ (() => {
-    let api, pl, want = "", list = [], fail = () => {
-    }, vol = 60, tm, made;
-    const load = () => api || (api = new Promise((ok, no) => {
-      const t = setTimeout(() => no("chậm"), 12e3);
+    let api, pl = null, fr = null, want = "", cur = "", list = [], fail = () => {
+    }, vol = 60, tm, errs = 0, st = -1, seq = 0;
+    const load = () => window.YT && YT.Player ? Promise.resolve() : api || (api = new Promise((ok, no) => {
+      const t = setTimeout(() => no("chậm"), 2e4);
       window.onYouTubeIframeAPIReady = () => {
         clearTimeout(t);
         ok();
@@ -7021,6 +7042,7 @@ vec2 q=gl_FragCoord.xy/R;c*=1.-.35*pow(length(q-.5)*1.2,2.);gl_FragColor=vec4(c,
       s.src = "https://www.youtube.com/iframe_api";
       s.onerror = () => {
         clearTimeout(t);
+        s.remove();
         no("chặn");
       };
       document.head.append(s);
@@ -7028,27 +7050,100 @@ vec2 q=gl_FragCoord.xy/R;c*=1.-.35*pow(length(q-.5)*1.2,2.);gl_FragColor=vec4(c,
       api = null;
       throw e;
     }));
-    const bad = () => {
-      clearTimeout(tm);
-      const f = fail;
-      if (want) {
-        want = "";
-        $("yt").hidden = true;
-        try {
-          pl && pl.stopVideo();
-        } catch (e) {
-        }
-        f();
-      }
+    const hint = (t) => {
+      $("yt").classList.toggle("ask", !!t);
+      $("yth").textContent = t || "";
     };
-    const go = () => {
+    const watch = (ms) => {
       clearTimeout(tm);
       tm = setTimeout(() => {
-        const s = pl.getPlayerState();
-        if (want && (s == -1 || s == 5 || s == null)) bad();
-      }, 15e3);
-      pl.setVolume(vol);
-      pl.loadVideoById(want);
+        if (!want || st == 1) return;
+        hint(st == 3 ? "Mạng đang chậm, video đang tải. Nếu chờ lâu, cậu chạm vào video." : "Chạm vào nút phát trong video để bật nhạc");
+        if (st == 3) watch(6e3);
+      }, ms);
+    };
+    const drop = () => {
+      seq++;
+      pl = null;
+      cur = "";
+      st = -1;
+      if (fr) {
+        fr.remove();
+        fr = null;
+      }
+    };
+    const quit = () => {
+      clearTimeout(tm);
+      const f = fail;
+      want = "";
+      hint("");
+      $("yt").hidden = true;
+      drop();
+      f();
+    };
+    const next = () => {
+      const i = list.findIndex((x) => x[0] == want);
+      if (list.length) want = list[(i + 1) % list.length][0];
+      go();
+    };
+    const onErr = (e) => {
+      if (!want) return;
+      if (++errs >= 3 || list.length < 2) return quit();
+      next();
+    };
+    const onSt = (e) => {
+      st = e.data;
+      if (!want) return;
+      if (st == 1) {
+        errs = 0;
+        clearTimeout(tm);
+        hint("");
+      } else if (st == 0) next();
+    };
+    const mount = () => {
+      drop();
+      cur = want;
+      const me = seq;
+      fr = document.createElement("iframe");
+      fr.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
+      fr.setAttribute("allowfullscreen", "");
+      fr.referrerPolicy = "strict-origin-when-cross-origin";
+      fr.title = "YouTube";
+      fr.src = "https://www.youtube.com/embed/" + want + "?enablejsapi=1&autoplay=1&playsinline=1&rel=0" + (/^http/.test(location.protocol) ? "&origin=" + encodeURIComponent(location.origin) : "");
+      $("yt").prepend(fr);
+      watch(6e3);
+      load().then(() => {
+        if (me != seq || !fr) return;
+        const p = new YT.Player(fr, { events: { onReady() {
+          if (me != seq) return;
+          pl = p;
+          p.setVolume(vol);
+          if (!want) return p.stopVideo();
+          if (want != cur) go();
+          else if (p.getPlayerState() != 1) p.playVideo();
+        }, onError(e) {
+          if (me == seq) onErr(e);
+        }, onStateChange(e) {
+          if (me == seq) onSt(e);
+        }, onAutoplayBlocked() {
+          if (me == seq && want) hint("Chạm vào nút phát trong video để bật nhạc");
+        } } });
+      }).catch(() => {
+        if (me == seq && want) hint("Chạm vào nút phát trong video để bật nhạc");
+      });
+    };
+    const go = () => {
+      $("yt").hidden = false;
+      if (!pl) return mount();
+      cur = want;
+      st = -1;
+      watch(6e3);
+      try {
+        pl.setVolume(vol);
+        pl.loadVideoById(want);
+      } catch (e) {
+        mount();
+      }
     };
     return {
       get on() {
@@ -7056,6 +7151,10 @@ vec2 q=gl_FragCoord.xy/R;c*=1.-.35*pow(length(q-.5)*1.2,2.);gl_FragColor=vec4(c,
       },
       get id() {
         return "yt:" + want;
+      },
+      pre() {
+        load().catch(() => {
+        });
       },
       vol(v) {
         vol = v;
@@ -7067,40 +7166,22 @@ vec2 q=gl_FragCoord.xy/R;c*=1.-.35*pow(length(q-.5)*1.2,2.);gl_FragColor=vec4(c,
       stop() {
         want = "";
         clearTimeout(tm);
+        hint("");
         $("yt").hidden = true;
-        try {
-          pl && pl.stopVideo();
+        if (pl) try {
+          pl.stopVideo();
         } catch (e) {
+          drop();
         }
+        else drop();
       },
-      async play(id, l, f) {
+      play(id, l, f) {
         want = id;
         list = l || [];
         fail = f || (() => {
         });
-        $("yt").hidden = false;
-        try {
-          await load();
-        } catch (e) {
-          return bad();
-        }
-        if (!want) return;
-        if (pl) return go();
-        if (made) return;
-        made = true;
-        const d = document.createElement("div");
-        $("yt").append(d);
-        const p = new YT.Player(d, { width: "100%", height: "100%", playerVars: { playsinline: 1, rel: 0 }, events: { onReady() {
-          pl = p;
-          if (want) go();
-        }, onError: bad, onStateChange(e) {
-          if (e.data == 1) clearTimeout(tm);
-          if (e.data == 0 && want) {
-            const i = list.findIndex((x) => x[0] == want);
-            want = list.length ? list[(i + 1) % list.length][0] : want;
-            go();
-          }
-        } } });
+        errs = 0;
+        go();
       }
     };
   })();
@@ -7171,7 +7252,7 @@ vec2 q=gl_FragCoord.xy/R;c*=1.-.35*pow(length(q-.5)*1.2,2.);gl_FragColor=vec4(c,
     const l = Object.values(YL).find((x) => x.some((y) => y[0] == m));
     Yt.play(m, l, () => {
       Music.play(synth(c));
-      note && note("YouTube không phát được, đã chuyển sang hoà âm có sẵn");
+      note && note("YouTube không mở được mấy bài này, đã chuyển sang hoà âm có sẵn");
     });
   } };
   {
