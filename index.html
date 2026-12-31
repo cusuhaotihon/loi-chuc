@@ -1277,6 +1277,22 @@ body.pnl #disc {
   height: 100%;
   display: block;
 }
+#cols {
+  gap: 7px;
+}
+#cols button {
+  width: 44px;
+  height: 44px;
+}
+#cols i {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(60, 40, 50, .22);
+  font: 700 15px "Be Vietnam Pro", sans-serif;
+}
 .view {
   background: var(--bg);
   border-radius: 14px;
@@ -2152,6 +2168,14 @@ body.pnl #disc {
 }
 #run .msg.big {
   z-index: 4;
+}
+#run .msg.big span {
+  color: inherit;
+  font-weight: inherit;
+}
+#run .msg.big small {
+  color: inherit;
+  font-weight: 500;
 }
 .kb {
   animation: kb 26s ease-in-out infinite alternate;
@@ -6346,7 +6370,7 @@ const DB = "https://loi-chuc-ha-default-rtdb.asia-southeast1.firebasedatabase.ap
     $("bSet").onclick = () => pan($("panel").hidden);
     $("bClose").onclick = () => pan(false);
     $("bTest").onclick = () => {
-      TH[S.k].s.forEach((x, i) => fresh.push({ id: "t" + Date.now() + i, x, n: i % 2 ? "Lời chúc mẫu" : "", a: i * 3 % 8, c: i + 1 }));
+      TH[S.k].s.forEach((x, i) => fresh.push({ id: "t" + Date.now() + i, x, n: i % 2 ? "Lời chúc mẫu" : "", a: i * 3 % 8, c: 1 + (Math.random() * (CO.length - 1) | 0) }));
       say("Đang chạy lời chúc mẫu, không lưu lại");
     };
     $("bLink").onclick = () => copy(to, "Đã chép link gửi lời chúc");
@@ -6471,7 +6495,7 @@ const DB = "https://loi-chuc-ha-default-rtdb.asia-southeast1.firebasedatabase.ap
     };
     const text = $("text"), name = $("name");
     name.value = store.get("name", "");
-    let a = store.get("av", Math.random() * 8 | 0), c = store.get("co", 1 + (Math.random() * 5 | 0)), busy = false;
+    let a = store.get("av", Math.random() * 8 | 0), c = store.get("co", 1 + (Math.random() * (CO.length - 1) | 0)), busy = false;
     const val = () => text.value.replace(/\s+/g, " ").trim().normalize("NFC");
     const draw = () => {
       const n = text.value.normalize("NFC").length;
@@ -6484,7 +6508,7 @@ const DB = "https://loi-chuc-ha-default-rtdb.asia-southeast1.firebasedatabase.ap
       $("cols").querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-pressed", i == c));
     };
     $("avs").innerHTML = AV.map((v, i) => `<button type="button" data-i="${i}" aria-label="${v[0]}">${avatar(i)}</button>`).join("");
-    $("cols").innerHTML = CO.map((v, i) => `<button type="button" data-i="${i}" aria-label="${v[0]}"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="23" fill="${v[1]}" stroke="#cbbcc0"/></svg></button>`).join("");
+    $("cols").innerHTML = CO.map((v, i) => `<button type="button" data-i="${i}" aria-label="${v[0]}"><i style="background:${v[1]}${v[2] ? ";color:" + v[2] : ""}">${v[2] ? "A" : ""}</i></button>`).join("");
     $("avs").onclick = (e) => {
       const b = e.target.closest("button");
       if (b) {
@@ -7539,12 +7563,12 @@ vec2 q=gl_FragCoord.xy/R;c*=1.-.35*pow(length(q-.5)*1.2,2.);gl_FragColor=vec4(c,
     ["Cúp vàng", "#fff0cc", '<path d="M15 14q-6 0-5 6t9 6M33 14q6 0 5 6t-9 6" stroke="#d99a00" stroke-width="2.500" fill="none"/><path d="M15 11h18q0 18-9 19-9-1-9-19z" fill="#f2b61c"/><path d="M22 30h4v4h5v4H17v-4h5z" fill="#8a5a00"/>'],
     ["Mặt cười", "#fff", '<circle cx="24" cy="24" r="16" fill="#ffd23f"/><circle cx="18.500" cy="20" r="2" fill="#4a3300"/><circle cx="29.500" cy="20" r="2" fill="#4a3300"/><path d="M16 27q8 10 16 0z" fill="#4a3300"/>']
   ];
-  const CO = [["Trắng", "#ffffff"], ["Vàng", "#ffdc5e"], ["Xanh mint", "#8fe8cd"], ["Hồng", "#ffc0d0"], ["Xanh trời", "#a9d8ff"], ["Tím", "#d9c2ff"]];
+  const CO = [["Trắng", "#ffffff"], ["Vàng", "#ffdc5e"], ["Xanh mint", "#8fe8cd"], ["Hồng", "#ffc0d0"], ["Xanh trời", "#a9d8ff"], ["Tím", "#d9c2ff"], ["Cam đào", "#ffc49b"], ["San hô", "#ffa596"], ["Xanh lá non", "#c9ee82"], ["Xanh ngọc", "#86e3ea"], ["Hoàng hôn", "linear-gradient(120deg,#ffd873,#ff9fb4)"], ["Kẹo bông", "linear-gradient(120deg,#ffc2e1,#c6c8ff)"], ["Biển xanh", "linear-gradient(120deg,#a8f2de,#98c6ff)"], ["Cực quang", "linear-gradient(120deg,#c2f7b8,#a5e0ff,#dcc3ff)"], ["Cầu vồng", "linear-gradient(100deg,#ffb8b8,#ffe08a,#b9f2b5,#a9dcff,#dcc0ff)"], ["Ánh kim", "linear-gradient(115deg,#ffe9a3,#f2c04a 45%,#fff3c4 60%,#eab63c)"], ["Đỏ Tết", "#c0172b", "#fff0c4"], ["Xanh dương đậm", "#0b56c2", "#fff"], ["Xanh lá thông", "#0d6646", "#fff"], ["Tím đêm", "#4a2a8e", "#fff"], ["Hồng cánh sen", "#c9246c", "#fff"], ["Đen vàng", "#211a26", "#ffdf8e"], ["Thiên hà", "linear-gradient(120deg,#33208f,#a3237c)", "#fff"], ["Lửa hồng", "linear-gradient(120deg,#b3121f,#b84a00)", "#fff"]];
   const avatar = (i) => {
     const a = AV[i] || AV[0];
     return `<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="${a[1]}"/>${a[2]}</svg>`;
   };
-  const card = (m) => `<div class="msg${m.i ? m.x ? " ph" : " ph po" : ""}">${avatar(m.a | 0)}<p style="background:${(CO[m.c | 0] || CO[0])[1]}">${m.i ? `<img src="${m.i}" alt="Ảnh đính kèm"${m.x ? "" : ` style="--r:${Math.max(0.62, Math.min(1.78, m.r || 1))}"`}>` : ""}${m.x || m.n ? `<span>${m.n ? `<small>${esc(m.n)}</small>` : ""}${esc(m.x)}</span>` : ""}</p></div>`;
+  const card = (m) => `<div class="msg${m.i ? m.x ? " ph" : " ph po" : ""}">${avatar(m.a | 0)}<p style="background:${(CO[m.c | 0] || CO[0])[1]}${(CO[m.c | 0] || [])[2] ? ";color:" + CO[m.c | 0][2] + ";box-shadow:0 0 0 2px rgba(255,255,255,.6),0 6px 22px rgba(0,0,0,.28)" : ""}">${m.i ? `<img src="${m.i}" alt="Ảnh đính kèm"${m.x ? "" : ` style="--r:${Math.max(0.62, Math.min(1.78, m.r || 1))}"`}>` : ""}${m.x || m.n ? `<span>${m.n ? `<small>${esc(m.n)}</small>` : ""}${esc(m.x)}</span>` : ""}</p></div>`;
   const clean = (m, id) => {
     if (!m || typeof m.x != "string") return null;
     const i = typeof m.i == "string" && m.i.length < 2e5 && IMG.test(m.i) ? m.i : "";
